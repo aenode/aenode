@@ -99,14 +99,16 @@
           "description": "Define the field is required or not",
           "default": true
         },
-        "validationGroups": {
+        "groups": {
           "type": "array",
           "items": {
             "type": "string"
           },
           "description": "Validation groups",
-          "examples": ["Create", "Update", "Query"]
-        }
+          "uniqueItems": true
+        },
+        "maxItems": { "type": "integer" },
+        "minItems": { "type": "integer" }
       }
     },
     "CommonUIFieldOptionsSchema": {
@@ -129,7 +131,7 @@
         },
         "label": { "type": "string", "description": "Input control label" },
         "hint": { "type": "string", "description": "Input control hint" },
-        "uiGroup": { "type": "string", "description": "Form group" },
+        "formGroupName": { "type": "string", "description": "Form group" },
         "index": {
           "type": "integer",
           "minimum": 0,
@@ -144,7 +146,8 @@
         },
         "enumName": {
           "$ref": "./types.json#/$defs/Name"
-        }
+        },
+        "defaultValue": { "type": "array", "items": { "type": "string" } }
       },
       "required": ["enumName"]
     },
@@ -181,7 +184,8 @@
         },
         "format": {
           "$ref": "./types.json#/$defs/StringFormat"
-        }
+        },
+        "defaultValue": { "type": "array", "items": { "type": "string" } }
       }
     },
     "NumberFieldOptionsSchema": {
@@ -205,30 +209,15 @@
         },
         "format": {
           "$ref": "./types.json#/$defs/NumberFormat"
-        }
+        },
+        "defaultValue": { "type": "array", "items": { "type": "string" } }
       }
     },
     "BooleanFieldOptionsSchema": {
       "description": "Model boolean field options",
       "properties": {
-        "type": { "const": "boolean" }
-      },
-      "if": {
-        "properties": { "isArray": { "const": true } },
-        "required": ["isArray"]
-      },
-      "then": {
-        "properties": {
-          "defaultValue": {
-            "type": "array",
-            "items": { "type": "boolean" }
-          }
-        }
-      },
-      "else": {
-        "properties": {
-          "defaultValue": { "type": "boolean" }
-        }
+        "type": { "const": "boolean" },
+        "defaultValue": { "type": "array", "items": { "type": "string" } }
       }
     },
     "DateFieldOptionsSchema": {
@@ -239,7 +228,8 @@
           "type": "boolean",
           "description": "Define if the field is unique or not",
           "default": true
-        }
+        },
+        "defaultValue": { "type": "array", "items": { "type": "string" } }
       }
     },
     "BufferFieldOptionsSchema": {
@@ -254,8 +244,10 @@
         "type": { "const": "object" },
         "objectName": {
           "$ref": "./types.json#/$defs/Name"
-        }
-      }
+        },
+        "defaultValue": { "type": "array", "items": { "type": "object" } }
+      },
+      "required": ["objectName"]
     },
     "JsonFieldOptionsSchema": {
       "description": "Model json field options",
@@ -263,7 +255,8 @@
         "type": { "const": "json" },
         "objectName": {
           "$ref": "./types.json#/$defs/Name"
-        }
+        },
+        "defaultValue": { "type": "array", "items": { "type": "object" } }
       }
     },
     "RelationFieldOptionsSchema": {
@@ -275,6 +268,10 @@
         },
         "relationName": {
           "$ref": "./types.json#/$defs/Name"
+        },
+        "isReference": {
+          "type": "boolean",
+          "default": true
         },
         "fields": {
           "type": "array",

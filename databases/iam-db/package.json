@@ -84,7 +84,8 @@
   },
   "dependencies": {
     "@prisma/client": "7.8.0",
-    "@swc/helpers": "~0.5.18"
+    "@swc/helpers": "~0.5.18",
+    "@aenode/prop": "workspace:*"
   },
   "devDependencies": {
     "dotenv": "^18.0.10",

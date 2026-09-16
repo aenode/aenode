@@ -42,7 +42,7 @@
   "nx": {
     "sourceRoot": "libs/schema/src",
     "tags": [
-      "node:lib"
+      "shared:lib"
     ],
     "targets": {
       "build": {
@@ -55,7 +55,7 @@
         "executor": "nx:run-commands",
         "options": {
           "commands": [
-            "json2ts ./schemas/project.schema.json > src/lib/schema.ts"
+            "json2ts ./schemas/project.schema.json > src/lib/generated/schema.ts"
           ],
           "cwd": "{projectRoot}"
         }
@@ -63,7 +63,6 @@
     }
   },
   "dependencies": {
-    "@aenode/names": "workspace:*",
     "@swc/helpers": "~0.5.18"
   },
   "devDependencies": {

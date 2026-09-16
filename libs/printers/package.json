@@ -1,0 +1,65 @@
+{
+  "name": "@aenode/printers",
+  "description": "Printers",
+  "version": "0.0.1",
+  "author": {
+    "name": "Ahmet Emrebas",
+    "email": "aenode+npm@proton.me",
+    "url": "https://aenode.github.io"
+  },
+  "homepage": "https://aenode.github.io/aenode/aenode/libs/printers",
+  "publishConfig": {
+    "access": "public",
+    "tag": "latest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aenode/aenode",
+    "directory": "libs/printers"
+  },
+  "funding": [
+    "https://cash.app/$puqlib"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "@aenode/source": "./src/index.ts",
+      "bun": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./ts": {
+      "@aenode/source": "./src/ts/index.ts",
+      "bun": "./src/ts/index.ts",
+      "types": "./dist/ts/index.d.ts",
+      "import": "./dist/ts/index.js",
+      "default": "./dist/ts/index.js"
+    }
+  },
+  "files": [
+    "bin",
+    "dist",
+    "!**/*.tsbuildinfo"
+  ],
+  "nx": {
+    "sourceRoot": "libs/printers/src",
+    "tags": [
+      "node:lib"
+    ],
+    "targets": {
+      "build": {},
+      "doc": {}
+    }
+  },
+  "dependencies": {
+    "@aenode/codify": "workspace:*",
+    "@aenode/names": "workspace:*",
+    "@aenode/schema": "workspace:*",
+    "@swc/helpers": "~0.5.18"
+  }
+}

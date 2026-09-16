@@ -1,6 +1,8 @@
-import type { PropValidationOptions } from '../src/lib/prop-options.js';
-import { PropValidation } from '../src/lib/prop-validation.js';
-import { transformAndValidateSyncTest } from '../src/lib/v0/common/transform-and-validate.js';
+import {
+  PropValidation,
+  transformAndValidateSyncTest,
+  type PropValidationOptions,
+} from '../src/lib/index.js';
 
 describe('Boolean Array Validation', () => {
   it.each`

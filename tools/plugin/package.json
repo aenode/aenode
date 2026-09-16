@@ -36,7 +36,7 @@
   "nx": {
     "sourceRoot": "tools/plugin/src",
     "tags": [
-      "shared:dev"
+      "nx:plugin"
     ],
     "targets": {
       "build": {
@@ -62,6 +62,8 @@
     }
   },
   "dependencies": {
+    "@aenode/fs": "workspace:*",
+    "@aenode/schema": "workspace:*",
     "@nx/devkit": "^24.0.7",
     "@swc/helpers": "~0.5.18"
   },

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/schema",
+  "$id": "Gen",
+  "title": "",
+  "type": "object",
+  "properties": {
+    "project": {
+      "type": "string",
+      "description": "",
+      "$default": {
+        "$source": "argv",
+        "index": 0
+      },
+      "x-prompt": "What project would you like to use?"
+    },
+
+    "type": {
+      "type": "string",
+      "description": "",
+      "enum": ["dtos"],
+      "$default": {
+        "$source": "argv",
+        "index": 0
+      },
+      "x-prompt": "What type would you like to use?"
+    }
+  },
+  "required": ["project", "type"]
+}

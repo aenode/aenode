@@ -29,6 +29,11 @@
       "factory": "./dist/rest-module/generator.js",
       "schema": "./dist/rest-module/schema.json",
       "description": "rest-module generator"
+    },
+    "gen": {
+      "factory": "./dist/gen/gen",
+      "schema": "./dist/gen/schema.json",
+      "description": "gen generator"
     }
   }
 }

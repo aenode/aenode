@@ -1,6 +1,6 @@
+import { transformAndValidateSyncTest } from '../src/lib/common/transform-and-validate.js';
 import type { PropValidationOptions } from '../src/lib/prop-options.js';
 import { PropValidation } from '../src/lib/prop-validation.js';
-import { transformAndValidateSyncTest } from '../src/lib/v0/common/transform-and-validate.js';
 
 describe('Object Array Validation', () => {
   class Obj {

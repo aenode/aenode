@@ -16,23 +16,36 @@ export default [
                 'data:*',
                 'node:lib',
                 'shared:lib',
+                'nx:plugin',
               ],
             },
             {
               sourceTag: 'client:*',
-              onlyDependOnLibsWithTags: ['client:lib', 'shared:lib'],
+              onlyDependOnLibsWithTags: [
+                'client:lib',
+                'shared:lib',
+                'nx:plugin',
+              ],
             },
             {
               sourceTag: 'node:lib',
-              onlyDependOnLibsWithTags: ['node:lib', 'shared:lib'],
+              onlyDependOnLibsWithTags: ['node:lib', 'shared:lib', 'nx:plugin'],
             },
             {
               sourceTag: 'client:lib',
-              onlyDependOnLibsWithTags: ['client:lib', 'shared:lib'],
+              onlyDependOnLibsWithTags: [
+                'client:lib',
+                'shared:lib',
+                'nx:plugin',
+              ],
             },
             {
               sourceTag: 'data:*',
-              onlyDependOnLibsWithTags: ['node:lib', 'shared:lib'],
+              onlyDependOnLibsWithTags: ['node:lib', 'shared:lib', 'nx:plugin'],
+            },
+            {
+              sourceTag: 'nx:plugin',
+              onlyDependOnLibsWithTags: ['node:lib', 'shared:lib', 'nx:plugin'],
             },
           ],
         },

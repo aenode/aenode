@@ -10,6 +10,7 @@ export default [
       '**/prisma.config.*',
       '**/eslint.config.*',
       '**/public',
+      '**/generated',
     ],
   },
 ];

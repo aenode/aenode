@@ -67,7 +67,10 @@
       "path": "modules/otp"
     },
     {
-      "path": "libs/gen"
+      "path": "libs/codify"
+    },
+    {
+      "path": "libs/printers"
     }
   ]
 }

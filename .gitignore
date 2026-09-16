@@ -5,7 +5,7 @@ dist
 tmp
 out-tsc
 test-output
-generated
+generated/*
 
 
 
