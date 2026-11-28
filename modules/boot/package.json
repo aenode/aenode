@@ -1,0 +1,54 @@
+{
+  "name": "@aenode/boot",
+  "description": "Project is generated from @aenode/plugin:library",
+  "version": "0.0.1",
+  "author": {
+    "name": "Ahmet Emrebas",
+    "email": "aenode+npm@proton.me",
+    "url": "https://aenode.github.io"
+  },
+  "homepage": "https://aenode.github.io/aenode/aenode/modules/boot",
+  "publishConfig": {
+    "access": "public",
+    "tag": "latest"
+  },
+  "funding": ["https://cash.app/$puqlib"],
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "@aenode/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "bin",
+    "dist",
+    "!**/*.tsbuildinfo"
+  ],
+  "nx": {
+    "sourceRoot": "modules/boot/src",
+    "tags": [
+      "node:lib"
+    ],
+    "targets": {
+      "build": {},
+      "doc": {}
+    }
+  },
+  "dependencies": {
+    "@swc/helpers": "~0.5.18"
+  },
+  "peerDependencies": {
+    "@nestjs/common": "^12.6.3",
+    "@nestjs/config": "^12.1.1",
+    "@nestjs/core": "^12.6.3",
+    "@nestjs/platform-express": "^12.6.3",
+    "@nestjs/swagger": "^12.1.3"
+  }
+}

@@ -26,6 +26,15 @@
     },
     {
       "path": "./apps/aenode"
+    },
+    {
+      "path": "modules/prisma"
+    },
+    {
+      "path": "modules/auth"
+    },
+    {
+      "path": "modules/boot"
     }
   ]
 }
