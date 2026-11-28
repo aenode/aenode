@@ -82,6 +82,30 @@
       "options": {
         "command": "docker rm -f aenode-$(basename {projectRoot}) 2>/dev/null; docker run --name aenode-$(basename {projectRoot}) -p $PORT:$PORT -e PORT=$PORT aenode-$(basename {projectRoot})"
       }
+    },
+    "prisma:generate": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["docker-build"],
+      "options": {
+        "command": "bunx prisma generate",
+        "cwd": "{projectRoot}"
+      }
+    },
+    "prisma:migrate": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["docker-build"],
+      "options": {
+        "command": "bunx prisma migrate dev --name updated",
+        "cwd": "{projectRoot}"
+      }
+    },
+    "prisma:reset": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["docker-build"],
+      "options": {
+        "command": "bunx prisma migrate reset dev --name updated",
+        "cwd": "{projectRoot}"
+      }
     }
   },
   "generators": {

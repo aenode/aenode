@@ -27,11 +27,13 @@
     "@swc/helpers": "~0.5.18",
     "@types/node": "^22.0.0",
     "@vitest/coverage-v8": "~5.0.1",
+    "dotenv": "^18.0.10",
     "eslint": "^9.8.0",
     "eslint-config-prettier": "^10.0.0",
     "jsonc-eslint-parser": "^2.1.0",
     "nx": "24.0.7",
     "prettier": "~3.6.2",
+    "prisma": "7.8.0",
     "tslib": "^2.3.0",
     "typedoc": "^0.28.20",
     "typescript": "~6.0.3",
@@ -45,7 +47,8 @@
     "libs/*",
     "apps/*",
     "tools/*",
-    "modules/*"
+    "modules/*",
+    "databases/*"
   ],
   "nx": {
     "includedScripts": [],

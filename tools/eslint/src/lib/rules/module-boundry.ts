@@ -10,7 +10,12 @@ export default [
           depConstraints: [
             {
               sourceTag: 'server:*',
-              onlyDependOnLibsWithTags: ['server:*', 'data:*', 'node:lib', 'shared:lib'],
+              onlyDependOnLibsWithTags: [
+                'server:*',
+                'data:*',
+                'node:lib',
+                'shared:lib',
+              ],
             },
             {
               sourceTag: 'client:*',
@@ -23,10 +28,6 @@ export default [
             {
               sourceTag: 'client:lib',
               onlyDependOnLibsWithTags: ['client:lib', 'shared:lib'],
-            },
-            {
-              sourceTag: '*',
-              onlyDependOnLibsWithTags: ['shared:lib'],
             },
           ],
         },

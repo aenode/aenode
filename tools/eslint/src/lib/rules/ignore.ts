@@ -5,7 +5,6 @@ export default [
       '**/node_modules',
       '**/tmp',
       '**/temp',
-      '**/generated',
       '**/out-tsc',
       '**/vitest.config.*',
       '**/prisma.config.*',

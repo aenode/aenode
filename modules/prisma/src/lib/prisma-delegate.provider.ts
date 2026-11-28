@@ -5,7 +5,7 @@ export const PRISMA_DELEGATE_TOKEN = 'PRISMA_DELEGATE_TOKEN';
 
 export function getPrismaDelegateToken(
   modelName: string,
-  connectionName?: string,
+  connectionName: string | undefined,
 ): string {
   return [connectionName, modelName, PRISMA_DELEGATE_TOKEN]
     .filter((e) => e)
@@ -15,7 +15,7 @@ export function getPrismaDelegateToken(
 
 export function providePrismaDelegate<T extends { [name: string]: unknown }>(
   modelName: string,
-  connectionName?: string,
+  connectionName: string | undefined,
 ): Provider {
   return {
     provide: getPrismaDelegateToken(modelName, connectionName),

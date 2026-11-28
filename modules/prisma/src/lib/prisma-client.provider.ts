@@ -5,7 +5,9 @@ import { getPrismaPgAdapterToken } from './prisma-pg-adapter-provider.js';
 
 export const PRISMA_CLIENT_TOKEN = 'PRISMA_CLIENT_TOKEN';
 
-export function getPrismaClientToken(connectionName?: string): string {
+export function getPrismaClientToken(
+  connectionName: string | undefined,
+): string {
   return [connectionName, PRISMA_CLIENT_TOKEN]
     .filter((e) => e)
     .map((e) => e?.toUpperCase())
@@ -14,7 +16,7 @@ export function getPrismaClientToken(connectionName?: string): string {
 
 export function providePrismaClient(
   client: Type<PrismaClient>,
-  connectionName?: string,
+  connectionName: string | undefined,
 ): Provider {
   return {
     provide: getPrismaClientToken(connectionName),

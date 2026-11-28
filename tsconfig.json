@@ -35,6 +35,15 @@
     },
     {
       "path": "modules/boot"
+    },
+    {
+      "path": "databases/iam"
+    },
+    {
+      "path": "databases/iam-db"
+    },
+    {
+      "path": "databases/con-db"
     }
   ]
 }

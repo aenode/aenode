@@ -1,20 +1,25 @@
 import '@nestjs/platform-express';
 //
 import { Logger } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
-import type { NestExpressApplication } from '@nestjs/platform-express';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
-import { AppConfigService } from './app/app-config.service.js';
 import { AppModule } from './app/app.module.js';
 
 export async function bootstrap() {
-  const app =
-    await NestFactory.create<NestExpressApplication>(AppModule);
-  const { NAME, TITLE, DESCRIPTION, PORT } =
-    app.get(AppConfigService);
+  const app = await NestFactory.create(AppModule);
+  const config = app.get(ConfigService);
+
+  const NAME = config.getOrThrow<string>('NAME');
+  const TITLE = config.getOrThrow<string>('TITLE');
+  const DESCRIPTION = config.getOrThrow<string>('DESCRIPTION');
+  const PORT = config.getOrThrow<number>('PORT');
+
   const logger = new Logger(NAME);
 
-  app.setGlobalPrefix('api', { exclude: ['health/{*path}'] });
+  app.setGlobalPrefix('api', {
+    exclude: ['health/{*path}', 'docs/{*path}'],
+  });
 
   {
     const swaggerConfig = new DocumentBuilder()
@@ -23,11 +28,9 @@ export async function bootstrap() {
       .setDescription(DESCRIPTION)
       .build();
 
-    const swaggerDoc = SwaggerModule.createDocument(
-      app,
-      swaggerConfig,
-      { autoTagControllers: true },
-    );
+    const swaggerDoc = SwaggerModule.createDocument(app, swaggerConfig, {
+      autoTagControllers: true,
+    });
     SwaggerModule.setup('docs', app, swaggerDoc);
   }
 

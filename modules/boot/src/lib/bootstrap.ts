@@ -6,9 +6,8 @@ import { NestFactory } from '@nestjs/core';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 
-export async function boot(appModule: Type) {
-  const app =
-    await NestFactory.create<NestExpressApplication>(appModule);
+export async function bootstrap(appModule: Type) {
+  const app = await NestFactory.create<NestExpressApplication>(appModule);
   const config = app.get(ConfigService);
 
   const NAME = config.getOrThrow<string>('NAME');
@@ -29,11 +28,9 @@ export async function boot(appModule: Type) {
       .setDescription(DESCRIPTION)
       .build();
 
-    const swaggerDoc = SwaggerModule.createDocument(
-      app,
-      swaggerConfig,
-      { autoTagControllers: true },
-    );
+    const swaggerDoc = SwaggerModule.createDocument(app, swaggerConfig, {
+      autoTagControllers: true,
+    });
     SwaggerModule.setup('docs', app, swaggerDoc);
   }
 

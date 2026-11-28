@@ -5,16 +5,16 @@ import { Duration, Env } from './env.js';
 
 export const PRISMA_PG_ADAPTER_TOKEN = 'PRISMA_PG_ADAPTER_TOKEN';
 
-export function getPrismaPgAdapterToken(connectionName?: string) {
+export function getPrismaPgAdapterToken(connectionName: string | undefined) {
   return [connectionName, PRISMA_PG_ADAPTER_TOKEN]
     .filter((e) => e)
     .map((e) => e?.toUpperCase())
     .join('_');
 }
 
-export function providePgAdapter(): Provider {
+export function providePgAdapter(connectionName: string | undefined): Provider {
   return {
-    provide: '',
+    provide: getPrismaPgAdapterToken(connectionName),
     inject: [ConfigService],
     useFactory(config: ConfigService) {
       const SCHEMA = config.get(Env.DATABASE_SCHEMA, 'public');

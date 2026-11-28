@@ -1,5 +1,6 @@
 import { names } from '@aenode/names';
 import { type DynamicModule, Module, type Type } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
 import type { PrismaClient } from '@prisma/client/extension';
 import {
   getPrismaClientToken,
@@ -9,8 +10,14 @@ import {
   getPrismaDelegateToken,
   providePrismaDelegate,
 } from './prisma-delegate.provider.js';
+import {
+  getPrismaPgAdapterToken,
+  providePgAdapter,
+} from './prisma-pg-adapter-provider.js';
 
-@Module({})
+@Module({
+  imports: [ConfigModule],
+})
 export class PrismaClientModule {
   static forRoot(
     prismaClient: Type<PrismaClient>,
@@ -19,8 +26,14 @@ export class PrismaClientModule {
     return {
       module: PrismaClientModule,
       global: true,
-      providers: [providePrismaClient(prismaClient, connectionName)],
-      exports: [getPrismaClientToken(connectionName)],
+      providers: [
+        providePgAdapter(connectionName),
+        providePrismaClient(prismaClient, connectionName),
+      ],
+      exports: [
+        getPrismaPgAdapterToken(connectionName),
+        getPrismaClientToken(connectionName),
+      ],
     };
   }
 
