@@ -38,6 +38,9 @@
     "dist",
     "!**/*.tsbuildinfo"
   ],
+  "bin": {
+    "aenode-prisma-nestjs": "./bin/nestjs.mjs"
+  },
   "nx": {
     "sourceRoot": "modules/prisma/src",
     "tags": [
@@ -50,6 +53,7 @@
   },
   "dependencies": {
     "@aenode/names": "workspace:*",
+    "@prisma/generator-helper": "^7.10.1",
     "@swc/helpers": "~0.5.18"
   },
   "peerDependencies": {

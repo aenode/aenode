@@ -3,6 +3,10 @@ generator client {
   output   = "../src/generated/prisma"
 }
 
+generator nestjs {
+  provider = "aenode-prisma-nestjs"
+}
+
 datasource db {
   provider = "postgresql"
 }
@@ -26,13 +30,14 @@ model User {
   userPermissions UserPermission[]
   sessions        Session[]
   otp             Otp?
+  tags            String[]
+  notes           Json?
 
   @@map("users")
 }
 
 model Role {
-  id   Int    @id @default(autoincrement())
-  uuid String @unique @default(uuid(7)) @db.Uuid
+  id Int @id @default(autoincrement())
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
@@ -46,8 +51,7 @@ model Role {
 }
 
 model UserRole {
-  id   Int    @id @default(autoincrement())
-  uuid String @unique @default(uuid(7)) @db.Uuid
+  id Int @id @default(autoincrement())
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
@@ -64,8 +68,7 @@ model UserRole {
 }
 
 model Permission {
-  id   Int    @id @default(autoincrement())
-  uuid String @unique @default(uuid(7)) @db.Uuid
+  id Int @id @default(autoincrement())
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
@@ -79,8 +82,7 @@ model Permission {
 }
 
 model UserPermission {
-  id   Int    @id @default(autoincrement())
-  uuid String @unique @default(uuid(7)) @db.Uuid
+  id Int @id @default(autoincrement())
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
@@ -119,9 +121,10 @@ model Otp {
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
-  isEnabled Boolean  @default(false)
+  isActive  Boolean  @default(true)
 
-  secret String
+  secret    String
+  isEnabled Boolean @default(false)
 
   user   User @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
   userId Int  @unique @map("user_id")

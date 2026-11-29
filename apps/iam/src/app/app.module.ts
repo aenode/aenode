@@ -13,7 +13,6 @@ import { randomUUID } from 'node:crypto';
 import { DataModule } from '../data/data.module.js';
 import { UserService } from '../data/user/user.service.js';
 import { HealthModule } from '../health/health.module.js';
-import { AppConfigService } from './app-config.service.js';
 import { AppController } from './app.controller.js';
 import { ResourcesModule } from './resources/resources.module.js';
 
@@ -30,7 +29,6 @@ import { ResourcesModule } from './resources/resources.module.js';
     ResourcesModule,
   ],
   controllers: [AppController],
-  providers: [AppConfigService],
 })
 export class AppModule implements OnModuleInit, OnApplicationShutdown {
   constructor(

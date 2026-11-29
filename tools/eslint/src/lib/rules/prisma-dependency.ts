@@ -15,7 +15,16 @@ export default [
             '{projectRoot}/test/**/*.ts',
           ],
 
-          ignoredDependencies: ['@aenode/eslint', 'vitest', '@prisma/client'],
+          ignoredDependencies: [
+            '@aenode/eslint',
+            'class-validator',
+            'class-transformer',
+            '@nestjs/common',
+            '@nestjs/core',
+            '@nestjs/swagger',
+            'vitest',
+            '@prisma/client',
+          ],
         },
       ],
     },

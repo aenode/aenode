@@ -5,6 +5,7 @@ export default [
       '@nx/enforce-module-boundaries': [
         'error',
         {
+          allowCircularSelfDependency: true,
           enforceBuildableLibDependency: true,
           allow: ['^.*/eslint(\\.base)?\\.config\\.[cm]?[jt]s$'],
           depConstraints: [
@@ -28,6 +29,10 @@ export default [
             {
               sourceTag: 'client:lib',
               onlyDependOnLibsWithTags: ['client:lib', 'shared:lib'],
+            },
+            {
+              sourceTag: 'data:*',
+              onlyDependOnLibsWithTags: ['node:lib', 'shared:lib'],
             },
           ],
         },

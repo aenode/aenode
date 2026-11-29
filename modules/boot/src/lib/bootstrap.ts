@@ -1,10 +1,28 @@
-import { Logger, type Type } from '@nestjs/common';
+import {
+  Logger,
+  type CanActivate,
+  type ExceptionFilter,
+  type NestInterceptor,
+  type NestMiddleware,
+  type PipeTransform,
+  type Type,
+} from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 
-export async function bootstrap(appModule: Type) {
-  const app = await NestFactory.create(appModule);
+export type BootstrapOptions = {
+  appModule: Type;
+  middlewares?: NestMiddleware[];
+  interceptors?: NestInterceptor[];
+  guargs?: CanActivate[];
+  pipes?: PipeTransform[];
+  filters?: ExceptionFilter[];
+};
+
+export async function bootstrap(options: BootstrapOptions) {
+  const app = await NestFactory.create(options.appModule);
+
   const config = app.get(ConfigService);
 
   const NAME = config.getOrThrow<string>('NAME');
@@ -13,6 +31,22 @@ export async function bootstrap(appModule: Type) {
   const PORT = config.getOrThrow<number>('PORT');
 
   const logger = new Logger(NAME);
+
+  if (options.middlewares && options.middlewares.length > 0) {
+    app.use(...options.middlewares);
+  }
+
+  if (options.interceptors && options.interceptors.length > 0) {
+    app.useGlobalInterceptors(...options.interceptors);
+  }
+
+  if (options.pipes && options.pipes.length > 0) {
+    app.useGlobalPipes(...options.pipes);
+  }
+
+  if (options.filters && options.filters.length > 0) {
+    app.useGlobalFilters(...options.filters);
+  }
 
   app.setGlobalPrefix('api', {
     exclude: ['health/{*path}', 'docs/{*path}'],

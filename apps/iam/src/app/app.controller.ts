@@ -1,12 +1,19 @@
+import { Public } from '@aenode/auth';
 import { Controller, Get } from '@nestjs/common';
-import { AppConfigService } from './app-config.service.js';
+import { ConfigService } from '@nestjs/config';
 
+@Public()
 @Controller()
 export class AppController {
-  constructor(public readonly appConfig: AppConfigService) {}
+  constructor(public readonly config: ConfigService) {}
 
   @Get('info')
   info() {
-    return this.appConfig.CONFIG;
+    return {
+      NAME: this.config.get('NAME'),
+      PORT: this.config.get('PORT'),
+      TITLE: this.config.get('TITLE'),
+      DESCRIPTION: this.config.get('DESCRIPTION'),
+    };
   }
 }
