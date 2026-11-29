@@ -28,31 +28,37 @@
       "default": "./dist/index.js"
     },
     "./angular": {
+      "@aenode/source": "./src/lib/angular.ts",
       "types": "./dist/lib/angular.d.ts",
       "import": "./dist/lib/angular.js",
       "default": "./dist/lib/angular.js"
     },
     "./nestjs": {
+      "@aenode/source": "./src/lib/nestjs.ts",
       "types": "./dist/lib/nestjs.d.ts",
       "import": "./dist/lib/nestjs.js",
       "default": "./dist/lib/nestjs.js"
     },
     "./nodejs": {
+      "@aenode/source": "./src/lib/nodejs.ts",
       "types": "./dist/lib/nodejs.d.ts",
       "import": "./dist/lib/nodejs.js",
       "default": "./dist/lib/nodejs.js"
     },
     "./shared": {
+      "@aenode/source": "./src/lib/shared.ts",
       "types": "./dist/lib/shared.d.ts",
       "import": "./dist/lib/shared.js",
       "default": "./dist/lib/shared.js"
     },
     "./nx-plugin": {
+      "@aenode/source": "./src/lib/nx-plugin.ts",
       "types": "./dist/lib/nx-plugin.d.ts",
       "import": "./dist/lib/nx-plugin.js",
       "default": "./dist/lib/nx-plugin.js"
     },
     "./dev": {
+      "@aenode/source": "./src/lib/dev.ts",
       "types": "./dist/lib/dev.d.ts",
       "import": "./dist/lib/dev.js",
       "default": "./dist/lib/dev.js"

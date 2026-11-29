@@ -1,6 +1,6 @@
 export default [
   {
-    files: ['**/package.json'],
+    files: ['**/*.json'],
     languageOptions: {
       parser: await import('jsonc-eslint-parser'),
     },
@@ -14,11 +14,14 @@ export default [
             '{projectRoot}/prisma.config.ts',
             '{projectRoot}/test/**/*.ts',
           ],
+
           ignoredDependencies: [
+            '@aenode/eslint',
             '@nestjs/core',
             '@nestjs/platform-express',
             'reflect-metadata',
             'rxjs',
+            'vitest',
           ],
         },
       ],

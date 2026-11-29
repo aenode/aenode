@@ -1,3 +1,3 @@
-import config from '@aenode/eslint/nodejs';
+import config from '@aenode/eslint/nestjs';
 
 export default [...config];
