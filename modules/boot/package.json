@@ -12,7 +12,9 @@
     "access": "public",
     "tag": "latest"
   },
-  "funding": ["https://cash.app/$puqlib"],
+  "funding": [
+    "https://cash.app/$puqlib"
+  ],
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -21,6 +23,7 @@
     "./package.json": "./package.json",
     ".": {
       "@aenode/source": "./src/index.ts",
+      "bun": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "default": "./dist/index.js"
@@ -48,7 +51,6 @@
     "@nestjs/common": "^12.6.3",
     "@nestjs/config": "^12.1.1",
     "@nestjs/core": "^12.6.3",
-    "@nestjs/platform-express": "^12.6.3",
     "@nestjs/swagger": "^12.1.3"
   }
 }

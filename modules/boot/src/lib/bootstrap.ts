@@ -1,13 +1,10 @@
-import '@nestjs/platform-express';
-//
 import { Logger, type Type } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
-import type { NestExpressApplication } from '@nestjs/platform-express';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 
 export async function bootstrap(appModule: Type) {
-  const app = await NestFactory.create<NestExpressApplication>(appModule);
+  const app = await NestFactory.create(appModule);
   const config = app.get(ConfigService);
 
   const NAME = config.getOrThrow<string>('NAME');

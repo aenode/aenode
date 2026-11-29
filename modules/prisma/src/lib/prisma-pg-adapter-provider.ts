@@ -55,7 +55,6 @@ export function providePgAdapter(connectionName: string | undefined): Provider {
           query_timeout: QUERY_TIMEOUT,
           statement_timeout: STATEMENT_TIMEOUT,
         },
-
         { schema: SCHEMA },
       );
 
