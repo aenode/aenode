@@ -90,6 +90,10 @@
         "@prisma/client": "7.8.0",
         "@swc/helpers": "~0.5.18",
       },
+      "devDependencies": {
+        "dotenv": "^18.0.10",
+        "prisma": "7.8.0",
+      },
     },
     "libs/fs": {
       "name": "@aenode/fs",

@@ -1,3 +1,4 @@
 import common from './rules/common.js';
+import dependency from './rules/dependency.js';
 
-export default [...common];
+export default [...common, ...dependency];

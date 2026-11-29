@@ -1,0 +1,20 @@
+{
+  "prisma.model": {
+    "prefix": "prisma.model",
+    "description": "Prisma model template with timestamps and id",
+    "body": [
+      "model $1 {",
+      "  id   Int    @id @default(autoincrement())",
+      "  uuid String @unique @default(uuid(7)) @db.Uuid",
+      "",
+      "  createdAt DateTime @default(now()) @map(\"created_at\")",
+      "  updatedAt DateTime @updatedAt @map(\"updated_at\")",
+      "  isActive  Boolean  @default(true) @map(\"is_active\")",
+      "",
+      " $0",
+      "@@map(\"${1/(^[A-Z])|([A-Z])/${1:/downcase}${2:+_}${2:/downcase}/g}s\")",
+      "}",
+    ],
+    "scope": "prisma",
+  },
+}

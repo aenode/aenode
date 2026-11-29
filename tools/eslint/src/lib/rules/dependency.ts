@@ -1,6 +1,6 @@
 export default [
   {
-    files: ['**/*.json'],
+    files: ['**/package.json'],
     rules: {
       '@nx/dependency-checks': [
         'error',

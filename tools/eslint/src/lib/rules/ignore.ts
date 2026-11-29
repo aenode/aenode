@@ -8,7 +8,6 @@ export default [
       '**/out-tsc',
       '**/vitest.config.*',
       '**/prisma.config.*',
-      '**/prisma.config.*',
       '**/eslint.config.*',
       '**/public',
     ],

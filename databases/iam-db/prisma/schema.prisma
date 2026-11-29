@@ -1,8 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
@@ -16,10 +11,121 @@ model User {
   id   Int    @id @default(autoincrement())
   uuid String @unique @default(uuid(7)) @db.Uuid
 
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  isActive  Boolean  @default(true) @map("is_active")
+
   username String @unique @db.VarChar(255)
   password String
 
-  firstName  String
-  lastName   String
-  middleName String?
+  firstName  String  @map("first_name") @db.VarChar(255)
+  lastName   String  @map("last_name") @db.VarChar(255)
+  middleName String? @map("middle_name") @db.VarChar(255)
+
+  userRoles       UserRole[]
+  userPermissions UserPermission[]
+  sessions        Session[]
+  otp             Otp?
+
+  @@map("users")
+}
+
+model Role {
+  id   Int    @id @default(autoincrement())
+  uuid String @unique @default(uuid(7)) @db.Uuid
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  isActive  Boolean  @default(true) @map("is_active")
+
+  name String @unique @db.VarChar(255)
+
+  userRoles UserRole[]
+
+  @@map("roles")
+}
+
+model UserRole {
+  id   Int    @id @default(autoincrement())
+  uuid String @unique @default(uuid(7)) @db.Uuid
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  isActive  Boolean  @default(true) @map("is_active")
+
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  userId Int  @map("user_id")
+
+  role   Role @relation(fields: [roleId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  roleId Int  @map("role_id")
+
+  @@unique([userId, roleId])
+  @@map("user_roles")
+}
+
+model Permission {
+  id   Int    @id @default(autoincrement())
+  uuid String @unique @default(uuid(7)) @db.Uuid
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  isActive  Boolean  @default(true) @map("is_active")
+
+  name String @unique @db.VarChar(255)
+
+  userPermissions UserPermission[]
+
+  @@map("permissions")
+}
+
+model UserPermission {
+  id   Int    @id @default(autoincrement())
+  uuid String @unique @default(uuid(7)) @db.Uuid
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  isActive  Boolean  @default(true) @map("is_active")
+
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  userId Int  @map("user_id")
+
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  permissionId Int        @map("permission_id")
+
+  @@unique([userId, permissionId])
+  @@map("user_permissions")
+}
+
+model Session {
+  id Int @id @default(autoincrement())
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  isActive  Boolean  @default(true) @map("is_active")
+
+  ipAddress  String @map("ip_address") @db.VarChar(255)
+  agent      String @map("agent") @db.VarChar(255)
+  deviceUUID String @default(uuid(7)) @map("device_uuid")
+
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  userId Int  @map("user_id")
+
+  @@index([userId])
+  @@map("sessions")
+}
+
+model Otp {
+  id Int @id @default(autoincrement())
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  isEnabled Boolean  @default(false)
+
+  secret String
+
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  userId Int  @unique @map("user_id")
+
+  @@index([userId])
+  @@map("otps")
 }

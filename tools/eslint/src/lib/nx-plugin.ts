@@ -1,8 +1,9 @@
 import common from './rules/common.js';
+import dependency from './rules/dependency.js';
 
 export default [
   ...common,
-
+  ...dependency,
   {
     files: ['**/package.json', '**/generators.json'],
     rules: {

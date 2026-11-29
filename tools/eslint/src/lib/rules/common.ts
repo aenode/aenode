@@ -1,5 +1,4 @@
 import nx from '@nx/eslint-plugin';
-import dependency from './dependency.js';
 import ignore from './ignore.js';
 import moduleBoundry from './module-boundry.js';
 import noUndefined from './no-undefined.js';
@@ -13,7 +12,6 @@ export default [
 
   ...ignore,
   ...moduleBoundry,
-  ...dependency,
   ...noUndefined,
   ...noUnusedVars,
   ...protocol,
