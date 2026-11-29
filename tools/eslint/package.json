@@ -45,6 +45,12 @@
       "import": "./dist/lib/nodejs.js",
       "default": "./dist/lib/nodejs.js"
     },
+    "./prisma": {
+      "@aenode/source": "./src/lib/prisma.ts",
+      "types": "./dist/lib/prisma.d.ts",
+      "import": "./dist/lib/prisma.js",
+      "default": "./dist/lib/prisma.js"
+    },
     "./shared": {
       "@aenode/source": "./src/lib/shared.ts",
       "types": "./dist/lib/shared.d.ts",

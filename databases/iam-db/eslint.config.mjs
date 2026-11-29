@@ -1,3 +1,3 @@
-import config from '@aenode/eslint/nodejs';
+import config from '@aenode/eslint/prisma';
 
 export default [...config];

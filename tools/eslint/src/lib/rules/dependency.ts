@@ -11,6 +11,7 @@ export default [
             '{projectRoot}/prisma.config.ts',
             '{projectRoot}/test/**/*.ts',
           ],
+          ignoredDependencies: ['@aenode/eslint', 'vitest'],
         },
       ],
     },
