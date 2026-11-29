@@ -1,3 +1,4 @@
+import { AuthModule } from '@aenode/auth';
 import { PrismaClient } from '@aenode/iam-db/client';
 import { InjectPrismaClient, PrismaClientModule } from '@aenode/prisma';
 import {
@@ -22,6 +23,7 @@ import { ResourcesModule } from './resources/resources.module.js';
     HealthModule,
     EventEmitterModule.forRoot({ delimiter: '.' }),
     ScheduleModule.forRoot(),
+    AuthModule,
     PrismaClientModule.forRoot(PrismaClient),
 
     DataModule,

@@ -1,3 +1,4 @@
+import { Public } from '@aenode/auth';
 import { Controller, Get } from '@nestjs/common';
 import {
   HealthCheck,
@@ -5,6 +6,7 @@ import {
   PrismaHealthIndicator,
 } from '@nestjs/terminus';
 
+@Public()
 @Controller('health')
 export class HealthController {
   constructor(

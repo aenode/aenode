@@ -5,6 +5,7 @@ export const PERMISSINS_METADATA_TOKEN = Symbol('PERMISSINS_METADATA_TOKEN');
 
 /**
  * Set required permissions for the target operation or resource
+ *
  * @param permissions
  * @returns
  */
@@ -13,6 +14,7 @@ export const Permissions = (permissions: string[]) =>
 
 /**
  * Get required permissions for the target operation or resource
+ *
  * @param context
  * @param reflector
  * @returns

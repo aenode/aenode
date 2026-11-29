@@ -12,6 +12,11 @@
     "access": "public",
     "tag": "latest"
   },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/<%- username %>/<%- orgname %>",
+    "directory": "<%- directory %>"
+  },
   "funding":["<%- funding %>"],
   "type": "module",
   "main": "./dist/index.js",

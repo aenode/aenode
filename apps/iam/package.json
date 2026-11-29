@@ -50,6 +50,7 @@
     }
   },
   "dependencies": {
+    "@aenode/auth": "workspace:*",
     "@aenode/boot": "workspace:*",
     "@aenode/iam-db": "workspace:*",
     "@aenode/prisma": "workspace:*",

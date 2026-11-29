@@ -37,4 +37,5 @@ export async function bootstrap(appModule: Type) {
   await app.listen(PORT);
 
   logger.log(`up and running at ${await app.getUrl()}`);
+  logger.log(`swagger-ui at ${await app.getUrl()}/docs`);
 }
