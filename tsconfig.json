@@ -44,6 +44,15 @@
     },
     {
       "path": "modules/prop"
+    },
+    {
+      "path": "libs/hash"
+    },
+    {
+      "path": "libs/encrypt"
+    },
+    {
+      "path": "modules/encryption"
     }
   ]
 }

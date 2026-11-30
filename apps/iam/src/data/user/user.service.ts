@@ -1,5 +1,10 @@
+import { hashPassword } from '@aenode/hash';
 import type { Prisma } from '@aenode/iam-db/client';
-import { UserDelegateService } from '@aenode/iam-db/nestjs';
+import {
+  UserCreateDto,
+  UserDelegateService,
+  UserUpdateDto,
+} from '@aenode/iam-db/nestjs';
 import { InjectPrismaDelegate } from '@aenode/prisma';
 import { Injectable } from '@nestjs/common';
 
@@ -9,10 +14,14 @@ export class UserService extends UserDelegateService {
     super(delegate);
   }
 
-  override get include(): Prisma.UserInclude {
-    return {
-      userRoles: { include: { role: true } },
-      userPermissions: { include: { permission: true } },
-    };
+  protected override async prepareData<T extends UserCreateDto | UserUpdateDto>(
+    data: T,
+  ): Promise<T> {
+    const rdata = { ...data };
+    if (rdata.password !== undefined) {
+      rdata.password = await hashPassword(rdata.password);
+    }
+
+    return rdata;
   }
 }

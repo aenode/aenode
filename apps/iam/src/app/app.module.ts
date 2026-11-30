@@ -1,20 +1,14 @@
 import { AuthModule } from '@aenode/auth';
 import { PrismaClient } from '@aenode/iam-db/client';
-import type { UserCreateDto } from '@aenode/iam-db/nestjs';
 import { InjectPrismaClient, PrismaClientModule } from '@aenode/prisma';
-import {
-  Module,
-  type OnApplicationShutdown,
-  type OnModuleInit,
-} from '@nestjs/common';
+import { Module, type OnApplicationShutdown } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { EventEmitterModule } from '@nestjs/event-emitter';
 import { ScheduleModule } from '@nestjs/schedule';
 import { ApiModule } from '../api/api.module.js';
-import { UserDataModule } from '../data/index.js';
-import { UserService } from '../data/user/user.service.js';
 import { HealthModule } from '../health/health.module.js';
 import { AppController } from './app.controller.js';
+import { SeedModule } from './seed.module.js';
 
 @Module({
   imports: [
@@ -22,30 +16,16 @@ import { AppController } from './app.controller.js';
     HealthModule,
     EventEmitterModule.forRoot({ delimiter: '.' }),
     ScheduleModule.forRoot(),
-    AuthModule,
+    AuthModule.forRoot(),
     ApiModule,
     PrismaClientModule.forRoot(PrismaClient),
-    UserDataModule,
+    SeedModule,
   ],
   controllers: [AppController],
 })
-export class AppModule implements OnModuleInit, OnApplicationShutdown {
-  constructor(
-    @InjectPrismaClient() protected readonly client: PrismaClient,
-    protected readonly userService: UserService,
-  ) {}
+export class AppModule implements OnApplicationShutdown {
+  constructor(@InjectPrismaClient() protected readonly client: PrismaClient) {}
 
-  async onModuleInit() {
-    const data: UserCreateDto = {
-      username: 'aenode+root@proton.me',
-      firstName: 'Ahmet',
-      lastName: 'Emrebas',
-      password: '!Password123.',
-      tags: [],
-    };
-
-    this.userService.upsertOneByUsername(data);
-  }
   async onApplicationShutdown() {
     await this.client.$disconnect();
   }

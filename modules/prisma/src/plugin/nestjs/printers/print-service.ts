@@ -10,7 +10,7 @@ export function printUpsertByMethod(
 
   return [
     `  async upsertOneBy${pascal}(data: ${modelName}CreateDto) {`,
-    `    data = await this.beforeUpsert(data);`,
+    `    data = await this.prepareData(data)`,
     `    return await this.delegate.upsert({ where: { ${camel}: data.${camel}, isActive: true }, create: data, update: {...data, isActive: true } });`,
     `  }`,
   ].join('\n');
@@ -30,7 +30,7 @@ export function __printUpsertCompositeMethod(
 
   return [
     `  async upsertOneBy${compositeMethodSuffix}(data: ${modelName}CreateDto){`,
-    `    data = await this.beforeUpsert(data)`,
+    `    data = await this.prepareData(data)`,
     `    return await this.delegate.upsert({ where: { ${compositeWhereName}: { ${compositeWhereOptins} }, isActive: true }, create: data, update: {...data, isActive: true } })`,
     `  }`,
   ].join('\n');
@@ -128,7 +128,7 @@ export function printUpdateByMethod(modelName: string, field: DMMF.Field) {
 
   return [
     `  async updateOneBy${pascal}(${camel}: ${type}, data: ${modelName}UpdateDto) {`,
-    `    data = await this.beforeUpdate(await this.beforeCreateAndUpdate(data));`,
+    `    data = await this.prepareData(data)`,
     `    return await this.delegate.update({ where: { ${camel}, isActive: true }, data });`,
     `  }`,
   ].join('\n');
@@ -297,7 +297,7 @@ export function printService(model: DMMF.Model) {
     ``,
     ``,
     `  async createOne(data: ${modelName}CreateDto) {`,
-    `    data = await this.beforeCreate(await this.beforeCreateAndUpdate(data));`,
+    `    data = await this.prepareData(data)`,
     `    return await this.delegate.create({ data });`,
     `  }`,
 
@@ -314,31 +314,16 @@ export function printService(model: DMMF.Model) {
     deleteByMethods,
     isExistMethod,
 
-    `  get include(): P.Prisma.${modelName}Include { `,
-    `     return { ${includeOptions} }`,
+    `  get include() { `,
+    `     return { ${includeOptions} } satisfies P.Prisma.${modelName}Include;`,
     `  }`,
 
-    `  protected async beforeUpdate(data: ${modelName}UpdateDto): Promise<${modelName}UpdateDto> {`,
-    `    return data;`,
-    `  }`,
-    ` `,
-
-    `  protected async beforeUpsert<T extends ${modelName}CreateDto | ${modelName}UpdateDto>(`,
-    `    data: T,`,
-    `  ): Promise<T> {`,
-
-    `  `,
+    `  protected async prepareData<T extends ${modelName}CreateDto | ${modelName}UpdateDto>(data: T) {`,
     `    return data;`,
     `  }`,
     `  `,
-    `  protected async beforeCreate(data: ${modelName}CreateDto): Promise<${modelName}CreateDto> {`,
-    `    return data;`,
-    `  }`,
-    ``,
-    `  protected async beforeCreateAndUpdate<T extends ${modelName}UpdateDto | ${modelName}CreateDto>(`,
-    `    data: T,`,
-    `  ): Promise<T> {`,
-    `    return data;`,
+    `  protected async prepareQuery<T extends ${modelName}FindManyDto>(query: T | undefined) {`,
+    `    return query;`,
     `  }`,
 
     `}`,

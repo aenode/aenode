@@ -58,11 +58,13 @@
     }
   },
   "dependencies": {
-    "@aenode/prop": "workspace:*",
     "@aenode/auth": "workspace:*",
     "@aenode/boot": "workspace:*",
+    "@aenode/encryption": "workspace:*",
+    "@aenode/hash": "workspace:*",
     "@aenode/iam-db": "workspace:*",
     "@aenode/prisma": "workspace:*",
+    "@aenode/prop": "workspace:*",
     "@nestjs/common": "^12.6.3",
     "@nestjs/config": "^12.1.1",
     "@nestjs/core": "^12.6.3",

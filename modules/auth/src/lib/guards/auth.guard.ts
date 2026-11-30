@@ -7,14 +7,17 @@ import {
 import { Reflector } from '@nestjs/core';
 import { JwtService } from '@nestjs/jwt';
 import { isPublic } from '../metadata/public.js';
-import type { AuthRequest } from '../types/auth-request.js';
+import { AuthUserService } from '../services/auth-user.service.js';
+import { type AuthRequest, type JwtPayload } from '../types/auth-request.js';
 
 @Injectable()
 export class AuthGuard implements CanActivate {
   constructor(
     protected readonly reflector: Reflector,
     protected readonly jwt: JwtService,
+    protected readonly authUserService: AuthUserService,
   ) {}
+
   async canActivate(context: ExecutionContext): Promise<boolean> {
     if (isPublic(context, this.reflector)) {
       return true;
@@ -35,7 +38,9 @@ export class AuthGuard implements CanActivate {
     }
 
     try {
-      req.auth = await this.jwt.verifyAsync(token);
+      const jwtPayload = await this.jwt.verifyAsync<JwtPayload>(token);
+      req.auth = jwtPayload;
+      req.user = this.authUserService.findBySessionId(jwtPayload.sub);
     } catch {
       throw new UnauthorizedException('Invalid token');
     }

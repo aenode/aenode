@@ -9,6 +9,7 @@ import { JwtService } from '@nestjs/jwt';
 import { getPermissions } from '../metadata/permissions.js';
 import { isPublic } from '../metadata/public.js';
 import { getRoles } from '../metadata/roles.js';
+import { AuthUserService } from '../services/auth-user.service.js';
 import type { AuthRequest } from '../types/auth-request.js';
 
 @Injectable()
@@ -16,6 +17,7 @@ export class PermissionGuard implements CanActivate {
   constructor(
     protected readonly reflector: Reflector,
     protected readonly jwt: JwtService,
+    protected readonly authUserService: AuthUserService,
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
