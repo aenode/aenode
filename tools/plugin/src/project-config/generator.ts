@@ -7,7 +7,7 @@ import {
 import { join } from 'node:path';
 import type { ProjectConfigGeneratorSchema } from './schema.js';
 
-export async function projectConfigGenerator(
+export async function generatorFn(
   tree: Tree,
   options: ProjectConfigGeneratorSchema,
 ) {
@@ -21,4 +21,4 @@ export async function projectConfigGenerator(
   formatFiles(tree);
 }
 
-export default projectConfigGenerator;
+export default generatorFn;

@@ -1,0 +1,11 @@
+import { Prisma } from '@aenode/iam-db/client';
+import { PrismaClientModule } from '@aenode/prisma';
+import { Module } from '@nestjs/common';
+import { <%- className %>Service } from './<%- fileName %>.service.js';
+
+@Module({
+  imports: [PrismaClientModule.forFeature([Prisma.ModelName.<%- className %>])],
+  providers: [<%- className %>Service],
+  exports: [<%- className %>Service],
+})
+export class <%- className %>DataModule {}

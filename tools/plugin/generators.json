@@ -1,19 +1,34 @@
 {
   "generators": {
+    "data-module": {
+      "factory": "./dist/data-module/generator.js",
+      "schema": "./dist/data-module/schema.json",
+      "description": "data-module generator"
+    },
+    "generator": {
+      "factory": "./dist/generator/generator.js",
+      "schema": "./dist/generator/schema.json",
+      "description": "generator generator"
+    },
     "library": {
-      "factory": "./dist/library/library.js",
+      "factory": "./dist/library/generator.js",
       "schema": "./dist/library/schema.json",
       "description": "library generator"
     },
+    "nestjs": {
+      "factory": "./dist/nestjs/generator.js",
+      "schema": "./dist/nestjs/schema.json",
+      "description": "nestjs generator"
+    },
     "project-config": {
-      "factory": "./dist/project-config/project-config.js",
+      "factory": "./dist/project-config/generator.js",
       "schema": "./dist/project-config/schema.json",
       "description": "project-config generator"
     },
-    "nestjs": {
-      "factory": "./dist/nestjs/nestjs",
-      "schema": "./dist/nestjs/schema.json",
-      "description": "nestjs generator"
+    "rest-module": {
+      "factory": "./dist/rest-module/generator.js",
+      "schema": "./dist/rest-module/schema.json",
+      "description": "rest-module generator"
     }
   }
 }

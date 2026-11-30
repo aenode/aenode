@@ -8,10 +8,7 @@ import {
 import { basename, join, normalize } from 'node:path';
 import type { LibraryGeneratorSchema } from './schema.js';
 
-export async function libraryGenerator(
-  tree: Tree,
-  options: LibraryGeneratorSchema,
-) {
+export async function generatorFn(tree: Tree, options: LibraryGeneratorSchema) {
   const directory = `${normalize(options.directory)}`;
   const shortName = basename(directory);
   const orgname = options.orgname ?? 'aenode';
@@ -35,11 +32,7 @@ export async function libraryGenerator(
   });
 
   updateJson(tree, 'tsconfig.json', (value) => {
-    if (
-      !value.references.find(
-        (e: { path: string }) => e.path === directory,
-      )
-    ) {
+    if (!value.references.find((e: { path: string }) => e.path === directory)) {
       value.references.push({ path: directory });
     }
     return value;
@@ -50,4 +43,4 @@ export async function libraryGenerator(
   formatFiles(tree);
 }
 
-export default libraryGenerator;
+export default generatorFn;
