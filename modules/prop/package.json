@@ -49,7 +49,8 @@
     }
   },
   "dependencies": {
-    "@swc/helpers": "~0.5.18"
+    "@swc/helpers": "~0.5.18",
+    "uuid": "^14.0.3"
   },
   "peerDependencies": {
     "@nestjs/common": "^12.6.3",

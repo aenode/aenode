@@ -23,6 +23,7 @@ export function toWritableOptions(meta: FieldMetadata): string {
     }
   };
 
+  pushIfDefined('example');
   pushIfDefined('required');
   pushIfDefined('format');
   pushIfDefined('isIn');

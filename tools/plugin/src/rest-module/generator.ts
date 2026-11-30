@@ -1,11 +1,12 @@
 import { formatFiles, generateFiles, names, type Tree } from '@nx/devkit';
-import * as path from 'node:path';
-import { currentWorkingDirectory } from '../helpers/current-working-directory.js';
+import path from 'node:path';
 import type { GeneratorSchema } from './schema.js';
+import { resolveTargetDirectory } from '../helpers/resolve-target-directory.js';
 
 export async function generatorFn(tree: Tree, options: GeneratorSchema) {
   const source = path.join(import.meta.dirname, 'files');
-  const target = path.join(currentWorkingDirectory(), options.directory);
+
+  const target = resolveTargetDirectory(tree, options.directory);
 
   const name = path.basename(target);
   generateFiles(tree, source, target, {

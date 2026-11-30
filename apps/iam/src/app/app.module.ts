@@ -10,11 +10,11 @@ import {
 import { ConfigModule } from '@nestjs/config';
 import { EventEmitterModule } from '@nestjs/event-emitter';
 import { ScheduleModule } from '@nestjs/schedule';
-import { DataModule } from '../data/data.module.js';
+import { ApiModule } from '../api/api.module.js';
+import { UserDataModule } from '../data/index.js';
 import { UserService } from '../data/user/user.service.js';
 import { HealthModule } from '../health/health.module.js';
 import { AppController } from './app.controller.js';
-import { ResourcesModule } from './resources/resources.module.js';
 
 @Module({
   imports: [
@@ -23,10 +23,9 @@ import { ResourcesModule } from './resources/resources.module.js';
     EventEmitterModule.forRoot({ delimiter: '.' }),
     ScheduleModule.forRoot(),
     AuthModule,
+    ApiModule,
     PrismaClientModule.forRoot(PrismaClient),
-
-    DataModule,
-    ResourcesModule,
+    UserDataModule,
   ],
   controllers: [AppController],
 })

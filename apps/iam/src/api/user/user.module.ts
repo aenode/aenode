@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-import { UserDataModule } from '../../../data/user/user-data.module.js';
+import { UserDataModule } from '../../data/index.js';
 import { UserController } from './user.controller.js';
 
 @Module({

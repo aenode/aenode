@@ -123,7 +123,10 @@ export function __PropString(
     const { format, isIn, isNotIn, maxLength, minLength } = options ?? {};
 
     __PropCommon(options, validationOptions)(...args);
-    IsString(validationOptions)(...args);
+
+    if (options.format !== 'json') {
+      IsString(validationOptions)(...args);
+    }
 
     if (format) {
       __PropStringFormat(format, validationOptions)(...args);

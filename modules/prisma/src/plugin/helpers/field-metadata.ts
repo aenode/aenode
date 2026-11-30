@@ -18,8 +18,16 @@ export class FieldMetadata {
     return !!this.doc.match(new RegExp(`@${name}`, 'i'));
   }
 
+  private boolValue(name: keyof FieldMetadata): boolean | undefined {
+    if (this.valueOf(name) === 'true') {
+      return true;
+    } else if (this.valueOf(name) === 'false') {
+      return false;
+    }
+    return undefined;
+  }
   private valueOf(name: keyof FieldMetadata): string | undefined {
-    const matched = this.doc.match(new RegExp(`@${name}\\((\\w+)\\)`, 'i'));
+    const matched = this.doc.match(new RegExp(`@${name}\\(([^)]*)\\)`, 'i'));
     return matched?.[1];
   }
 
@@ -36,7 +44,12 @@ export class FieldMetadata {
     const matchedValue = this.valueOf(name);
 
     if (matchedValue) {
-      return parseFloat(matchedValue as string);
+      const floatValue = parseFloat(matchedValue as string);
+
+      if (isNaN(floatValue)) {
+        return undefined;
+      }
+      return floatValue;
     }
     return undefined;
   }
@@ -124,6 +137,13 @@ export class FieldMetadata {
     return this.valueOf('description');
   }
 
+  get example() {
+    return (
+      this.numValue('example') ??
+      this.boolValue('example') ??
+      this.valueOf('example')
+    );
+  }
   get isRelationField() {
     return this.field.kind === 'object';
   }
