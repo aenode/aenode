@@ -19,6 +19,7 @@ export default [
             '@aenode/eslint',
             '@nestjs/core',
             '@nestjs/platform-express',
+            '@nestjs/swagger',
             'reflect-metadata',
             'rxjs',
             'vitest',
