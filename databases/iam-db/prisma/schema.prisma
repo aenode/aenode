@@ -26,12 +26,20 @@ model User {
   lastName   String  @map("last_name") @db.VarChar(255)
   middleName String? @map("middle_name") @db.VarChar(255)
 
-  userRoles       UserRole[]
+  tags  String[]
+  notes Json?
+
+  /// @include(role)
+  userRoles UserRole[]
+
+  /// @include(permission)
   userPermissions UserPermission[]
-  sessions        Session[]
-  otp             Otp?
-  tags            String[]
-  notes           Json?
+
+  /// @include(true)
+  sessions Session[]
+
+  /// @include(true)
+  otp Otp?
 
   @@map("users")
 }

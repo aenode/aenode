@@ -1,5 +1,6 @@
 import { AuthModule } from '@aenode/auth';
 import { PrismaClient } from '@aenode/iam-db/client';
+import type { UserCreateDto } from '@aenode/iam-db/nestjs';
 import { InjectPrismaClient, PrismaClientModule } from '@aenode/prisma';
 import {
   Module,
@@ -9,7 +10,6 @@ import {
 import { ConfigModule } from '@nestjs/config';
 import { EventEmitterModule } from '@nestjs/event-emitter';
 import { ScheduleModule } from '@nestjs/schedule';
-import { randomUUID } from 'node:crypto';
 import { DataModule } from '../data/data.module.js';
 import { UserService } from '../data/user/user.service.js';
 import { HealthModule } from '../health/health.module.js';
@@ -37,14 +37,15 @@ export class AppModule implements OnModuleInit, OnApplicationShutdown {
   ) {}
 
   async onModuleInit() {
-    const user = await this.userService.create({
+    const data: UserCreateDto = {
       username: 'aenode+root@proton.me',
       firstName: 'Ahmet',
       lastName: 'Emrebas',
       password: '!Password123.',
-      uuid: randomUUID(),
-    });
-    console.log(user);
+      tags: [],
+    };
+
+    this.userService.upsertOneByUsername(data);
   }
   async onApplicationShutdown() {
     await this.client.$disconnect();

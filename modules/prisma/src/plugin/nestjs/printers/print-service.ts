@@ -64,8 +64,8 @@ export function printFindUnqiueByMethod(field: DMMF.Field) {
   const type = meta.tsType;
 
   return [
-    `  findUniqueOneBy${pascal}(${camel}: ${type}) {`,
-    `    return this.delegate.findUnique({ where: { ${camel}, isActive: true } });`,
+    `  async findUniqueOneBy${pascal}(${camel}: ${type}) {`,
+    `    return await this.delegate.findUnique({ where: { ${camel}, isActive: true}, include: this.include });`,
     `  }`,
   ].join('\n');
 }
@@ -76,8 +76,8 @@ export function printFindFirstByMethod(field: DMMF.Field) {
   const type = meta.tsType;
 
   return [
-    `  findFirstOneBy${pascal}(${camel}: ${type}) {`,
-    `    return this.delegate.findFirst({ where: { ${camel}, isActive: true } });`,
+    `  async findFirstOneBy${pascal}(${camel}: ${type}) {`,
+    `    return await this.delegate.findFirst({ where: { ${camel}, isActive: true }, include: this.include  });`,
     `  }`,
   ].join('\n');
 }
@@ -95,8 +95,8 @@ export function __printFindCompositeUnqiueMethod(unqiueFields: DMMF.Field[]) {
   const paramsInParam = unqiueFields.map((e) => e.name).join(', ');
 
   return [
-    `  findUniqueOneBy${methodNameSuffix}(${params}) {`,
-    `    return this.delegate.findUnique({ where: { ${paramsInName}: {${paramsInParam}}, isActive: true } });`,
+    `  async findUniqueOneBy${methodNameSuffix}(${params}) {`,
+    `    return await this.delegate.findUnique({ where: { ${paramsInName}: {${paramsInParam}}, isActive: true }, include: this.include });`,
     `  }`,
   ].join('\n');
 }
@@ -140,23 +140,24 @@ export function printDeleteByMethods(field: DMMF.Field) {
   const type = meta.tsType;
 
   return [
-    `  recoverOneBy${pascal}(${camel}: ${type}) {`,
-    `    return this.delegate.update({`,
+    `  async recoverOneBy${pascal}(${camel}: ${type}) {`,
+    `    return await this.delegate.update({`,
     `      where: { ${camel}, isActive: false },`,
     `      data: { isActive: true },`,
+    `      include: this.include`,
     `    });`,
     `  }`,
 
     ``,
-    `  softDeleteOneBy${pascal}(${camel}: ${type}) {`,
-    `    return this.delegate.update({`,
+    `  async softDeleteOneBy${pascal}(${camel}: ${type}) {`,
+    `    return await this.delegate.update({`,
     `      where: { ${camel}, isActive: true },`,
     `      data: { isActive: false },`,
     `    });`,
     `  }`,
     ``,
-    `  hardDeleteOneBy${pascal}(${camel}: ${type}) {`,
-    `    return this.delegate.delete({ where: { ${camel} } });`,
+    `  async hardDeleteOneBy${pascal}(${camel}: ${type}) {`,
+    `    return await this.delegate.delete({ where: { ${camel} } });`,
     `  }`,
   ].join('\n');
 }
@@ -231,11 +232,15 @@ export function printService(model: DMMF.Model) {
   const ownFields = model.fields.filter(
     (e) =>
       !e.isList &&
+      e.type !== 'Json' &&
       e.kind !== 'object' &&
       e.name !== 'isActive' &&
       e.name !== 'createdAt' &&
       e.name !== 'updatedAt',
   );
+  const includedFields = model.fields
+    .filter((e) => e.kind === 'object')
+    .filter((e) => new FieldMetadata(e).include !== undefined);
 
   const noneUniqueFields = ownFields.filter((e) => !(e.isUnique || e.isId));
 
@@ -271,6 +276,20 @@ export function printService(model: DMMF.Model) {
 
   const isExistMethod = printIsExistMethod(model);
 
+  const includeOptions = includedFields
+    .map((e) => {
+      const fieldName = e.name;
+      const includeValue = new FieldMetadata(e).include;
+      const includeOption =
+        includeValue !== undefined
+          ? includeValue === true
+            ? 'true'
+            : `{ include: { ${includeValue}: true } }`
+          : '{}';
+      return `${fieldName}: ${includeOption}`;
+    })
+    .join(', ');
+
   return [
     `export class ${modelName}DelegateService {`,
     `  constructor(public readonly delegate: P.Prisma.${modelName}Delegate) {}`,
@@ -286,14 +305,18 @@ export function printService(model: DMMF.Model) {
     upsertCompositeMethods,
     findUnqiueOneMethods,
     findFirstOneMethods,
-    `  findMany(query?: ${modelName}FindManyDto) {`,
-    `    return this.delegate.findMany(query);`,
+    `  async findMany(query?: ${modelName}FindManyDto) {`,
+    `    return await this.delegate.findMany({...query, include: this.include});`,
     `  }`,
 
     compositeUnqiueMethods,
     updateByMethods,
     deleteByMethods,
     isExistMethod,
+
+    `  get include(): P.Prisma.${modelName}Include { `,
+    `     return { ${includeOptions} }`,
+    `  }`,
 
     `  protected async beforeUpdate(data: ${modelName}UpdateDto): Promise<${modelName}UpdateDto> {`,
     `    return data;`,

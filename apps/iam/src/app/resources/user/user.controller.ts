@@ -1,14 +1,20 @@
-import { Controller, Get } from '@nestjs/common';
-import { ApiBearerAuth } from '@nestjs/swagger';
-import { UserService } from '../../../data/user/user.service.js';
+import { Public } from '@aenode/auth';
+import { UserFindManyDto } from '@aenode/iam-db/nestjs';
+import { UserService } from '@aenode/iam/data';
+import { Controller, Get, Param, ParseIntPipe, Query } from '@nestjs/common';
 
-@ApiBearerAuth()
+@Public()
 @Controller('user')
 export class UserController {
   constructor(protected readonly userService: UserService) {}
 
   @Get()
-  find() {
-    return this.userService.findMany();
+  find(@Query() query: UserFindManyDto) {
+    return this.userService.findMany(query);
+  }
+
+  @Get(':id')
+  findById(@Param('id', ParseIntPipe) id: number) {
+    return this.userService.findUniqueOneById(id);
   }
 }

@@ -54,6 +54,13 @@
       "types": "./dist/generated/prisma/models.d.ts",
       "import": "./dist/generated/prisma/models.js",
       "default": "./dist/generated/prisma/models.js"
+    },
+    "./nestjs": {
+      "@aenode/source": "./src/generated/nestjs/index.ts",
+      "bun": "./src/generated/nestjs/index.ts",
+      "types": "./dist/generated/nestjs/index.d.ts",
+      "import": "./dist/generated/nestjs/index.js",
+      "default": "./dist/generated/nestjs/index.js"
     }
   },
   "files": [
@@ -76,17 +83,15 @@
     }
   },
   "dependencies": {
-    "@aenode/prisma": "workspace:*",
-    "@aenode/prop": "workspace:*",
     "@prisma/client": "7.8.0",
     "@swc/helpers": "~0.5.18"
   },
   "devDependencies": {
     "dotenv": "^18.0.10",
-    "prisma": "7.8.0"
+    "prisma": "7.8.0",
+    "@aenode/prisma": "workspace:*"
   },
   "peerDependencies": {
-    "@aenode/iam-db": "workspace:*",
     "@nestjs/common": "^12.6.3",
     "@nestjs/core": "^12.6.3",
     "@nestjs/swagger": "^12.1.3",

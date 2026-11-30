@@ -56,16 +56,10 @@ export class UUIDFilterDto {
 }
 
 export class JSONFilterDto {
-  @Prop() equals?: string;
-  @Prop() not?: JSONFilterDto;
-  @Prop({ type: String }) path?: string[];
-  @Prop() string_contains?: string;
-  @Prop() string_starts_with?: string;
-  @Prop() string_ends_with?: string;
-  @Prop() array_contains?: string;
-  @Prop() array_starts_with?: string;
-  @Prop() array_ends_with?: string;
+  @Prop({ type: String, required: true }) path?: string[];
+  @Prop({ required: true }) string_contains: string;
 }
+
 
 export class ArrayStringFilterDto {
   @Prop({ type: String }) equals?: string[];

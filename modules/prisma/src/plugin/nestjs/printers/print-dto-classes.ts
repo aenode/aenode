@@ -1,6 +1,7 @@
 import type { DMMF } from '@prisma/generator-helper';
 import { FieldMetadata } from '../../helpers/field-metadata.js';
 import {
+  printOrderByProperty,
   printProjectionProperty,
   printProperty,
   printWhereProperty,
@@ -43,6 +44,14 @@ export function printDtoClasses(model: DMMF.Model) {
     .map((e) => `  ${e}`)
     .join('\n');
 
+  const orderByDtoField = filteredFields
+    .filter((e) => new FieldMetadata(e).isReadField)
+    .map((field) => {
+      return printOrderByProperty(field);
+    })
+    .map((e) => `   ${e}`)
+    .join('\n');
+
   const imports: string[] = [];
 
   return [
@@ -72,12 +81,16 @@ export function printDtoClasses(model: DMMF.Model) {
     whereDtoField,
     `}`,
     ``,
+    `export class ${model.name}OrderByDto extends BaseDtoClass<${model.name}OrderByDto> {`,
+    orderByDtoField,
+    ` }`,
     `export class ${model.name}FindManyDto extends BaseDtoClass<${model.name}FindManyDto> {`,
     `  @Prop({ min: 1, default: 20 }) take?: number;`,
     `  @Prop({ min: 0, default: 0 }) skip?: number;`,
     `  @Prop({ minProperties: 1, notWith: ['omit'] }) select?: ${model.name}ProjectionDto;`,
     `  @Prop({ minProperties: 1, notWith: ['select'] }) omit?: ${model.name}ProjectionDto;`,
-    `  @Prop() where?: ${model.name}WhereDto`,
+    `  @Prop() orderBy?: ${model.name}OrderByDto;`,
+    `  @Prop() where?: ${model.name}WhereDto;`,
     `}`,
 
     '',

@@ -33,3 +33,12 @@ export function printWhereProperty(field: DMMF.Field) {
 
   return __printProperty(field.name, false, ``, meta.filterType);
 }
+
+export function printOrderByProperty(field: DMMF.Field) {
+  return __printProperty(
+    field.name,
+    false,
+    `{ enum:P.Prisma.SortOrder }`,
+    `P.Prisma.SortOrder`,
+  );
+}

@@ -59,9 +59,12 @@ export class FieldMetadata {
     }
 
     if (this.field.hasDefaultValue) {
-      return;
+      return false;
     }
 
+    if (this.isArray) {
+      return false;
+    }
     return this.field.isRequired === true ? true : undefined;
   }
 
@@ -147,7 +150,13 @@ export class FieldMetadata {
   }
 
   get include() {
-    return this.has('include');
+    const v = this.valueOf('include');
+
+    if (v === 'true') {
+      return true;
+    } else {
+      return v;
+    }
   }
 
   get isDtoField() {

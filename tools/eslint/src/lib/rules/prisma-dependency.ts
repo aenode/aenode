@@ -16,14 +16,15 @@ export default [
           ],
 
           ignoredDependencies: [
+            '@prisma/client',
             '@aenode/eslint',
+            'aenode/prop',
             'class-validator',
             'class-transformer',
             '@nestjs/common',
             '@nestjs/core',
             '@nestjs/swagger',
             'vitest',
-            '@prisma/client',
           ],
         },
       ],

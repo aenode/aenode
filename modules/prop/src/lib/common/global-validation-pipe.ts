@@ -11,7 +11,6 @@ export const globalTransformOptions: ClassTransformOptions = {
 export const globalValidationPipe = new ValidationPipe({
   transform: true,
   transformOptions: globalTransformOptions,
-  validationError: { target: false, value: false },
   exceptionFactory(validationErrors) {
     const errors = validationErrors.flatMap((error) => {
       return toValidationErrorDto(error);
