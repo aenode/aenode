@@ -274,6 +274,7 @@ export class FieldMetadata {
       case 'scalar': {
         switch (this.field.type) {
           case 'Json':
+            return 'string';
           case 'String': {
             return 'string';
           }

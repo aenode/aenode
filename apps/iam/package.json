@@ -57,12 +57,14 @@
       "docker:run": {}
     }
   },
-  "dependencies": {
+  "peerDependencies": {
     "@aenode/auth": "workspace:*",
     "@aenode/boot": "workspace:*",
+    "@aenode/decorator": "workspace:*",
     "@aenode/encryption": "workspace:*",
     "@aenode/hash": "workspace:*",
     "@aenode/iam-db": "workspace:*",
+    "@aenode/metadata": "workspace:*",
     "@aenode/prisma": "workspace:*",
     "@aenode/prop": "workspace:*",
     "@nestjs/common": "^12.6.3",

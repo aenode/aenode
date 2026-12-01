@@ -1,4 +1,4 @@
-import { Public } from '@aenode/auth';
+import { Public } from '@aenode/metadata';
 import { Controller, Get } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 

@@ -4,8 +4,6 @@ import {
   type AuthSession,
   type AuthUser,
 } from '@aenode/auth';
-import { PrismaClient } from '@aenode/iam-db/client';
-import { InjectPrismaClient } from '@aenode/prisma';
 import { Module, type OnModuleInit } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import {
@@ -23,7 +21,6 @@ import { AppController } from './app.controller.js';
 })
 export class SeedModule implements OnModuleInit {
   constructor(
-    @InjectPrismaClient() protected readonly client: PrismaClient,
     protected readonly authUserService: AuthUserService,
     protected readonly config: ConfigService,
     protected readonly userService: UserService,

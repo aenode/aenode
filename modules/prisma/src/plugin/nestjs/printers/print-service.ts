@@ -11,7 +11,7 @@ export function printUpsertByMethod(
   return [
     `  async upsertOneBy${pascal}(data: ${modelName}CreateDto) {`,
     `    data = await this.prepareData(data)`,
-    `    return await this.delegate.upsert({ where: { ${camel}: data.${camel}, isActive: true }, create: data, update: {...data, isActive: true } });`,
+    `    return  await this.delegate.upsert({ where: { ${camel}: data.${camel}, isActive: true }, create: data, update: {...data, isActive: true }, include: this.include });`,
     `  }`,
   ].join('\n');
 }
@@ -31,7 +31,7 @@ export function __printUpsertCompositeMethod(
   return [
     `  async upsertOneBy${compositeMethodSuffix}(data: ${modelName}CreateDto){`,
     `    data = await this.prepareData(data)`,
-    `    return await this.delegate.upsert({ where: { ${compositeWhereName}: { ${compositeWhereOptins} }, isActive: true }, create: data, update: {...data, isActive: true } })`,
+    `    return  await this.delegate.upsert({ where: { ${compositeWhereName}: { ${compositeWhereOptins} }, isActive: true }, create: data, update: {...data, isActive: true }, include: this.include })`,
     `  }`,
   ].join('\n');
 }
@@ -58,7 +58,7 @@ export function printUpsertCompositeMethods(model: DMMF.Model) {
   return content.join('\n');
 }
 
-export function printFindUnqiueByMethod(field: DMMF.Field) {
+export function printFindUnqiueByMethod(_model: DMMF.Model, field: DMMF.Field) {
   const { pascal, camel } = names(field.name);
   const meta = new FieldMetadata(field);
   const type = meta.tsType;
@@ -129,7 +129,7 @@ export function printUpdateByMethod(modelName: string, field: DMMF.Field) {
   return [
     `  async updateOneBy${pascal}(${camel}: ${type}, data: ${modelName}UpdateDto) {`,
     `    data = await this.prepareData(data)`,
-    `    return await this.delegate.update({ where: { ${camel}, isActive: true }, data });`,
+    `    return await this.delegate.update({ where: { ${camel}, isActive: true }, data, include: this.include });`,
     `  }`,
   ].join('\n');
 }
@@ -153,11 +153,12 @@ export function printDeleteByMethods(field: DMMF.Field) {
     `    return await this.delegate.update({`,
     `      where: { ${camel}, isActive: true },`,
     `      data: { isActive: false },`,
+    `      select: { id: true }`,
     `    });`,
     `  }`,
     ``,
     `  async hardDeleteOneBy${pascal}(${camel}: ${type}) {`,
-    `    return await this.delegate.delete({ where: { ${camel} } });`,
+    `    return await this.delegate.delete({ where: { ${camel} }, select: { id: true } });`,
     `  }`,
   ].join('\n');
 }
@@ -251,7 +252,7 @@ export function printService(model: DMMF.Model) {
   );
 
   const findUnqiueOneMethods = uniqueFields
-    .map((field) => printFindUnqiueByMethod(field))
+    .map((field) => printFindUnqiueByMethod(model, field))
     .join('\n');
 
   const findFirstOneMethods = noneUniqueFields
@@ -298,19 +299,19 @@ export function printService(model: DMMF.Model) {
     ``,
     `  async createOne(data: ${modelName}CreateDto) {`,
     `    data = await this.prepareData(data)`,
-    `    return await this.delegate.create({ data });`,
+    `    return  await this.delegate.create({ data });`,
     `  }`,
 
-    `  async createMany(data:  ${modelName}CreateDto[]) {`,
-    `     data= await Promise.all(data.map(d=>this.prepareData(d)))`,
-    `     return await this.delegate.createMany({ data })`,
+    `  async createMany(data: ${modelName}CreateManyDto){`,
+    `     data.data= await Promise.all(data.data.map(d=>this.prepareData(d)))`,
+    `     return await this.delegate.createMany({ data:data.data })`,
     `  }`,
 
     upsertOneMethods,
     upsertCompositeMethods,
     findUnqiueOneMethods,
     findFirstOneMethods,
-    `  async findMany(query?: ${modelName}FindManyDto) {`,
+    `  async findMany(query?: ${modelName}FindManyDto){`,
     `    return await this.delegate.findMany({...query, include: this.include});`,
     `  }`,
 
@@ -323,12 +324,19 @@ export function printService(model: DMMF.Model) {
     `     return { ${includeOptions} } satisfies P.Prisma.${modelName}Include;`,
     `  }`,
 
-    `  protected async prepareData<T extends ${modelName}CreateDto | ${modelName}UpdateDto>(data: T) {`,
+    `  protected async prepareData<T extends ${modelName}CreateDto | ${modelName}UpdateDto>(data: T): Promise<T> {`,
     `    return data;`,
     `  }`,
     `  `,
-    `  protected async prepareQuery<T extends ${modelName}FindManyDto>(query: T | undefined) {`,
+    `  protected async prepareQuery<T extends ${modelName}FindManyDto>(query: T | undefined): Promise<T |undefined> {`,
     `    return query;`,
+    `  }`,
+    `  protected async prepareListResult<T>(items: T[]) {`,
+    `    return items;`,
+    `  }`,
+    ``,
+    `  protected async prepareOneResult<T>(item: T) {`,
+    `    return item;`,
     `  }`,
 
     `}`,

@@ -27,7 +27,7 @@ export async function bootstrap(options: BootstrapOptions) {
 
   const APP_NAME = config.getOrThrow<string>('APP_NAME');
   const DESCRIPTION = config.getOrThrow<string>('DESCRIPTION');
-  const PORT = config.getOrThrow<number>('PORT');
+  const PORT = Number(config.getOrThrow<number>('PORT'));
 
   const logger = new Logger(APP_NAME);
 

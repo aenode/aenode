@@ -22,9 +22,11 @@ export class AuthGuard implements CanActivate {
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
-    if (this.config.get<boolean>(Env.BYPASS_AUTH_GUARD) === true) {
+    const byPassAuthGuard = this.config.get(Env.BYPASS_AUTH_GUARD);
+    if (byPassAuthGuard === 'true') {
       return true;
     }
+
     if (isPublic(context, this.reflector)) {
       return true;
     }
