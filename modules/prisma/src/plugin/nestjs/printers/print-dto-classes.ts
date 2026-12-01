@@ -72,6 +72,10 @@ export function printDtoClasses(model: DMMF.Model) {
     `export class ${model.name}UpdateDto extends BaseDtoClass<${model.name}UpdateDto> {`,
     updateDtoFields,
     `}`,
+
+    `export class ${model.name}CreateManyDto extends BaseDtoClass<${model.name}CreateManyDto> {`,
+    `  @Prop({ type:()=> ${model.name}CreateDto }) data: ${model.name}CreateDto[];`,
+    `}`,
     ``,
     `export class ${model.name}ProjectionDto { `,
     projectionDtoField,

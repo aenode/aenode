@@ -1,14 +1,14 @@
+import { getPermissions, getRoles, isPublic } from '@aenode/metadata';
 import {
   Injectable,
   UnauthorizedException,
   type CanActivate,
   type ExecutionContext,
 } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { Reflector } from '@nestjs/core';
 import { JwtService } from '@nestjs/jwt';
-import { getPermissions } from '../metadata/permissions.js';
-import { isPublic } from '../metadata/public.js';
-import { getRoles } from '../metadata/roles.js';
+import { Env } from '../env/env.js';
 import { AuthUserService } from '../services/auth-user.service.js';
 import type { AuthRequest } from '../types/auth-request.js';
 
@@ -18,9 +18,14 @@ export class PermissionGuard implements CanActivate {
     protected readonly reflector: Reflector,
     protected readonly jwt: JwtService,
     protected readonly authUserService: AuthUserService,
+    protected readonly config: ConfigService,
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
+    if (this.config.get<boolean>(Env.BYPASS_AUTH_GUARD) === true) {
+      return true;
+    }
+
     if (isPublic(context, this.reflector)) {
       return true;
     }

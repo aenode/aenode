@@ -15,7 +15,7 @@ export type BootstrapOptions = {
   appModule: Type;
   middlewares?: NestMiddleware[];
   interceptors?: NestInterceptor[];
-  guargs?: CanActivate[];
+  guards?: CanActivate[];
   pipes?: PipeTransform[];
   filters?: ExceptionFilter[];
 };
@@ -25,12 +25,11 @@ export async function bootstrap(options: BootstrapOptions) {
 
   const config = app.get(ConfigService);
 
-  const NAME = config.getOrThrow<string>('NAME');
-  const TITLE = config.getOrThrow<string>('TITLE');
+  const APP_NAME = config.getOrThrow<string>('APP_NAME');
   const DESCRIPTION = config.getOrThrow<string>('DESCRIPTION');
   const PORT = config.getOrThrow<number>('PORT');
 
-  const logger = new Logger(NAME);
+  const logger = new Logger(APP_NAME);
 
   if (options.middlewares && options.middlewares.length > 0) {
     app.use(...options.middlewares);
@@ -55,14 +54,19 @@ export async function bootstrap(options: BootstrapOptions) {
   {
     const swaggerConfig = new DocumentBuilder()
       .addBearerAuth()
-      .setTitle(TITLE)
+      .setTitle(APP_NAME)
       .setDescription(DESCRIPTION)
       .build();
 
     const swaggerDoc = SwaggerModule.createDocument(app, swaggerConfig, {
       autoTagControllers: true,
     });
-    SwaggerModule.setup('docs', app, swaggerDoc);
+
+    SwaggerModule.setup('docs', app, swaggerDoc, {
+      patchDocumentOnRequest(_req, _res, doc) {
+        return doc;
+      },
+    });
   }
 
   app.enableShutdownHooks();

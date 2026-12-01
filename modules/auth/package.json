@@ -50,6 +50,7 @@
     }
   },
   "dependencies": {
+    "@aenode/metadata": "workspace:*",
     "@swc/helpers": "~0.5.18"
   },
   "peerDependencies": {

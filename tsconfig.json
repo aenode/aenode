@@ -53,6 +53,9 @@
     },
     {
       "path": "modules/encryption"
+    },
+    {
+      "path": "modules/metadata"
     }
   ]
 }

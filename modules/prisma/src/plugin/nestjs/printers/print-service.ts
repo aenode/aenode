@@ -301,6 +301,11 @@ export function printService(model: DMMF.Model) {
     `    return await this.delegate.create({ data });`,
     `  }`,
 
+    `  async createMany(data:  ${modelName}CreateDto[]) {`,
+    `     data= await Promise.all(data.map(d=>this.prepareData(d)))`,
+    `     return await this.delegate.createMany({ data })`,
+    `  }`,
+
     upsertOneMethods,
     upsertCompositeMethods,
     findUnqiueOneMethods,

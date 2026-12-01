@@ -2,12 +2,10 @@ import { Module, type DynamicModule } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { APP_GUARD } from '@nestjs/core';
 import { JwtModule } from '@nestjs/jwt';
+import { Env } from './env/env.js';
 import { AuthGuard } from './guards/auth.guard.js';
 import { PermissionGuard } from './guards/permission.guard.js';
 import { AuthUserService } from './services/auth-user.service.js';
-
-export const JWT_SECRET = 'JWT_SECRET';
-export const JWT_EXPIRES_IN = 'JWT_EXPIRES_IN';
 
 @Module({
   providers: [AuthUserService],
@@ -17,19 +15,21 @@ export class AuthModule {
   static forRoot(): DynamicModule {
     return {
       module: AuthModule,
-
       imports: [
+        ConfigModule,
         JwtModule.registerAsync({
           imports: [ConfigModule],
           inject: [ConfigService],
           useFactory(config: ConfigService) {
-            const secret = config.getOrThrow(JWT_SECRET);
-            const expiresIn = config.getOrThrow(JWT_EXPIRES_IN);
+            const name = config.getOrThrow(Env.APP_NAME);
+            const secret = config.getOrThrow(Env.JWT_SECRET);
+            const expiresIn = config.getOrThrow(Env.JWT_EXPIRES_IN);
 
             return {
               global: true,
               secret,
               signOptions: {
+                issuer: name,
                 expiresIn,
               },
             };

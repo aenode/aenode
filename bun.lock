@@ -141,6 +141,7 @@
       "name": "@aenode/auth",
       "version": "0.0.1",
       "dependencies": {
+        "@aenode/metadata": "workspace:*",
         "@swc/helpers": "~0.5.18",
       },
       "devDependencies": {
@@ -177,6 +178,17 @@
       "peerDependencies": {
         "@nestjs/common": "^12.6.3",
         "@nestjs/config": "^12.1.1",
+      },
+    },
+    "modules/metadata": {
+      "name": "@aenode/metadata",
+      "version": "0.0.1",
+      "dependencies": {
+        "@swc/helpers": "~0.5.18",
+      },
+      "peerDependencies": {
+        "@nestjs/common": "12.6.3",
+        "@nestjs/core": "12.6.3",
       },
     },
     "modules/prisma": {
@@ -268,6 +280,8 @@
     "@aenode/iam": ["@aenode/iam@workspace:apps/iam"],
 
     "@aenode/iam-db": ["@aenode/iam-db@workspace:databases/iam-db"],
+
+    "@aenode/metadata": ["@aenode/metadata@workspace:modules/metadata"],
 
     "@aenode/names": ["@aenode/names@workspace:libs/names"],
 

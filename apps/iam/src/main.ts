@@ -8,5 +8,5 @@ bootstrap({
   middlewares: [],
   interceptors: [],
   pipes: [globalValidationPipe],
-  guargs: [],
+  guards: [],
 });
