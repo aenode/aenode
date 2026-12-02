@@ -1,5 +1,6 @@
 import { AutowireController, ParamId } from '@aenode/decorator';
 import {
+  Prisma,
   UserCreateDto,
   UserCreateManyDto,
   UserFindManyDto,
@@ -23,9 +24,8 @@ export class UserController {
     return this.service.createOne(data);
   }
 
-  async createMany(@Body() data: UserCreateManyDto) {
-    const result = await this.service.createMany(data);
-    return { count: result.count };
+  createMany(@Body() data: UserCreateManyDto): Promise<Prisma.BatchPayload> {
+    return this.service.createMany(data);
   }
 
   updateOneById(@ParamId() id: number, @Body() data: UserUpdateDto) {

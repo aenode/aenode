@@ -3,7 +3,7 @@ import type { Prisma } from '@aenode/iam-db/client';
 import {
   UserCreateDto,
   UserDelegateService,
-  UserUpdateDto,
+  UserUpdateDto
 } from '@aenode/iam-db/nestjs';
 import { InjectPrismaDelegate } from '@aenode/prisma';
 import { Injectable } from '@nestjs/common';
