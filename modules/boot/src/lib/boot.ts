@@ -20,7 +20,7 @@ export type BootstrapOptions = {
   filters?: ExceptionFilter[];
 };
 
-export async function bootstrap(options: BootstrapOptions) {
+export async function boot(options: BootstrapOptions) {
   const app = await NestFactory.create(options.appModule);
 
   const config = app.get(ConfigService);

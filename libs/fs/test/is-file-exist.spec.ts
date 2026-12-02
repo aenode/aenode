@@ -17,5 +17,8 @@ describe('isFileExists', () => {
 
   it('should read', async () => {
     expect(await isFileExists(sourceFilePath)).toEqual(true);
+    expect(await isFileExists(join(root, 'none-existing-file.txt'))).toEqual(
+      false,
+    );
   });
 });

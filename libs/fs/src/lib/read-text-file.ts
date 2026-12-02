@@ -10,10 +10,16 @@ import { isFileExists } from './is-file-exists.js';
  * @param abortController
  * @returns
  */
-export async function readTextFile(filePath: string, abortController?: AbortController) {
+export async function readTextFile(
+  filePath: string,
+  abortController?: AbortController,
+) {
   if ((await isFileExists(filePath)) === false) {
     throw new FileNotExistError(filePath);
   }
 
-  return await readFile(filePath, { encoding: 'utf-8', signal: abortController?.signal });
+  return await readFile(filePath, {
+    encoding: 'utf-8',
+    signal: abortController?.signal,
+  });
 }

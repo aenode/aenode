@@ -8,7 +8,10 @@ import { writeTextFile } from './write-text-file.js';
  * @param filePath
  * @param updateFn
  */
-export async function updateJSONFile<T>(filePath: string, updateFn: (value: T) => Promise<unknown> | unknown) {
+export async function updateJSONFile<T>(
+  filePath: string,
+  updateFn: (value: T) => Promise<unknown> | unknown,
+) {
   const jsonContent = await readJSONFile<T>(filePath);
   const updatedJsonContent = await updateFn(jsonContent);
 

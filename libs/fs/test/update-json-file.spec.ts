@@ -1,6 +1,10 @@
-import { rm } from 'node:fs/promises';
 import { join } from 'node:path';
-import { readJSONFile, updateJSONFile, writeJSONFile } from '../src/index.js';
+import {
+  readJSONFile,
+  remove,
+  updateJSONFile,
+  writeJSONFile,
+} from '../src/index.js';
 
 describe('updateJSONFile', () => {
   const root = join(import.meta.dirname, 'tmp', 'updateJSONFile');
@@ -13,7 +17,7 @@ describe('updateJSONFile', () => {
   });
 
   afterAll(async () => {
-    await rm(root, { recursive: true });
+    await remove(root);
   });
 
   it('should read', async () => {
