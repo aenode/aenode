@@ -39,6 +39,7 @@
   "files": [
     "bin",
     "dist",
+    "prisma",
     "Dockerfile",
     "!**/*.tsbuildinfo"
   ],

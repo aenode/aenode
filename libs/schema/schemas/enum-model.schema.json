@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "EnumModelSchema",
+  "description": "Enum model",
+  "properties": {
+    "name": {
+      "$ref": "./common/model-name.schema.json"
+    },
+    "description": { "type": "string" },
+    "values": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z$]{1}[_$\\w]{0,}$"
+      },
+      "uniqueItems": true,
+      "minItems": 2
+    }
+  },
+  "required": ["name", "values"],
+  "additionalProperties": false
+}

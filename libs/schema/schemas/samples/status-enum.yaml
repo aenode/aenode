@@ -1,0 +1,6 @@
+# yaml-language-server: $schema=./../enum-model.schema.json
+name: StatusEnum
+values:
+  - New
+  - InProgress
+  - Done

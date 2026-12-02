@@ -59,6 +59,9 @@
     },
     {
       "path": "modules/decorator"
+    },
+    {
+      "path": "libs/schema"
     }
   ]
 }

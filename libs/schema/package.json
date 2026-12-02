@@ -1,0 +1,65 @@
+{
+  "name": "@aenode/schema",
+  "description": "Project is generated from @aenode/plugin:library",
+  "version": "0.0.1",
+  "author": {
+    "name": "Ahmet Emrebas",
+    "email": "aenode+npm@proton.me",
+    "url": "https://aenode.github.io"
+  },
+  "homepage": "https://aenode.github.io/aenode/aenode/libs/schema",
+  "publishConfig": {
+    "access": "public",
+    "tag": "latest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aenode/aenode",
+    "directory": "libs/schema"
+  },
+  "funding": [
+    "https://cash.app/$puqlib"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "@aenode/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "bin",
+    "dist",
+    "schemas",
+    "!**/*.tsbuildinfo"
+  ],
+  "nx": {
+    "sourceRoot": "libs/schema/src",
+    "tags": [
+      "node:lib"
+    ],
+    "targets": {
+      "build": {},
+      "doc": {},
+      "json2ts": {
+        "executor": "nx:run-commands",
+        "options": {
+          "command": "json2ts ./schemas/project.schema.json > src/lib/schema.ts",
+          "cwd": "{projectRoot}"
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "@swc/helpers": "~0.5.18"
+  },
+  "devDependencies": {
+    "json-schema-to-typescript": "^16.0.0"
+  }
+}

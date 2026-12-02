@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "ProjectSchema",
+  "properties": {
+    "name": { "type": "string" },
+    "description": { "type": "string" },
+    "port": { "type": "integer", "minimum": 3000, "maximum": 5000 },
+    "models": {
+      "type": "array",
+      "items": {
+        "$ref": "./model.schema.json"
+      }
+    },
+    "enums": {
+      "type": "array",
+      "items": {
+        "$ref": "./enum-model.schema.json"
+      }
+    }
+  },
+  "required": ["name"],
+
+  "additionalProperties": false
+}
