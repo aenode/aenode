@@ -1,5 +1,0 @@
-{
-  "$schema": "https://json-schema.org/draft-07/schema#",
-  "$id": "FieldTypeSchema",
-  "enum": ["string", "number", "boolean", "date", "json", "object"]
-}

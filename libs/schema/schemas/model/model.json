@@ -1,48 +1,44 @@
 {
   "$schema": "https://json-schema.org/draft-07/schema#",
-  "$id": "ModelSchema",
   "description": "Database model schema",
+  "$id": "Model",
   "properties": {
     "name": {
-      "$ref": "./common/model-name.schema.json"
+      "$ref": "../common/model-name.json"
     },
     "fields": {
       "patternProperties": {
         "^[a-z]{1}[$_\\w]{0,}$": {
-          "$ref": "./field.schema.json"
+          "$ref": "../field/field.json"
         }
       },
       "propertyNames": {
-        "$ref": "./common/field-name.schema.json"
+        "$ref": "../common/field-name.json"
       }
     },
     "relations": {
       "patternProperties": {
-        "*": {
-          "$ref": "./relation-field.schema.json"
+        "^[a-z]{1}[$_\\w]{0,}$": {
+          "$ref": "../field/relation.json"
         }
       },
       "propertyNames": {
-        "$ref": "./common/field-name.schema.json"
+        "$ref": "../common/field-name.json"
       }
     },
     "indexes": {
       "type": "array",
       "uniqueItems": true,
       "items": {
-        "$ref": "./common/field-name.schema.json"
+        "$ref": "../common/field-name.json"
       }
     },
     "uniques": {
       "type": "array",
       "uniqueItems": true,
       "items": {
-        "$ref": "./common/field-name.schema.json"
+        "$ref": "../common/field-name.json"
       }
     }
-  },
-
-  "required": ["name", "fields"],
-
-  "additionalProperties": false
+  }
 }

@@ -1,9 +1,6 @@
-import type { ModelSchema } from './schema.js';
+import type { Model } from './schema.js';
 
-export const UserModel: ModelSchema = {
+export const UserModel: Model = {
   name: 'User',
-  fields: {
-    username: { name: '', type: 'string' },
-    some: { type: 'string' },
-  },
+  fields: {},
 };

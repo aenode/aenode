@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "StringField",
+  "allOf": [
+    { "$ref": "./common.json" },
+    { "$ref": "#/definitions/StringFieldOptions" }
+  ],
+  "definitions": {
+    "StringFieldOptions": {
+      "properties": {
+        "type": { "const": "string" },
+        "minLength": { "type": "integer", "minItems": 0 },
+        "maxLength": { "type": "integer", "minItems": 0 },
+        "format": { "$ref": "../common/string-format.json" }
+      }
+    }
+  },
+
+  "required": ["type"]
+}

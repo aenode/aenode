@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft-07/schema#",
-  "$id": "FieldNameSchema",
-  "anyOf": [
-    { "type": "string", "pattern": "^[a-Z$]{1}[_$\\w]{0,}$" },
+  "$id": "FieldName",
+  "allOf": [
+    { "type": "string", "pattern": "^[a-z$]{1}[_$\\w]{0,}$" },
     {
       "enum": [
         "id",

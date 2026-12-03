@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "ObjectModel",
+  "properties": {
+    "name": { "$ref": "../common/model-name.json" },
+    "fields": {
+      "patternProperties": {
+        "^[a-z]{1}[$_\\w]{0,}$": {
+          "$ref": "../field/field.json"
+        }
+      },
+      "propertyNames": {
+        "$ref": "../common/field-name.json"
+      }
+    }
+  }
+}

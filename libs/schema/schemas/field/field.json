@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "ModelField",
+  "oneOf": [
+    { "$ref": "./array.json" },
+    { "$ref": "./boolean.json" },
+    { "$ref": "./date.json" },
+    { "$ref": "./json.json" },
+    { "$ref": "./number.json" },
+    { "$ref": "./object.json" },
+    { "$ref": "./string.json" }
+  ]
+}

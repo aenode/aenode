@@ -8,13 +8,19 @@
     "models": {
       "type": "array",
       "items": {
-        "$ref": "./model.schema.json"
+        "$ref": "./model/model.json"
       }
     },
     "enums": {
       "type": "array",
       "items": {
-        "$ref": "./enum-model.schema.json"
+        "$ref": "./model/enum.json"
+      }
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "$ref": "./model/object.json"
       }
     }
   },

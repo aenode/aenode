@@ -1,0 +1,5 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "RelationOperation",
+  "enum": ["Cascade", "NoAction", "Restring", "SetNull", "SetDefault"]
+}

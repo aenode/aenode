@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "CommonField",
+  "allOf": [
+    { "$ref": "#/definitions/CommonFieldOptions" },
+    { "$ref": "#/definitions/CommonFieldValidationOptions" },
+    { "$ref": "#/definitions/FieldUIOptions" }
+  ],
+  "definitions": {
+    "FieldUIOptions": {
+      "properties": {
+        "label": { "type": "string" },
+        "prefixIcon": { "$ref": "../common/icon.json" },
+        "suffixIcon": { "$ref": "../common/icon.json" },
+        "prefixText": { "type": "string" },
+        "suffixText": { "type": "string" },
+        "hint": { "type": "string" }
+      }
+    },
+    "CommonFieldOptions": {
+      "properties": {
+        "name": { "$ref": "../common/field-name.json" },
+        "type": { "$ref": "../common/field-type.json" },
+        "description": { "type": "string" },
+        "readonly": { "type": "boolean", "default": true },
+        "writeonly": { "type": "boolean", "default": true },
+        "internal": { "type": "boolean", "default": true },
+        "hash": { "type": "boolean", "default": true },
+        "encript": { "type": "boolean", "default": true },
+        "unique": { "type": "boolean", "default": true }
+      }
+    },
+    "CommonFieldValidationOptions": {
+      "properties": {
+        "required": { "type": "boolean", "default": true },
+        "moreThan": {
+          "type": "array",
+          "items": {
+            "$ref": "../common/field-name.json"
+          }
+        },
+        "lessThan": {
+          "type": "array",
+          "items": {
+            "$ref": "../common/field-name.json"
+          }
+        },
+        "notWith": {
+          "type": "array",
+          "description": "Peer dependent fields",
+          "items": {
+            "$ref": "../common/field-name.json"
+          }
+        },
+        "notWithout": {
+          "type": "array",
+          "items": {
+            "$ref": "../common/field-name.json"
+          }
+        },
+        "notEqualTo": {
+          "type": "array",
+          "items": {
+            "$ref": "../common/field-name.json"
+          }
+        },
+        "equalTo": {
+          "type": "array",
+          "items": {
+            "$ref": "../common/field-name.json"
+          }
+        }
+      }
+    }
+  }
+}

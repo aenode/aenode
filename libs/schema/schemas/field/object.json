@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "ObjectField",
+  "allOf": [
+    { "$ref": "./common.json" },
+    { "$ref": "#/definitions/ObjectFieldOptions" }
+  ],
+  "definitions": {
+    "ObjectFieldOptions": {
+      "properties": {
+        "target": {
+          "$ref": "../common/object-name.json"
+        }
+      }
+    }
+  }
+}

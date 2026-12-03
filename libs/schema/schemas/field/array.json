@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "ArrayField",
+  "allOf": [
+    { "$ref": "./common.json" },
+    { "$ref": "#/definitions/ArrayFieldOptions" }
+  ],
+  "definitions": {
+    "ArrayFieldOptions": {
+      "properties": {
+        "type": {
+          "const": "array"
+        },
+        "maxItems": { "type": "integer", "minimum": 1 },
+        "minItems": { "type": "integer", "minimum": 0 },
+        "items": {
+          "$ref": "./field.json"
+        },
+        "defaultValue": { "type": "array" }
+      }
+    }
+  },
+  "required": ["type", "items"]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "BooleanField",
+  "allOf": [
+    { "$ref": "./common.json" },
+    { "$ref": "#/definitions/BooleanFieldOptions" }
+  ],
+  "definitions": {
+    "BooleanFieldOptions": {
+      "properties": {
+        "type": {
+          "const": "boolean"
+        },
+        "defaultValue": { "type": "boolean" }
+      }
+    }
+  },
+  "required": ["type", "items"]
+}

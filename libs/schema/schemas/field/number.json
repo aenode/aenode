@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "NumberField",
+  "allOf": [
+    { "$ref": "./common.json" },
+    { "$ref": "#/definitions/NumberFieldOptions" }
+  ],
+  "definitions": {
+    "NumberFieldOptions": {
+      "properties": {
+        "type": { "const": "number" },
+        "minimum": { "type": "number" },
+        "maximum": { "type": "number" },
+        "format": { "$ref": "../common/number-format.json" }
+      }
+    }
+  },
+  "required": ["type"]
+}
