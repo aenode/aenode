@@ -20,6 +20,7 @@
     "CommonFieldOptions": {
       "properties": {
         "name": { "$ref": "../common/field-name.json" },
+        "columnName": { "type": "string", "pattern": "^[a-z_]{3,}$" },
         "type": { "$ref": "../common/field-type.json" },
         "description": { "type": "string" },
         "readonly": { "type": "boolean", "default": true },
@@ -35,37 +36,42 @@
         "required": { "type": "boolean", "default": true },
         "moreThan": {
           "type": "array",
+          "description": "The value should be more than the given fields",
           "items": {
             "$ref": "../common/field-name.json"
           }
         },
         "lessThan": {
           "type": "array",
+          "description": "The value should be less than the given fields",
           "items": {
             "$ref": "../common/field-name.json"
           }
         },
         "notWith": {
           "type": "array",
-          "description": "Peer dependent fields",
+          "description": "The list of fields are not allowed when the field is defined",
           "items": {
             "$ref": "../common/field-name.json"
           }
         },
         "notWithout": {
           "type": "array",
+          "description": "The list of fields are required when the field is defined",
           "items": {
             "$ref": "../common/field-name.json"
           }
         },
         "notEqualTo": {
           "type": "array",
+          "description": "The list of fields the field should not be equal to",
           "items": {
             "$ref": "../common/field-name.json"
           }
         },
         "equalTo": {
           "type": "array",
+          "description": "List of fields that the field should be equal to",
           "items": {
             "$ref": "../common/field-name.json"
           }

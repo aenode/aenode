@@ -9,9 +9,11 @@
     "StringFieldOptions": {
       "properties": {
         "type": { "const": "string" },
+        "isId": { "type": "boolean", "default": true },
         "minLength": { "type": "integer", "minItems": 0 },
         "maxLength": { "type": "integer", "minItems": 0 },
-        "format": { "$ref": "../common/string-format.json" }
+        "format": { "$ref": "../common/string-format.json" },
+        "defaultValue": { "type": "string" }
       }
     }
   },

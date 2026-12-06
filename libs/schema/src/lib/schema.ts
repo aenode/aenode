@@ -36,29 +36,30 @@ export type ModelName =
 export type ModelField = ArrayField | BooleanField | DateField | JsonField | NumberField | ObjectField | StringField;
 export type ArrayField = CommonField & ArrayFieldOptions;
 export type CommonField = CommonFieldOptions & CommonFieldValidationOptions & FieldUIOptions;
-export type FieldName = string &
-  (
-    | "id"
-    | "createdAt"
-    | "updatedAt"
-    | "deletedAt"
-    | "isActive"
-    | "isEnabled"
-    | "name"
-    | "description"
-    | "username"
-    | "user"
-    | "role"
-    | "permission"
-    | "session"
-    | "otp"
-    | "category"
-    | "department"
-    | "contact"
-    | "phone"
-    | "email"
-    | "address"
-  );
+export type FieldName =
+  | string
+  | (
+      | "id"
+      | "createdAt"
+      | "updatedAt"
+      | "deletedAt"
+      | "isActive"
+      | "isEnabled"
+      | "name"
+      | "description"
+      | "username"
+      | "user"
+      | "role"
+      | "permission"
+      | "session"
+      | "otp"
+      | "category"
+      | "department"
+      | "contact"
+      | "phone"
+      | "email"
+      | "address"
+    );
 export type FieldType = "string" | "number" | "boolean" | "date" | "object" | "json" | "array";
 export type Icon =
   | "search"
@@ -4016,12 +4017,17 @@ export type ObjectField = CommonField & ObjectFieldOptions;
 export type ObjectName = "IdObject" | "Credentials" | "Pagination";
 export type StringField = CommonField & StringFieldOptions;
 export type StringFormat = "email" | "password" | "uuid4" | "uuid7" | "ip4" | "ip6" | "name";
+/**
+ * This interface was referenced by `undefined`'s JSON-Schema definition
+ * via the `patternProperty` "^[a-z]{1}[$_\w]{0,}$".
+ */
+export type RelationField = RelationFieldOptions;
 export type RelationOperation = "Cascade" | "NoAction" | "Restring" | "SetNull" | "SetDefault";
 
 export interface ProjectSchema {
   name: string;
-  description?: string;
-  port?: number;
+  description: string;
+  port: number;
   models?: Model[];
   enums?: EnumModel[];
   objects?: ObjectModel[];
@@ -4043,6 +4049,7 @@ export interface Model {
 }
 export interface CommonFieldOptions {
   name?: FieldName;
+  columnName?: string;
   type?: FieldType;
   description?: string;
   readonly?: boolean;
@@ -4055,14 +4062,29 @@ export interface CommonFieldOptions {
 }
 export interface CommonFieldValidationOptions {
   required?: boolean;
+  /**
+   * The value should be more than the given fields
+   */
   moreThan?: FieldName[];
+  /**
+   * The value should be less than the given fields
+   */
   lessThan?: FieldName[];
   /**
-   * Peer dependent fields
+   * The list of fields are not allowed when the field is defined
    */
   notWith?: FieldName[];
+  /**
+   * The list of fields are required when the field is defined
+   */
   notWithout?: FieldName[];
+  /**
+   * The list of fields the field should not be equal to
+   */
   notEqualTo?: FieldName[];
+  /**
+   * List of fields that the field should be equal to
+   */
   equalTo?: FieldName[];
   [k: string]: unknown;
 }
@@ -4086,12 +4108,15 @@ export interface ArrayFieldOptions {
 export interface BooleanFieldOptions {
   type?: "boolean";
   defaultValue?: boolean;
+  isActiveField?: boolean;
   [k: string]: unknown;
 }
 export interface DateFieldOptions {
   type?: "date";
   future?: boolean;
   past?: boolean;
+  isCreatedAtField?: boolean;
+  isUpdatedAtField?: boolean;
   [k: string]: unknown;
 }
 export interface JsonFieldOptions {
@@ -4100,9 +4125,11 @@ export interface JsonFieldOptions {
 }
 export interface NumberFieldOptions {
   type?: "number";
+  isId?: boolean;
   minimum?: number;
   maximum?: number;
   format?: NumberFormat;
+  defaultValue?: number;
   [k: string]: unknown;
 }
 export interface ObjectFieldOptions {
@@ -4111,25 +4138,21 @@ export interface ObjectFieldOptions {
 }
 export interface StringFieldOptions {
   type?: "string";
+  isId?: boolean;
   minLength?: number;
   maxLength?: number;
   format?: StringFormat;
+  defaultValue?: string;
   [k: string]: unknown;
 }
-/**
- * This interface was referenced by `undefined`'s JSON-Schema definition
- * via the `patternProperty` "^[a-z]{1}[$_\w]{0,}$".
- */
-export interface RelationField {
-  name?: FieldName;
+export interface RelationFieldOptions {
+  columnName?: string;
   target?: ModelName;
   isArray?: boolean;
   fields?: FieldName[];
   references?: FieldName[];
   onUpdate?: RelationOperation;
   onDelete?: RelationOperation;
-  required?: boolean;
-  unique?: boolean;
   [k: string]: unknown;
 }
 /**

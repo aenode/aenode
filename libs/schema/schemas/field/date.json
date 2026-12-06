@@ -10,7 +10,9 @@
       "properties": {
         "type": { "const": "date" },
         "future": { "type": "boolean", "default": true },
-        "past": { "type": "boolean", "default": true }
+        "past": { "type": "boolean", "default": true },
+        "isCreatedAtField": { "type": "boolean", "default": true },
+        "isUpdatedAtField": { "type": "boolean", "default": true }
       }
     }
   },

@@ -1,37 +1,47 @@
 {
   "$schema": "https://json-schema.org/draft-07/schema#",
   "$id": "RelationField",
-  "properties": {
-    "name": {
-      "$ref": "../common/field-name.json"
+
+  "allOf": [
+    {
+      "ref": "./common.json"
     },
-    "target": {
-      "$ref": "../common/model-name.json"
-    },
-    "isArray": {
-      "type": "boolean"
-    },
-    "fields": {
-      "type": "array",
-      "items": {
-        "$ref": "../common/field-name.json"
-      },
-      "uniqueItems": true
-    },
-    "references": {
-      "type": "array",
-      "items": {
-        "$ref": "../common/field-name.json"
-      },
-      "uniqueItems": true
-    },
-    "onUpdate": {
-      "$ref": "../common/relation-operation.json"
-    },
-    "onDelete": {
-      "$ref": "../common/relation-operation.json"
-    },
-    "required": { "type": "boolean", "default": true },
-    "unique": { "type": "boolean", "default": true }
-  }
+    {
+      "$ref": "#/definitions/RelationFieldOptions"
+    }
+  ],
+  "definitions": {
+    "RelationFieldOptions": {
+      "properties": {
+        "columnName": { "type": "string", "pattern": "^[a-z_]{3,}$" },
+        "target": {
+          "$ref": "../common/model-name.json"
+        },
+        "isArray": {
+          "type": "boolean"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "../common/field-name.json"
+          },
+          "uniqueItems": true
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "$ref": "../common/field-name.json"
+          },
+          "uniqueItems": true
+        },
+        "onUpdate": {
+          "$ref": "../common/relation-operation.json"
+        },
+        "onDelete": {
+          "$ref": "../common/relation-operation.json"
+        }
+      }
+    }
+  },
+  "required": ["target"]
 }

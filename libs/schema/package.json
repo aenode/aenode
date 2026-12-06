@@ -45,7 +45,11 @@
       "node:lib"
     ],
     "targets": {
-      "build": {},
+      "build": {
+        "dependsOn": [
+          "json2ts"
+        ]
+      },
       "doc": {},
       "json2ts": {
         "executor": "nx:run-commands",
@@ -57,6 +61,7 @@
     }
   },
   "dependencies": {
+    "@aenode/names": "workspace:*",
     "@swc/helpers": "~0.5.18"
   },
   "devDependencies": {

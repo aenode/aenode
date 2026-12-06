@@ -68,6 +68,7 @@
     "@aenode/metadata": "workspace:*",
     "@aenode/prisma": "workspace:*",
     "@aenode/prop": "workspace:*",
+    "@aenode/schema": "workspace:*",
     "@nestjs/common": "^12.6.3",
     "@nestjs/config": "^12.1.1",
     "@nestjs/core": "^12.6.3",
@@ -82,5 +83,6 @@
   },
   "devDependencies": {
     "@nestjs/testing": "^12.6.3"
-  }
+  },
+  "dependencies": {}
 }

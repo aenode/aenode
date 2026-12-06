@@ -70,6 +70,7 @@
         "@aenode/metadata": "workspace:*",
         "@aenode/prisma": "workspace:*",
         "@aenode/prop": "workspace:*",
+        "@aenode/schema": "workspace:*",
         "@nestjs/common": "^12.6.3",
         "@nestjs/config": "^12.1.1",
         "@nestjs/core": "^12.6.3",
@@ -143,6 +144,7 @@
       "name": "@aenode/schema",
       "version": "0.0.1",
       "dependencies": {
+        "@aenode/names": "workspace:*",
         "@swc/helpers": "~0.5.18",
       },
       "devDependencies": {

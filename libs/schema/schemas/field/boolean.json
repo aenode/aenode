@@ -11,7 +11,8 @@
         "type": {
           "const": "boolean"
         },
-        "defaultValue": { "type": "boolean" }
+        "defaultValue": { "type": "boolean" },
+        "isActiveField": { "type": "boolean" }
       }
     }
   },

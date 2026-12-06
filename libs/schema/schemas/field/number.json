@@ -9,9 +9,11 @@
     "NumberFieldOptions": {
       "properties": {
         "type": { "const": "number" },
+        "isId": { "type": "boolean", "default": true },
         "minimum": { "type": "number" },
         "maximum": { "type": "number" },
-        "format": { "$ref": "../common/number-format.json" }
+        "format": { "$ref": "../common/number-format.json" },
+        "defaultValue": { "type": "number" }
       }
     }
   },
