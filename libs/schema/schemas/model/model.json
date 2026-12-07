@@ -6,9 +6,10 @@
     "name": {
       "$ref": "../common/model-name.json"
     },
+    "tableName": { "pattern": "^[a-z_]{3,}$" },
     "fields": {
       "patternProperties": {
-        "^[a-z]{1}[$_\\w]{0,}$": {
+        "^[a-z]": {
           "$ref": "../field/field.json"
         }
       },

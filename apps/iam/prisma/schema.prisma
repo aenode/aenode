@@ -3,6 +3,10 @@ generator client {
   output   = "../src/generated/prisma"
 }
 
+generator schema {
+  provider = "aenode-prisma-schema"
+}
+
 datasource db {
   provider = "postgresql"
 }

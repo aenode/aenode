@@ -1,63 +1,35 @@
-import type {
-  ArrayField,
-  BooleanField,
-  DateField,
-  JsonField,
-  ModelField,
-  NumberField,
-  ObjectField,
-  StringField,
-} from './schema.js';
+import type { ModelField, NumberField, StringField } from './schema.js';
 
-export const arr = (value: Omit<ArrayField, 'type'>) =>
-  ({ ...value, type: 'array' }) satisfies ArrayField;
-export const str = (value: Omit<StringField, 'type'>) =>
-  ({ ...value, type: 'string' }) satisfies StringField;
-export const num = (value: Omit<NumberField, 'type'>) =>
-  ({ ...value, type: 'number' }) satisfies NumberField;
-export const bool = (value: Omit<BooleanField, 'type'>) =>
-  ({ ...value, type: 'boolean' }) satisfies BooleanField;
-export const date = (value: Omit<DateField, 'type'>) =>
-  ({ ...value, type: 'date' }) satisfies DateField;
-export const json = (value: Omit<JsonField, 'type'>) =>
-  ({ ...value, type: 'json' }) satisfies JsonField;
-export const obj = (value: Omit<ObjectField, 'type'>) =>
-  ({ ...value, type: 'object' }) satisfies ObjectField;
+export function text(field: StringField = {}): StringField {
+  return { ...field, type: 'string' };
+}
 
-export function field(value: ModelField) {
-  return { ...value } satisfies ModelField;
+export function num(field: NumberField = {}): NumberField {
+  return { ...field, type: 'number' };
 }
 
 export function id(): NumberField {
-  return {
-    type: 'number',
-    format: 'positive-integer',
-    isId: true,
-  } satisfies NumberField;
+  return num({ format: 'integer', isId: true });
 }
 
-export function createdAt(): DateField {
-  return { type: 'date', isCreatedAtField: true } satisfies DateField;
+export function createdAt(): ModelField {
+  return { type: 'date', isCreatedAtField: true } satisfies ModelField;
 }
 
-export function udpatedAt(): DateField {
-  return { type: 'date', isUpdatedAtField: true } satisfies DateField;
+export function udpatedAt(): ModelField {
+  return { type: 'date', isUpdatedAtField: true } satisfies ModelField;
 }
 
-export function isActive(): BooleanField {
+export function isActive(): ModelField {
   return {
     type: 'boolean',
     isActiveField: true,
     defaultValue: true,
-  } satisfies BooleanField;
+  } satisfies ModelField;
 }
 
 export function name(field: StringField = {}): StringField {
-  return { type: 'string', format: 'name', ...field } satisfies StringField;
-}
-
-export function desc(field: StringField = {}): StringField {
-  return { type: 'string', maxLength: 400, ...field } satisfies StringField;
+  return { type: 'string', format: 'name', ...field } satisfies ModelField;
 }
 
 export function email(field: StringField = {}): StringField {

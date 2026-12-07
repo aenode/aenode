@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../node_modules/@aenode/schema/schemas/project.schema.json
+name: iam
+description: Identity and access managment system
+port: 3000
+enums:
+  Status:
+    values:
+      - NEW
+      - IN_PROGRESS
+      - DONE
+
+models:
+  User:

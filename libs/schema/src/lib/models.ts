@@ -1,5 +1,5 @@
 import { names } from '@aenode/names';
-import { createdAt, desc, id, isActive, name, udpatedAt } from './factories.js';
+import { createdAt, id, isActive, name, text, udpatedAt } from './factories.js';
 import type { Model, RelationField } from './schema.js';
 
 export type RequiredPick<T, K extends keyof T> = Required<Pick<T, K>> & T;
@@ -18,7 +18,9 @@ export type DefinedModel<M extends Model> = Omit<
   'fields' | 'relations' | 'uniques' | 'indexes'
 > & {
   fields: Omit<M['fields'], keyof SystemFields> & SystemFields;
-  relations: M extends { relations: infer R } ? NonNullable<R> : object;
+  relations: M extends { relations: infer R }
+    ? NonNullable<R>
+    : Record<string, RelationField>;
   uniques: M extends { uniques: infer U } ? NonNullable<U> : [];
   indexes: M extends { indexes: infer I } ? NonNullable<I> : [];
 };
@@ -50,7 +52,7 @@ export function modelWithName<M extends Model>(value?: M): DefinedModel<M> {
     fields: {
       ...value?.fields,
       name: name({ unique: true, required: true }),
-      description: desc(),
+      description: text(),
     },
   }) as unknown as DefinedModel<M>;
 }
@@ -74,7 +76,7 @@ export function childRelationField(
   } satisfies RelationField;
 }
 
-export function parentRelationField(
+export function ownerRelationField(
   modelName: string,
 ): RequiredPick<RelationField, 'name' | 'target' | 'columnName'> {
   const modelNames = names(modelName);
@@ -108,7 +110,7 @@ export function junctionRelationField(modelName: string) {
     onDelete: 'Cascade',
     onUpdate: 'Cascade',
     required: true,
-  } satisfies RequiredPick<RelationField, 'name' | 'columnName'>;
+  };
 }
 
 export type JunctionRelations<A extends string, B extends string> = {

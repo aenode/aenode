@@ -60,7 +60,6 @@ export type FieldName =
       | "email"
       | "address"
     );
-export type FieldType = "string" | "number" | "boolean" | "date" | "object" | "json" | "array";
 export type Icon =
   | "search"
   | "home"
@@ -4008,6 +4007,32 @@ export type Icon =
   | "nest_farsight_cool"
   | "nest_farsight_seasonal"
   | "nest_farsight_dual";
+export type InputType =
+  | string
+  | (
+      | "text"
+      | "textarea"
+      | "texteditor"
+      | "color"
+      | "number"
+      | "integer"
+      | "currency"
+      | "checkbox"
+      | "checkbox-list"
+      | "radio"
+      | "button-group"
+      | "slide-toggle"
+      | "date"
+      | "time"
+      | "range"
+      | "email"
+      | "password"
+      | "autocomplete"
+      | "select"
+      | "select-many"
+      | "list"
+      | "list-many"
+    );
 export type BooleanField = CommonField & BooleanFieldOptions;
 export type DateField = CommonField & DateFieldOptions;
 export type JsonField = CommonField & JsonFieldOptions;
@@ -4028,15 +4053,30 @@ export interface ProjectSchema {
   name: string;
   description: string;
   port: number;
-  models?: Model[];
-  enums?: EnumModel[];
-  objects?: ObjectModel[];
+  /**
+   * Models
+   */
+  models?: {
+    [k: string]: Model;
+  };
+  enums?: {
+    [k: string]: EnumModel;
+  };
+  objects?: {
+    [k: string]: ObjectModel;
+  };
 }
 /**
  * Database model schema
+ *
+ * This interface was referenced by `undefined`'s JSON-Schema definition
+ * via the `patternProperty` "^[a-z$]{1}[_$\w]{0,}$".
  */
 export interface Model {
   name?: ModelName;
+  tableName?: {
+    [k: string]: unknown;
+  };
   fields?: {
     [k: string]: ModelField;
   };
@@ -4050,7 +4090,6 @@ export interface Model {
 export interface CommonFieldOptions {
   name?: FieldName;
   columnName?: string;
-  type?: FieldType;
   description?: string;
   readonly?: boolean;
   writeonly?: boolean;
@@ -4095,6 +4134,7 @@ export interface FieldUIOptions {
   prefixText?: string;
   suffixText?: string;
   hint?: string;
+  inputType?: InputType;
   [k: string]: unknown;
 }
 export interface ArrayFieldOptions {
@@ -4133,6 +4173,7 @@ export interface NumberFieldOptions {
   [k: string]: unknown;
 }
 export interface ObjectFieldOptions {
+  type?: "object";
   target?: ObjectName;
   [k: string]: unknown;
 }
@@ -4157,9 +4198,15 @@ export interface RelationFieldOptions {
 }
 /**
  * Enum model
+ *
+ * This interface was referenced by `undefined`'s JSON-Schema definition
+ * via the `patternProperty` "^[a-z$]{1}[_$\w]{0,}$".
  */
 export interface EnumModel {
   name?: ModelName;
+  tableName?: {
+    [k: string]: unknown;
+  };
   description?: string;
   /**
    * @minItems 2
@@ -4167,6 +4214,10 @@ export interface EnumModel {
   values: [string, string, ...string[]];
   [k: string]: unknown;
 }
+/**
+ * This interface was referenced by `undefined`'s JSON-Schema definition
+ * via the `patternProperty` "^[a-z$]{1}[_$\w]{0,}$".
+ */
 export interface ObjectModel {
   name?: ModelName;
   fields?: {

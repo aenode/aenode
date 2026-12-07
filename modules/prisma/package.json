@@ -53,6 +53,7 @@
   },
   "dependencies": {
     "@aenode/names": "workspace:*",
+    "@aenode/schema": "workspace:*",
     "@prisma/generator-helper": "^7.10.1",
     "@swc/helpers": "~0.5.18"
   },

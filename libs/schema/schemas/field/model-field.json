@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "ModelFieldSchema",
+  "definitions": {
+    "CommonFieldSchema": {
+      "properties": {
+        "name": {
+          "$ref": "#/definitions/__PropertyNameRegEx",
+          "description": "Camelcase field name",
+          "examples": ["name", "username", "userId"]
+        },
+        "columName": {
+          "$ref": "#/definitions/__ColumnNameRegExp",
+          "description": "Snakecase column name",
+          "examples": ["user_id", "category_id"]
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "Field description"
+        }
+      }
+    },
+    "CommonFieldValidationSchema": {
+      "properties": {
+        "isArray": { "type": "boolean" },
+        "coerce": {
+          "type": "boolean",
+          "description": "Coerce the input into actual type",
+          "examples": [true]
+        },
+        "required": {
+          "type": "boolean",
+          "description": "Define the field is required or not",
+          "examples": [true, false]
+        },
+        "validationGroups": {
+          "type": "string",
+          "description": "Validation groups",
+          "examples": ["Create", "Update", "Query"]
+        }
+      }
+    },
+    "CommonUIFieldSchema": {
+      "properties": {
+        "prefixText": {
+          "type": "string",
+          "description": "Text shown right next to the input control"
+        },
+        "suffixText": {
+          "type": "string",
+          "description": "Text shown right next to the input control"
+        },
+        "prefixIcon": {
+          "type": "string",
+          "description": "Icon shown right next to the input control"
+        },
+        "suffixIcon": {
+          "type": "string",
+          "description": "Icon shown right next to the input control"
+        },
+        "label": { "type": "string" },
+        "hint": { "type": "string" },
+        "uiGroup": { "type": "string" },
+        "index": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "StringFieldSchema": {
+      "properties": {
+        "type": { "const": "string" },
+        "min": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Minimum required length"
+        },
+        "citext": { "type": "boolean" },
+        "max": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Maximum allowed length"
+        },
+        "format": {
+          "$ref": "#/definitions/StringFormats"
+        }
+      }
+    },
+    "NumberFieldSchema": {
+      "properties": {
+        "type": { "const": "number" },
+        "min": {
+          "type": "number",
+          "description": "Minimum required value"
+        },
+        "max": {
+          "type": "number",
+          "description": "Maximum allowed value"
+        },
+        "format": {
+          "$ref": "#/definitions/StringFormats"
+        }
+      }
+    },
+    "BooleanFieldSchema": {
+      "properties": {
+        "type": { "const": "boolean" }
+      }
+    },
+    "DateFieldSchema": {
+      "properties": {
+        "type": { "const": "date" }
+      }
+    },
+    "BufferFieldSchema": {
+      "properties": {
+        "type": { "const": "buffer" }
+      }
+    },
+    "JsonFieldSchema": {
+      "properties": {
+        "type": { "const": "json" }
+      }
+    },
+
+    "NumberFormats": {
+      "enum": [
+        "positive",
+        "positive-interger",
+        "integer",
+        "rate",
+        "percent",
+        "fraction"
+      ]
+    },
+    "StringFormats": {
+      "enum": [
+        "email",
+        "password",
+        "short",
+        "uuid4",
+        "uuid7",
+        "postal-code",
+        "phone",
+        "url",
+        "uri",
+        "data-uri",
+        "json",
+        "date",
+        "date-time",
+        "date-range",
+        "time",
+        "duration",
+        "semver"
+      ]
+    },
+    "__PropertyNameRegEx": {
+      "type": "string",
+      "pattern": "^[a-z$_]{1,}[a-zA-Z$_]{0,}$"
+    },
+    "__ColumnNameRegExp": {
+      "type": "string",
+      "pattern": "^[a-z_]{1,}$"
+    }
+  }
+}

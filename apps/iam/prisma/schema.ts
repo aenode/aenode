@@ -3,8 +3,10 @@ import {
   junctionModel,
   model,
   modelWithName,
+  ownerRelationField,
   pass,
   ProjectSchema,
+  text,
 } from '@aenode/schema';
 
 export function userModel() {
@@ -34,18 +36,27 @@ export function rolePermissoinModel() {
   return junctionModel('Role', 'Permission');
 }
 
-export default {
-  name: 'iam',
-  port: 3000,
-  description: 'Identity and access management system',
-  models: [
-    userModel(),
-    roleModel(),
-    permissionModel(),
-    userRoleModel(),
-    userPermissionModel(),
-    rolePermissoinModel(),
-  ],
-  enums: [],
-  objects: [],
-} as ProjectSchema;
+export function otpModel() {
+  return model({
+    secret: text({ encript: true }),
+    relations: { user: ownerRelationField('User') },
+  });
+}
+
+export function project() {
+  return {
+    name: 'iam',
+    port: 3000,
+    description: 'Identity and access management system',
+    models: {
+      user: userModel(),
+      role: roleModel(),
+      permission: permissionModel(),
+      userRole: userRoleModel(),
+      userPermission: userPermissionModel(),
+      rolePermission: rolePermissoinModel(),
+    },
+  } satisfies ProjectSchema;
+}
+
+export default project();

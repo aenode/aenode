@@ -14,14 +14,14 @@
         "suffixIcon": { "$ref": "../common/icon.json" },
         "prefixText": { "type": "string" },
         "suffixText": { "type": "string" },
-        "hint": { "type": "string" }
+        "hint": { "type": "string" },
+        "inputType": { "$ref": "../common/input-type.json" }
       }
     },
     "CommonFieldOptions": {
       "properties": {
         "name": { "$ref": "../common/field-name.json" },
         "columnName": { "type": "string", "pattern": "^[a-z_]{3,}$" },
-        "type": { "$ref": "../common/field-type.json" },
         "description": { "type": "string" },
         "readonly": { "type": "boolean", "default": true },
         "writeonly": { "type": "boolean", "default": true },

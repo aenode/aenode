@@ -1,8 +1,8 @@
-import { bootstrap } from '@aenode/boot';
+import { boot } from '@aenode/boot';
 import { globalValidationPipe } from '@aenode/prop';
 import { AppModule } from './app/app.module.js';
 
-bootstrap({
+boot({
   appModule: AppModule,
   filters: [],
   middlewares: [],

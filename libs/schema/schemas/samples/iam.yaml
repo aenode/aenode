@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../project.schema.json
+name: some
+description: some
+port: 3000
+models:
+  user:
+    fields:
+      username:
+        type: string
+
+      password:
+        type: string
+        format: password

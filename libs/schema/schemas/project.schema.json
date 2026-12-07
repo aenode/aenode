@@ -6,25 +6,26 @@
     "description": { "type": "string" },
     "port": { "type": "integer", "minimum": 3000, "maximum": 5000 },
     "models": {
-      "type": "array",
-      "items": {
-        "$ref": "./model/model.json"
+      "description": "Models",
+      "patternProperties": {
+        "^[a-z]": {
+          "$ref": "./model/model.json"
+        }
       }
     },
     "enums": {
-      "type": "array",
-      "items": {
-        "$ref": "./model/enum.json"
+      "patternProperties": {
+        "^[a-z]": {
+          "$ref": "./model/enum.json"
+        }
       }
     },
     "objects": {
-      "type": "array",
-      "items": {
-        "$ref": "./model/object.json"
+      "patternProperties": {
+        "^[a-z]": {
+          "$ref": "./model/object.json"
+        }
       }
     }
-  },
-  "required": ["name", "description", "port"],
-
-  "additionalProperties": false
+  }
 }

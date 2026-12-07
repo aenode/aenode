@@ -16,7 +16,5 @@
         "defaultValue": { "type": "string" }
       }
     }
-  },
-
-  "required": ["type"]
+  }
 }

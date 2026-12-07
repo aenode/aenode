@@ -6,6 +6,8 @@
     "name": {
       "$ref": "../common/model-name.json"
     },
+
+    "tableName": { "pattern": "^[a-z_]{3,}$" },
     "description": { "type": "string" },
     "values": {
       "type": "array",

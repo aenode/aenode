@@ -1,1 +1,4 @@
 # yaml-language-server: $schema=../model/model.json
+fields:
+  username:
+    type: string
