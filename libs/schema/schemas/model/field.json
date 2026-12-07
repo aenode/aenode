@@ -29,7 +29,7 @@
           "description": "Camelcase field name",
           "examples": ["name", "username", "userId"]
         },
-        "columName": {
+        "columnName": {
           "type": "string",
           "description": "Snakecase column name",
           "examples": ["user_id", "category_id"]
@@ -42,27 +42,27 @@
         "readonly": {
           "type": "boolean",
           "default": true,
-          "description": "Define readonly field"
+          "description": "Define readonly field which is not included in update operations"
         },
         "writeonly": {
           "type": "boolean",
           "default": true,
-          "description": "Define writeonly field"
+          "description": "Define writeonly field which is not included in projection"
         },
         "internal": {
           "type": "boolean",
           "default": true,
-          "description": "Define internal field",
-          "hash": {
-            "type": "boolean",
-            "default": true,
-            "description": "Hash field value before store"
-          },
-          "encript": {
-            "type": "boolean",
-            "default": true,
-            "description": "Encript field value before store"
-          }
+          "description": "Define internal field which is not included in create/update operations"
+        },
+        "hash": {
+          "type": "boolean",
+          "default": true,
+          "description": "Hash field value"
+        },
+        "encrypt": {
+          "type": "boolean",
+          "default": true,
+          "description": "encrypt field value"
         }
       },
       "additionalProperties": false
@@ -86,7 +86,10 @@
           "examples": [true, false]
         },
         "validationGroups": {
-          "type": "string",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
           "description": "Validation groups",
           "examples": ["Create", "Update", "Query"]
         }
@@ -106,12 +109,10 @@
           "description": "Text shown right next to the input control"
         },
         "prefixIcon": {
-          "$ref": "../common/icon.json",
-          "description": "Icon shown right next to the input control"
+          "$ref": "../common/icon.json"
         },
         "suffixIcon": {
-          "$ref": "../common/icon.json",
-          "description": "Icon shown right next to the input control"
+          "$ref": "../common/icon.json"
         },
         "label": { "type": "string", "description": "Input control label" },
         "hint": { "type": "string", "description": "Input control hint" },
@@ -147,7 +148,6 @@
           "description": "Maximum allowed length"
         },
         "format": {
-          "description": "String format",
           "$ref": "../common/string-format.json"
         }
       },
@@ -170,8 +170,7 @@
           "description": "Maximum allowed value"
         },
         "format": {
-          "$ref": "../common/number-format.json",
-          "description": "Number format"
+          "$ref": "../common/number-format.json"
         }
       },
       "additionalProperties": false
@@ -241,11 +240,9 @@
           "uniqueItems": true
         },
         "onUpdate": {
-          "description": "Operation on udpate",
           "$ref": "../common/relation-operation.json"
         },
         "onDelete": {
-          "description": "Operation on delete",
           "$ref": "../common/relation-operation.json"
         }
       },

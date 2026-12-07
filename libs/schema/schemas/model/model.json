@@ -1,45 +1,36 @@
 {
   "$schema": "https://json-schema.org/draft-07/schema#",
   "description": "Database model schema",
-  "$id": "Model",
+  "$id": "ModelSchema",
   "properties": {
-    "name": {
-      "$ref": "../common/model-name.json"
-    },
-    "tableName": { "pattern": "^[a-z_]{3,}$" },
+    "name": { "type": "string" },
     "fields": {
       "patternProperties": {
-        "^[a-z]": {
-          "$ref": "../field/field.json"
+        "^.*$": {
+          "$ref": "./field.json"
         }
-      },
-      "propertyNames": {
-        "$ref": "../common/field-name.json"
-      }
-    },
-    "relations": {
-      "patternProperties": {
-        "^[a-z]{1}[$_\\w]{0,}$": {
-          "$ref": "../field/relation.json"
-        }
-      },
-      "propertyNames": {
-        "$ref": "../common/field-name.json"
       }
     },
     "indexes": {
       "type": "array",
       "uniqueItems": true,
       "items": {
-        "$ref": "../common/field-name.json"
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
       }
     },
     "uniques": {
       "type": "array",
       "uniqueItems": true,
       "items": {
-        "$ref": "../common/field-name.json"
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
       }
     }
-  }
+  },
+  "additionalProperties": false
 }
