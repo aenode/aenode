@@ -1,12 +1,14 @@
 {
   "$schema": "https://json-schema.org/draft-07/schema#",
   "$id": "NumberFormat",
+  "description": "Number formats",
   "enum": [
     "integer",
     "binary",
     "percent",
     "rate",
     "positive",
-    "positive-integer"
+    "positive-integer",
+    "fraction"
   ]
 }

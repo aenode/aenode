@@ -1,16 +1,36 @@
 {
   "$schema": "https://json-schema.org/draft-07/schema#",
   "$id": "ModelFieldSchema",
+  "allOf": [
+    { "$ref": "#/definitions/CommonFieldOptionsSchema" },
+    { "$ref": "#/definitions/CommonUIFieldOptionsSchema" },
+    { "$ref": "#/definitions/CommonFieldValidationOptionsSchema" },
+    { "$ref": "#/definitions/ModelFieldOptionsSchema" }
+  ],
   "definitions": {
-    "CommonFieldSchema": {
+    "ModelFieldOptionsSchema": {
+      "$id": "ModelFieldOptionsSchema",
+      "description": "Schema to define model fields",
+      "oneOf": [
+        { "$ref": "#/definitions/StringFieldOptionsSchema" },
+        { "$ref": "#/definitions/NumberFieldOptionsSchema" },
+        { "$ref": "#/definitions/BooleanFieldOptionsSchema" },
+        { "$ref": "#/definitions/DateFieldOptionsSchema" },
+        { "$ref": "#/definitions/JsonFieldOptionsSchema" },
+        { "$ref": "#/definitions/BufferFieldOptionsSchema" },
+        { "$ref": "#/definitions/RelationFieldOptionsSchema" }
+      ]
+    },
+    "CommonFieldOptionsSchema": {
+      "description": "Common model field options",
       "properties": {
         "name": {
-          "$ref": "#/definitions/__PropertyNameRegEx",
+          "type": "string",
           "description": "Camelcase field name",
           "examples": ["name", "username", "userId"]
         },
         "columName": {
-          "$ref": "#/definitions/__ColumnNameRegExp",
+          "type": "string",
           "description": "Snakecase column name",
           "examples": ["user_id", "category_id"]
         },
@@ -18,16 +38,47 @@
           "type": "string",
           "maxLength": 400,
           "description": "Field description"
+        },
+        "readonly": {
+          "type": "boolean",
+          "default": true,
+          "description": "Define readonly field"
+        },
+        "writeonly": {
+          "type": "boolean",
+          "default": true,
+          "description": "Define writeonly field"
+        },
+        "internal": {
+          "type": "boolean",
+          "default": true,
+          "description": "Define internal field",
+          "hash": {
+            "type": "boolean",
+            "default": true,
+            "description": "Hash field value before store"
+          },
+          "encript": {
+            "type": "boolean",
+            "default": true,
+            "description": "Encript field value before store"
+          }
         }
-      }
+      },
+      "additionalProperties": false
     },
-    "CommonFieldValidationSchema": {
+
+    "CommonFieldValidationOptionsSchema": {
+      "description": "Comon model field validation options",
       "properties": {
-        "isArray": { "type": "boolean" },
+        "isArray": {
+          "type": "boolean",
+          "description": "Define the field is an array or not"
+        },
         "coerce": {
           "type": "boolean",
-          "description": "Coerce the input into actual type",
-          "examples": [true]
+          "examples": [true],
+          "description": "Coerce the input into actual type"
         },
         "required": {
           "type": "boolean",
@@ -39,10 +90,13 @@
           "description": "Validation groups",
           "examples": ["Create", "Update", "Query"]
         }
-      }
+      },
+      "additionalProperties": false
     },
-    "CommonUIFieldSchema": {
+    "CommonUIFieldOptionsSchema": {
+      "description": "Comon model field ui options",
       "properties": {
+        "inputControl": { "$ref": "../common/input-control.json" },
         "prefixText": {
           "type": "string",
           "description": "Text shown right next to the input control"
@@ -52,41 +106,61 @@
           "description": "Text shown right next to the input control"
         },
         "prefixIcon": {
-          "type": "string",
+          "$ref": "../common/icon.json",
           "description": "Icon shown right next to the input control"
         },
         "suffixIcon": {
-          "type": "string",
+          "$ref": "../common/icon.json",
           "description": "Icon shown right next to the input control"
         },
-        "label": { "type": "string" },
-        "hint": { "type": "string" },
-        "uiGroup": { "type": "string" },
-        "index": { "type": "integer", "minimum": 0 }
-      }
+        "label": { "type": "string", "description": "Input control label" },
+        "hint": { "type": "string", "description": "Input control hint" },
+        "uiGroup": { "type": "string", "description": "Form group" },
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Define the order of the input control"
+        }
+      },
+      "additionalProperties": false
     },
-    "StringFieldSchema": {
+    "StringFieldOptionsSchema": {
+      "description": "Model string field options",
       "properties": {
         "type": { "const": "string" },
+        "unique": {
+          "type": "boolean",
+          "description": "Define if the string is unique or not"
+        },
         "min": {
           "type": "integer",
           "minimum": 0,
           "description": "Minimum required length"
         },
-        "citext": { "type": "boolean" },
+        "citext": {
+          "type": "boolean",
+          "description": "Disable the case sensitivity for search / lowercase the text before saving"
+        },
         "max": {
           "type": "integer",
           "minimum": 1,
           "description": "Maximum allowed length"
         },
         "format": {
-          "$ref": "#/definitions/StringFormats"
+          "description": "String format",
+          "$ref": "../common/string-format.json"
         }
-      }
+      },
+      "additionalProperties": false
     },
-    "NumberFieldSchema": {
+    "NumberFieldOptionsSchema": {
+      "description": "Model number field options",
       "properties": {
         "type": { "const": "number" },
+        "unique": {
+          "type": "boolean",
+          "description": "Define if the number is unique or not"
+        },
         "min": {
           "type": "number",
           "description": "Minimum required value"
@@ -96,69 +170,87 @@
           "description": "Maximum allowed value"
         },
         "format": {
-          "$ref": "#/definitions/StringFormats"
+          "$ref": "../common/number-format.json",
+          "description": "Number format"
         }
-      }
+      },
+      "additionalProperties": false
     },
-    "BooleanFieldSchema": {
+    "BooleanFieldOptionsSchema": {
+      "description": "Model boolean field options",
       "properties": {
         "type": { "const": "boolean" }
-      }
+      },
+      "additionalProperties": false
     },
-    "DateFieldSchema": {
+    "DateFieldOptionsSchema": {
+      "description": "Model date field options",
       "properties": {
-        "type": { "const": "date" }
-      }
+        "type": { "const": "date" },
+        "unique": {
+          "type": "boolean",
+          "description": "Define if the field is unique or not"
+        }
+      },
+      "additionalProperties": false
     },
-    "BufferFieldSchema": {
+    "BufferFieldOptionsSchema": {
+      "description": "Model buffer field options",
       "properties": {
         "type": { "const": "buffer" }
-      }
+      },
+      "additionalProperties": false
     },
-    "JsonFieldSchema": {
+    "JsonFieldOptionsSchema": {
+      "description": "Model json field options",
       "properties": {
-        "type": { "const": "json" }
-      }
+        "type": { "const": "json" },
+        "objectName": {
+          "type": "string",
+          "description": "Builtin object name such as IdDto"
+        }
+      },
+      "additionalProperties": false
     },
-
-    "NumberFormats": {
-      "enum": [
-        "positive",
-        "positive-interger",
-        "integer",
-        "rate",
-        "percent",
-        "fraction"
-      ]
-    },
-    "StringFormats": {
-      "enum": [
-        "email",
-        "password",
-        "short",
-        "uuid4",
-        "uuid7",
-        "postal-code",
-        "phone",
-        "url",
-        "uri",
-        "data-uri",
-        "json",
-        "date",
-        "date-time",
-        "date-range",
-        "time",
-        "duration",
-        "semver"
-      ]
-    },
-    "__PropertyNameRegEx": {
-      "type": "string",
-      "pattern": "^[a-z$_]{1,}[a-zA-Z$_]{0,}$"
-    },
-    "__ColumnNameRegExp": {
-      "type": "string",
-      "pattern": "^[a-z_]{1,}$"
+    "RelationFieldOptionsSchema": {
+      "description": "Schema to define model relations",
+      "properties": {
+        "type": { "const": "relation" },
+        "modelName": {
+          "type": "string",
+          "description": "Target relation model name"
+        },
+        "relationName": {
+          "type": "string",
+          "description": "Name of the relation in case of multiple relations of the same model"
+        },
+        "fields": {
+          "type": "array",
+          "description": "List of fields",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "references": {
+          "type": "array",
+          "description": "List of reference fields",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "onUpdate": {
+          "description": "Operation on udpate",
+          "$ref": "../common/relation-operation.json"
+        },
+        "onDelete": {
+          "description": "Operation on delete",
+          "$ref": "../common/relation-operation.json"
+        }
+      },
+      "required": ["modelName", "fields", "references"],
+      "additionalProperties": false
     }
   }
 }

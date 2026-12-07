@@ -1,5 +1,26 @@
 {
   "$schema": "https://json-schema.org/draft-07/schema#",
   "$id": "StringFormat",
-  "enum": ["email", "password", "uuid4", "uuid7", "ip4", "ip6", "name"]
+  "description": "String formats",
+  "enum": [
+    "email",
+    "password",
+    "short",
+    "uuid4",
+    "uuid7",
+    "postal-code",
+    "phone",
+    "url",
+    "uri",
+    "data-uri",
+    "json",
+    "date",
+    "date-time",
+    "date-range",
+    "time",
+    "duration",
+    "semver",
+    "ip4",
+    "i6"
+  ]
 }
