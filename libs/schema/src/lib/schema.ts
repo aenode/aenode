@@ -4023,7 +4023,11 @@ export type StringFormat =
   | "duration"
   | "semver"
   | "ip4"
-  | "i6";
+  | "ip6"
+  | "mac"
+  | "random-32"
+  | "random-64"
+  | "random-128";
 /**
  * Number formats
  */
@@ -4033,12 +4037,9 @@ export type NumberFormat = "integer" | "binary" | "percent" | "rate" | "positive
  */
 export type RelationOperation = "Cascade" | "NoAction" | "Restring" | "SetNull" | "SetDefault";
 /**
- * Enum model
- *
- * This interface was referenced by `undefined`'s JSON-Schema definition
- * via the `patternProperty` "^.*".
+ * Tenant addes tenant id to each model, table-audit addes timestamp and isActive field, and operation audit addes createdById to each table
  */
-export type EnumModelSchema = EnumModelOptionsSchema | string;
+export type ArcType = "Tenant" | "TableAudit" | "OperationAudit";
 
 /**
  * Define project
@@ -4048,28 +4049,30 @@ export interface ProjectSchema {
   description?: string;
   port?: number;
   /**
-   * Models
+   * Model schemas or model names
    */
-  models?: {
-    /**
-     * This interface was referenced by `undefined`'s JSON-Schema definition
-     * via the `patternProperty` "propertyNames".
-     */
-    [k: string]: ModelSchema | string;
-  };
+  models?:
+    | {
+        [k: string]: ModelSchema;
+      }
+    | string[];
   /**
-   * Justion Models
+   * Junction schemas or junction names
    */
-  junctions?: {
-    /**
-     * This interface was referenced by `undefined`'s JSON-Schema definition
-     * via the `patternProperty` "propertyNames".
-     */
-    [k: string]: JunctionModelSchema | string;
-  };
-  enums?: {
-    [k: string]: EnumModelSchema;
-  };
+  junctions?:
+    | {
+        [k: string]: JunctionModelSchema;
+      }
+    | string[];
+  /**
+   * Enum models
+   */
+  enums?:
+    | {
+        [k: string]: EnumModelSchema;
+      }
+    | string[];
+  arcTypes?: ArcType[];
   [k: string]: unknown;
 }
 export interface ModelOptionsSchema {
@@ -4082,6 +4085,11 @@ export interface ModelOptionsSchema {
   indexes?: string[][];
   uniques?: string[][];
   requried?: string[];
+  generators?: {
+    generate?: true | false | ("dto" | "database" | "service" | "controller")[];
+    notGenerate?: true | false | ("dto" | "database" | "service" | "controller")[];
+    [k: string]: unknown;
+  };
   [k: string]: unknown;
 }
 /**
@@ -4089,6 +4097,7 @@ export interface ModelOptionsSchema {
  */
 export interface CommonFieldOptionsSchema {
   name?: string;
+  extends?: string;
   /**
    * Field description
    */
@@ -4175,6 +4184,7 @@ export interface CommonFieldValidationOptionsSchema {
  */
 export interface StringFieldOptionsSchema {
   type?: "string";
+  generated?: "uuid4" | "uuid7" | "random-bytes-16" | "random-bytes-32" | "random-bytes-64";
   /**
    * Define if the string is unique or not
    */
@@ -4199,7 +4209,6 @@ export interface StringFieldOptionsSchema {
  */
 export interface NumberFieldOptionsSchema {
   type?: "number";
-  isId?: boolean;
   /**
    * Define if the number is unique or not
    */
@@ -4238,9 +4247,6 @@ export interface DateFieldOptionsSchema {
  */
 export interface JsonFieldOptionsSchema {
   type?: "json";
-  /**
-   * Builtin object name such as IdDto
-   */
   objectName?: string;
   [k: string]: unknown;
 }
@@ -4256,13 +4262,7 @@ export interface BufferFieldOptionsSchema {
  */
 export interface RelationFieldOptionsSchema {
   type?: "relation";
-  /**
-   * Target relation model name
-   */
   modelName: string;
-  /**
-   * Name of the relation in case of multiple relations of the same model
-   */
   relationName?: string;
   /**
    * List of fields
@@ -4274,6 +4274,8 @@ export interface RelationFieldOptionsSchema {
   references: string[];
   onUpdate?: RelationOperation;
   onDelete?: RelationOperation;
+  unique?: boolean;
+  defaultValue?: number;
   [k: string]: unknown;
 }
 /**
@@ -4286,12 +4288,18 @@ export interface JunctionModelSchema {
   name?: string;
   models?: string[];
 }
-export interface EnumModelOptionsSchema {
+/**
+ * Enum model
+ *
+ * This interface was referenced by `undefined`'s JSON-Schema definition
+ * via the `patternProperty` "^.*".
+ */
+export interface EnumModelSchema {
   name?: string;
   description?: string;
   /**
    * @minItems 2
    */
-  values?: [string, string, ...string[]];
+  values: [string, string, ...string[]];
   [k: string]: unknown;
 }

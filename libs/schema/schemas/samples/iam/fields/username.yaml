@@ -1,0 +1,4 @@
+type: string
+format: email
+citext: true
+description: Unique username

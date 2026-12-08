@@ -1,0 +1,33 @@
+fields:
+  secret:
+    type: string
+    format: random-32
+    encrypt: true
+
+  isEnabled:
+    type: boolean
+    description: Is 2fa enabled
+    defaultValue: false
+
+  user:
+    modelName: user
+    type: relation
+    fields:
+      - userId
+
+    references:
+      - id
+
+    onDelete: Cascade
+    onUpdate: Cascade
+    unique: true
+
+uniques:
+  - - userId
+
+indexes:
+  - - isEnabled
+
+requried:
+  - secret
+  - userId

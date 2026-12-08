@@ -10,9 +10,9 @@
         "abstract": { "type": "boolean", "default": true },
         "extends": {
           "type": "array",
-          "items": { "type": "string", "$ref": "#/definitions/CamelCaseName" }
+          "items": { "type": "string", "$ref": "../common/name.json" }
         },
-        "name": { "type": "string", "$ref": "#/definitions/CamelCaseName" },
+        "name": { "type": "string", "$ref": "../common/name.json" },
         "fields": {
           "patternProperties": {
             "^.*$": {
@@ -21,7 +21,7 @@
           },
           "propertyNames": {
             "type": "string",
-            "$ref": "#/definitions/CamelCaseName"
+            "$ref": "../common/name.json"
           }
         },
         "indexes": {
@@ -31,7 +31,7 @@
             "type": "array",
             "items": {
               "type": "string",
-              "$ref": "#/definitions/CamelCaseName"
+              "$ref": "../common/name.json"
             }
           }
         },
@@ -42,7 +42,7 @@
             "type": "array",
             "items": {
               "type": "string",
-              "$ref": "#/definitions/CamelCaseName"
+              "$ref": "../common/name.json"
             }
           }
         },
@@ -50,19 +50,32 @@
           "type": "array",
           "items": {
             "type": "string",
-            "$ref": "#/definitions/CamelCaseName"
+            "$ref": "../common/name.json"
+          }
+        },
+        "generators": {
+          "properties": {
+            "generate": {
+              "$ref": "#/definitions/ResourceGenerator"
+            },
+            "notGenerate": {
+              "$ref": "#/definitions/ResourceGenerator"
+            }
           }
         }
       }
     },
-    "CamelCaseName": {
-      "type": "string",
-      "pattern": "^[a-z][a-z]*(?:[A-Z][a-z]+)*$"
-    },
-    "ReferencePathSchema": {
-      "properties": {
-        "path": { "type": "string", "format": "uri" }
-      }
+    "ResourceGenerator": {
+      "oneOf": [
+        { "const": true },
+        { "const": false },
+        {
+          "type": "array",
+          "items": {
+            "enum": ["dto", "database", "service", "controller"]
+          }
+        }
+      ]
     }
   },
   "unevaluatedProperties": false

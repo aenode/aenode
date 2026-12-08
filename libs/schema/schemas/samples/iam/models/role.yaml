@@ -1,4 +1,7 @@
 fields:
   name:
     type: string
-      
+    format: short
+    citext: true
+    unique: true
+    required: true

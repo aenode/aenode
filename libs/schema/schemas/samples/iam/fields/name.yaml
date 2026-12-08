@@ -1,0 +1,4 @@
+type: string
+format: short
+citext: true
+description: Name like field

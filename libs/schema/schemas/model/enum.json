@@ -3,26 +3,17 @@
   "$id": "EnumModelSchema",
   "title": "Enum Model Schema",
   "description": "Enum model",
-  "anyOf": [
-    { "$ref": "#/definitions/EnumModelOptionsSchema" },
-    { "type": "string", "format": "uri" }
-  ],
-
-  "definitions": {
-    "EnumModelOptionsSchema": {
-      "properties": {
-        "name": { "type": "string" },
-        "description": { "type": "string" },
-        "values": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "pattern": "^[A-Z][A-Z_]+$"
-          },
-          "uniqueItems": true,
-          "minItems": 2
-        }
-      }
+  "properties": {
+    "name": { "type": "string" },
+    "description": { "type": "string" },
+    "values": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z][A-Z_]+$"
+      },
+      "uniqueItems": true,
+      "minItems": 2
     }
   },
   "unevaluatedProperties": false,

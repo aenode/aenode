@@ -1,3 +1,24 @@
 name: iam
 description: Identity and access management
 port: 3000
+
+models:
+  - user
+  - role
+  - permission
+  - session
+  - otp
+
+junctions:
+  - userRole
+  - userPermission
+  - rolePermission
+
+enums:
+  - fFFFOOF
+  - OTHER
+
+arcTypes:
+  - Tenant
+  - TableAudit
+  - OperationAudit

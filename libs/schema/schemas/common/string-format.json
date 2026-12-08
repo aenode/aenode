@@ -21,6 +21,10 @@
     "duration",
     "semver",
     "ip4",
-    "i6"
+    "ip6",
+    "mac",
+    "random-32",
+    "random-64",
+    "random-128"
   ]
 }

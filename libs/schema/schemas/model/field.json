@@ -33,7 +33,10 @@
       "description": "Common model field options",
       "properties": {
         "name": {
-          "$ref": "#/definitions/CamelCaseName"
+          "$ref": "../common/name.json"
+        },
+        "extends": {
+          "$ref": "../common/name.json"
         },
         "description": {
           "type": "string",
@@ -85,7 +88,6 @@
         "required": {
           "type": "boolean",
           "description": "Define the field is required or not",
-          "examples": [true, false],
           "default": true
         },
         "validationGroups": {
@@ -126,35 +128,39 @@
         }
       }
     },
+
     "StringFieldOptionsSchema": {
       "description": "Model string field options",
       "properties": {
         "type": { "const": "string" },
+        "generated": {
+          "$ref": "#/definitions/GeneratedStringType"
+        },
         "unique": {
           "type": "boolean",
           "description": "Define if the string is unique or not",
           "default": true
         },
-        "min": {
-          "type": "integer",
-          "minimum": 0,
-          "description": "Minimum required length",
-          "default": 3
-        },
+
         "citext": {
           "type": "boolean",
           "description": "Disable the case sensitivity for search / lowercase the text before saving",
           "default": true
         },
-        "max": {
+        "minLength": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Minimum required length",
+          "default": 3
+        },
+        "maxLength": {
           "type": "integer",
           "minimum": 1,
           "description": "Maximum allowed length",
           "default": 255
         },
         "format": {
-          "$ref": "../common/string-format.json",
-          "default": "email"
+          "$ref": "../common/string-format.json"
         }
       }
     },
@@ -162,8 +168,6 @@
       "description": "Model number field options",
       "properties": {
         "type": { "const": "number" },
-
-        "isId": { "type": "boolean", "default": true },
         "unique": {
           "type": "boolean",
           "description": "Define if the number is unique or not",
@@ -188,6 +192,23 @@
       "description": "Model boolean field options",
       "properties": {
         "type": { "const": "boolean" }
+      },
+      "if": {
+        "properties": { "isArray": { "const": true } },
+        "required": ["isArray"]
+      },
+      "then": {
+        "properties": {
+          "defaultValue": {
+            "type": "array",
+            "items": { "type": "boolean" }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "defaultValue": { "type": "boolean" }
+        }
       }
     },
     "DateFieldOptionsSchema": {
@@ -212,8 +233,7 @@
       "properties": {
         "type": { "const": "json" },
         "objectName": {
-          "type": "string",
-          "description": "Builtin object name such as IdDto"
+          "$ref": "../common/name.json"
         }
       }
     },
@@ -222,21 +242,16 @@
       "properties": {
         "type": { "const": "relation" },
         "modelName": {
-          "type": "string",
-          "$ref": "#/definitions/CamelCaseName",
-          "description": "Target relation model name"
+          "$ref": "../common/name.json"
         },
         "relationName": {
-          "type": "string",
-          "$ref": "#/definitions/CamelCaseName",
-          "description": "Name of the relation in case of multiple relations of the same model"
+          "$ref": "../common/name.json"
         },
         "fields": {
           "type": "array",
           "description": "List of fields",
           "items": {
-            "type": "string",
-            "$ref": "#/definitions/CamelCaseName"
+            "$ref": "../common/name.json"
           },
           "uniqueItems": true
         },
@@ -244,8 +259,7 @@
           "type": "array",
           "description": "List of reference fields",
           "items": {
-            "type": "string",
-            "$ref": "#/definitions/CamelCaseName"
+            "$ref": "../common/name.json"
           },
           "uniqueItems": true
         },
@@ -254,13 +268,21 @@
         },
         "onDelete": {
           "$ref": "../common/relation-operation.json"
-        }
+        },
+        "unique": { "type": "boolean" },
+        "defaultValue": { "type": "integer" }
       },
       "required": ["modelName", "fields", "references"]
     },
-    "CamelCaseName": {
+    "GeneratedStringType": {
       "type": "string",
-      "pattern": "^[a-z][a-z]*(?:[A-Z][a-z]+)*$"
+      "enum": [
+        "uuid4",
+        "uuid7",
+        "random-bytes-16",
+        "random-bytes-32",
+        "random-bytes-64"
+      ]
     }
   },
   "required": ["type"],

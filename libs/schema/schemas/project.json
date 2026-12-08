@@ -11,49 +11,98 @@
     "description": { "type": "string" },
     "port": { "type": "integer", "minimum": 3000, "maximum": 5000 },
     "models": {
-      "description": "Models",
-      "patternProperties": {
-        "^.*": {
-          "$ref": "./model/model.json"
+      "description": "Model schemas or model names",
+      "anyOf": [
+        {
+          "description": "Model schema",
+          "patternProperties": {
+            "^.*": {
+              "$ref": "./model/model.json"
+            }
+          },
+          "propertyNames": {
+            "type": "string",
+            "$ref": "./common/name.json"
+          }
         },
-        "propertyNames": {
-          "type": "string",
-          "$ref": "#/definitions/CamelCaseName"
+        {
+          "description": "Model names",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "$ref": "./common/name.json"
+          },
+          "uniqueItems": true
         }
-      }
+      ]
     },
     "junctions": {
-      "description": "Justion Models",
-      "patternProperties": {
-        "^.*": {
-          "$ref": "./model/junction.json"
+      "description": "Junction schemas or junction names",
+      "anyOf": [
+        {
+          "description": "Junction model schema",
+          "patternProperties": {
+            "^.*": {
+              "$ref": "./model/junction.json"
+            }
+          },
+          "propertyNames": {
+            "type": "string",
+            "$ref": "./common/name.json"
+          }
         },
-        "propertyNames": {
-          "type": "string",
-          "$ref": "#/definitions/CamelCaseName"
+        {
+          "description": "Junction names",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "$ref": "./common/name.json"
+          },
+          "uniqueItems": true
         }
-      }
+      ]
     },
     "enums": {
-      "patternProperties": {
-        "^.*": {
-          "$ref": "./model/enum.json"
+      "description": "Enum models",
+      "anyOf": [
+        {
+          "patternProperties": {
+            "^.*": {
+              "$ref": "./model/enum.json"
+            }
+          },
+          "propertyNames": {
+            "$ref": "./common/name.json"
+          },
+
+          "additionalProperties": false
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "./common/name.json"
+          },
+          "uniqueItems": true,
+          "additionalProperties": false
         }
+      ]
+    },
+    "arcTypes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/ArcType"
       },
-      "propertyNames": {
-        "type": "string",
-        "$ref": "#/definitions/CamelCaseName"
-      }
+      "uniqueItems": true
     }
   },
   "definitions": {
-    "CamelCaseName": {
-      "type": "string",
-      "pattern": "^[a-z][a-z]*(?:[A-Z][a-z]+)*$"
-    },
     "KebabCaseName": {
       "type": "string",
       "pattern": "^[a-z][a-z-]+$"
+    },
+    "ArcType": {
+      "description": "Tenant addes tenant id to each model, table-audit addes timestamp and isActive field, and operation audit addes createdById to each table",
+      "enum": ["Tenant", "TableAudit", "OperationAudit"]
     }
   },
   "unevaluatedProperties": false

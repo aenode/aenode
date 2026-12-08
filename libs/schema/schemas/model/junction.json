@@ -4,19 +4,13 @@
   "title": "Junction Model Schema",
   "description": "Design a junction table",
   "properties": {
-    "name": { "$ref": "#/definitions/CamelCaseName" },
+    "name": { "$ref": "../common/name.json" },
     "models": {
       "type": "array",
       "items": {
         "type": "string",
-        "$ref": "#/definitions/CamelCaseName"
+        "$ref": "../common/name.json"
       }
-    }
-  },
-  "definitions": {
-    "CamelCaseName": {
-      "type": "string",
-      "pattern": "^[a-z][a-z]*(?:[A-Z][a-z]+)*$"
     }
   },
   "additionalProperties": false

@@ -1,0 +1,33 @@
+fields:
+  deviceUuid:
+    type: string
+    description: Device uuid
+    generated: uuid7
+    unique: true
+
+  agent:
+    type: string
+    description: Client such as chorome, desktop, api
+
+  ip4:
+    type: string
+    format: ip4
+
+  ip6:
+    type: string
+    format: ip6
+
+  user:
+    type: relation
+    modelName: user
+    fields:
+      - userId
+    references:
+      - id
+    onDelete: Cascade
+    onUpdate: Cascade
+
+requried:
+  - deviceUuid
+  - agent
+  - userId

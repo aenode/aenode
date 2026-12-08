@@ -2,6 +2,19 @@ name: user
 fields:
   username:
     type: string
+    unique: true
+    required: true
+    format: email
 
   password:
     type: string
+    format: password
+    required: true
+    hash: true
+
+  fullName:
+    type: string
+    format: short
+    required: true
+
+

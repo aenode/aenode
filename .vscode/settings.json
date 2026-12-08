@@ -71,18 +71,22 @@
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "yaml.schemas": {
-    "node_modules/@aenode/schema/schemas/project.json": ["**/*.project.yaml"],
-    "node_modules/@aenode/schema/schemas/model/model.json": [
-      "**/models/*.yaml",
-      "**/*.model.yaml"
+    "libs/schema/schemas/project.json": ["**/*.project.{yaml,yml}"],
+    "libs/schema/schemas/model/model.json": [
+      "**/models/*.{yaml,yml}",
+      "**/*.model.{yaml,yml}"
     ],
-    "node_modules/@aenode/schema/schemas/model/enum.json": [
-      "**/enums/*.yaml",
-      "**/*.enum.yaml"
+    "libs/schema/schemas/model/enum.json": [
+      "**/enums/*.{yaml,yml}",
+      "**/*.enum.{yaml,yml}"
     ],
-    "node_modules/@aenode/schema/schemas/model/junction.json": [
-      "**/junctions/*.yaml",
-      "**/*.junction.yaml"
+    "libs/schema/schemas/model/junction.json": [
+      "**/junctions/*.{yaml,yml}",
+      "**/*.junction.{yaml,yml}"
+    ],
+    "libs/schema/schemas/model/field.json": [
+      "**/fields/*.{yaml,yml}",
+      "**/*.field.{yaml,yml}"
     ]
   }
 }
