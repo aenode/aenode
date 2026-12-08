@@ -1,0 +1,7 @@
+name: user
+fields:
+  username:
+    type: string
+
+  password:
+    type: string

@@ -6,13 +6,28 @@
  */
 
 /**
+ * Database model schema
+ *
+ * This interface was referenced by `undefined`'s JSON-Schema definition
+ * via the `patternProperty` "^.*".
+ */
+export type ModelSchema = ModelOptionsSchema;
+/**
  * This interface was referenced by `undefined`'s JSON-Schema definition
  * via the `patternProperty` "^.*$".
  */
 export type ModelFieldSchema = CommonFieldOptionsSchema &
   CommonUIFieldOptionsSchema &
   CommonFieldValidationOptionsSchema &
-  ModelFieldOptionsSchema;
+  (
+    | StringFieldOptionsSchema
+    | NumberFieldOptionsSchema
+    | BooleanFieldOptionsSchema
+    | DateFieldOptionsSchema
+    | JsonFieldOptionsSchema
+    | BufferFieldOptionsSchema
+    | RelationFieldOptionsSchema
+  );
 /**
  * Input control
  */
@@ -3987,17 +4002,6 @@ export type Icon =
   | "nest_farsight_seasonal"
   | "nest_farsight_dual";
 /**
- * Schema to define model fields
- */
-export type ModelFieldOptionsSchema =
-  | StringFieldOptionsSchema
-  | NumberFieldOptionsSchema
-  | BooleanFieldOptionsSchema
-  | DateFieldOptionsSchema
-  | JsonFieldOptionsSchema
-  | BufferFieldOptionsSchema
-  | RelationFieldOptionsSchema;
-/**
  * String formats
  */
 export type StringFormat =
@@ -4028,6 +4032,13 @@ export type NumberFormat = "integer" | "binary" | "percent" | "rate" | "positive
  * Relation on create and delete operations
  */
 export type RelationOperation = "Cascade" | "NoAction" | "Restring" | "SetNull" | "SetDefault";
+/**
+ * Enum model
+ *
+ * This interface was referenced by `undefined`'s JSON-Schema definition
+ * via the `patternProperty` "^.*".
+ */
+export type EnumModelSchema = EnumModelOptionsSchema | string;
 
 /**
  * Define project
@@ -4040,38 +4051,44 @@ export interface ProjectSchema {
    * Models
    */
   models?: {
-    [k: string]: ModelSchema;
+    /**
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "propertyNames".
+     */
+    [k: string]: ModelSchema | string;
+  };
+  /**
+   * Justion Models
+   */
+  junctions?: {
+    /**
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "propertyNames".
+     */
+    [k: string]: JunctionModelSchema | string;
   };
   enums?: {
     [k: string]: EnumModelSchema;
   };
+  [k: string]: unknown;
 }
-/**
- * Database model schema
- *
- * This interface was referenced by `undefined`'s JSON-Schema definition
- * via the `patternProperty` "^[a-z]".
- */
-export interface ModelSchema {
+export interface ModelOptionsSchema {
+  abstract?: boolean;
+  extends?: string[];
   name?: string;
   fields?: {
     [k: string]: ModelFieldSchema;
   };
   indexes?: string[][];
   uniques?: string[][];
+  requried?: string[];
+  [k: string]: unknown;
 }
 /**
  * Common model field options
  */
 export interface CommonFieldOptionsSchema {
-  /**
-   * Camelcase field name
-   */
   name?: string;
-  /**
-   * Snakecase column name
-   */
-  columnName?: string;
   /**
    * Field description
    */
@@ -4096,6 +4113,7 @@ export interface CommonFieldOptionsSchema {
    * encrypt field value
    */
   encrypt?: boolean;
+  [k: string]: unknown;
 }
 /**
  * Comon model field ui options
@@ -4128,6 +4146,7 @@ export interface CommonUIFieldOptionsSchema {
    * Define the order of the input control
    */
   index?: number;
+  [k: string]: unknown;
 }
 /**
  * Comon model field validation options
@@ -4149,6 +4168,7 @@ export interface CommonFieldValidationOptionsSchema {
    * Validation groups
    */
   validationGroups?: string[];
+  [k: string]: unknown;
 }
 /**
  * Model string field options
@@ -4172,12 +4192,14 @@ export interface StringFieldOptionsSchema {
    */
   max?: number;
   format?: StringFormat;
+  [k: string]: unknown;
 }
 /**
  * Model number field options
  */
 export interface NumberFieldOptionsSchema {
   type?: "number";
+  isId?: boolean;
   /**
    * Define if the number is unique or not
    */
@@ -4191,12 +4213,14 @@ export interface NumberFieldOptionsSchema {
    */
   max?: number;
   format?: NumberFormat;
+  [k: string]: unknown;
 }
 /**
  * Model boolean field options
  */
 export interface BooleanFieldOptionsSchema {
   type?: "boolean";
+  [k: string]: unknown;
 }
 /**
  * Model date field options
@@ -4207,6 +4231,7 @@ export interface DateFieldOptionsSchema {
    * Define if the field is unique or not
    */
   unique?: boolean;
+  [k: string]: unknown;
 }
 /**
  * Model json field options
@@ -4217,12 +4242,14 @@ export interface JsonFieldOptionsSchema {
    * Builtin object name such as IdDto
    */
   objectName?: string;
+  [k: string]: unknown;
 }
 /**
  * Model buffer field options
  */
 export interface BufferFieldOptionsSchema {
   type?: "buffer";
+  [k: string]: unknown;
 }
 /**
  * Schema to define model relations
@@ -4247,18 +4274,24 @@ export interface RelationFieldOptionsSchema {
   references: string[];
   onUpdate?: RelationOperation;
   onDelete?: RelationOperation;
+  [k: string]: unknown;
 }
 /**
- * Enum model
+ * Design a junction table
  *
  * This interface was referenced by `undefined`'s JSON-Schema definition
- * via the `patternProperty` "^[a-z]".
+ * via the `patternProperty` "^.*".
  */
-export interface EnumModelSchema {
+export interface JunctionModelSchema {
+  name?: string;
+  models?: string[];
+}
+export interface EnumModelOptionsSchema {
   name?: string;
   description?: string;
   /**
    * @minItems 2
    */
-  values: [string, string, ...string[]];
+  values?: [string, string, ...string[]];
+  [k: string]: unknown;
 }

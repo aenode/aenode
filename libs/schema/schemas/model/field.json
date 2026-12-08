@@ -1,15 +1,23 @@
 {
-  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "ModelFieldSchema",
+  "title": "Model Field Schema",
   "allOf": [
-    { "$ref": "#/definitions/CommonFieldOptionsSchema" },
-    { "$ref": "#/definitions/CommonUIFieldOptionsSchema" },
-    { "$ref": "#/definitions/CommonFieldValidationOptionsSchema" },
-    { "$ref": "#/definitions/ModelFieldOptionsSchema" }
+    {
+      "$ref": "#/definitions/CommonFieldOptionsSchema"
+    },
+    {
+      "$ref": "#/definitions/CommonUIFieldOptionsSchema"
+    },
+    {
+      "$ref": "#/definitions/CommonFieldValidationOptionsSchema"
+    },
+    {
+      "$ref": "#/definitions/ModelFieldOptionsSchema"
+    }
   ],
   "definitions": {
     "ModelFieldOptionsSchema": {
-      "$id": "ModelFieldOptionsSchema",
       "description": "Schema to define model fields",
       "oneOf": [
         { "$ref": "#/definitions/StringFieldOptionsSchema" },
@@ -25,14 +33,7 @@
       "description": "Common model field options",
       "properties": {
         "name": {
-          "type": "string",
-          "description": "Camelcase field name",
-          "examples": ["name", "username", "userId"]
-        },
-        "columnName": {
-          "type": "string",
-          "description": "Snakecase column name",
-          "examples": ["user_id", "category_id"]
+          "$ref": "#/definitions/CamelCaseName"
         },
         "description": {
           "type": "string",
@@ -64,8 +65,7 @@
           "default": true,
           "description": "encrypt field value"
         }
-      },
-      "additionalProperties": false
+      }
     },
 
     "CommonFieldValidationOptionsSchema": {
@@ -73,17 +73,20 @@
       "properties": {
         "isArray": {
           "type": "boolean",
-          "description": "Define the field is an array or not"
+          "description": "Define the field is an array or not",
+          "default": true
         },
         "coerce": {
           "type": "boolean",
           "examples": [true],
-          "description": "Coerce the input into actual type"
+          "description": "Coerce the input into actual type",
+          "default": true
         },
         "required": {
           "type": "boolean",
           "description": "Define the field is required or not",
-          "examples": [true, false]
+          "examples": [true, false],
+          "default": true
         },
         "validationGroups": {
           "type": "array",
@@ -93,8 +96,7 @@
           "description": "Validation groups",
           "examples": ["Create", "Update", "Query"]
         }
-      },
-      "additionalProperties": false
+      }
     },
     "CommonUIFieldOptionsSchema": {
       "description": "Comon model field ui options",
@@ -122,8 +124,7 @@
           "minimum": 0,
           "description": "Define the order of the input control"
         }
-      },
-      "additionalProperties": false
+      }
     },
     "StringFieldOptionsSchema": {
       "description": "Model string field options",
@@ -131,56 +132,63 @@
         "type": { "const": "string" },
         "unique": {
           "type": "boolean",
-          "description": "Define if the string is unique or not"
+          "description": "Define if the string is unique or not",
+          "default": true
         },
         "min": {
           "type": "integer",
           "minimum": 0,
-          "description": "Minimum required length"
+          "description": "Minimum required length",
+          "default": 3
         },
         "citext": {
           "type": "boolean",
-          "description": "Disable the case sensitivity for search / lowercase the text before saving"
+          "description": "Disable the case sensitivity for search / lowercase the text before saving",
+          "default": true
         },
         "max": {
           "type": "integer",
           "minimum": 1,
-          "description": "Maximum allowed length"
+          "description": "Maximum allowed length",
+          "default": 255
         },
         "format": {
-          "$ref": "../common/string-format.json"
+          "$ref": "../common/string-format.json",
+          "default": "email"
         }
-      },
-      "additionalProperties": false
+      }
     },
     "NumberFieldOptionsSchema": {
       "description": "Model number field options",
       "properties": {
         "type": { "const": "number" },
+
+        "isId": { "type": "boolean", "default": true },
         "unique": {
           "type": "boolean",
-          "description": "Define if the number is unique or not"
+          "description": "Define if the number is unique or not",
+          "default": true
         },
         "min": {
           "type": "number",
-          "description": "Minimum required value"
+          "description": "Minimum required value",
+          "default": 0
         },
         "max": {
           "type": "number",
-          "description": "Maximum allowed value"
+          "description": "Maximum allowed value",
+          "default": 100
         },
         "format": {
           "$ref": "../common/number-format.json"
         }
-      },
-      "additionalProperties": false
+      }
     },
     "BooleanFieldOptionsSchema": {
       "description": "Model boolean field options",
       "properties": {
         "type": { "const": "boolean" }
-      },
-      "additionalProperties": false
+      }
     },
     "DateFieldOptionsSchema": {
       "description": "Model date field options",
@@ -188,17 +196,16 @@
         "type": { "const": "date" },
         "unique": {
           "type": "boolean",
-          "description": "Define if the field is unique or not"
+          "description": "Define if the field is unique or not",
+          "default": true
         }
-      },
-      "additionalProperties": false
+      }
     },
     "BufferFieldOptionsSchema": {
       "description": "Model buffer field options",
       "properties": {
         "type": { "const": "buffer" }
-      },
-      "additionalProperties": false
+      }
     },
     "JsonFieldOptionsSchema": {
       "description": "Model json field options",
@@ -208,8 +215,7 @@
           "type": "string",
           "description": "Builtin object name such as IdDto"
         }
-      },
-      "additionalProperties": false
+      }
     },
     "RelationFieldOptionsSchema": {
       "description": "Schema to define model relations",
@@ -217,17 +223,20 @@
         "type": { "const": "relation" },
         "modelName": {
           "type": "string",
+          "$ref": "#/definitions/CamelCaseName",
           "description": "Target relation model name"
         },
         "relationName": {
           "type": "string",
+          "$ref": "#/definitions/CamelCaseName",
           "description": "Name of the relation in case of multiple relations of the same model"
         },
         "fields": {
           "type": "array",
           "description": "List of fields",
           "items": {
-            "type": "string"
+            "type": "string",
+            "$ref": "#/definitions/CamelCaseName"
           },
           "uniqueItems": true
         },
@@ -235,7 +244,8 @@
           "type": "array",
           "description": "List of reference fields",
           "items": {
-            "type": "string"
+            "type": "string",
+            "$ref": "#/definitions/CamelCaseName"
           },
           "uniqueItems": true
         },
@@ -246,8 +256,13 @@
           "$ref": "../common/relation-operation.json"
         }
       },
-      "required": ["modelName", "fields", "references"],
-      "additionalProperties": false
+      "required": ["modelName", "fields", "references"]
+    },
+    "CamelCaseName": {
+      "type": "string",
+      "pattern": "^[a-z][a-z]*(?:[A-Z][a-z]+)*$"
     }
-  }
+  },
+  "required": ["type"],
+  "unevaluatedProperties": false
 }

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "JunctionModelSchema",
+  "title": "Junction Model Schema",
+  "description": "Design a junction table",
+  "properties": {
+    "name": { "$ref": "#/definitions/CamelCaseName" },
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "$ref": "#/definitions/CamelCaseName"
+      }
+    }
+  },
+  "definitions": {
+    "CamelCaseName": {
+      "type": "string",
+      "pattern": "^[a-z][a-z]*(?:[A-Z][a-z]+)*$"
+    }
+  },
+  "additionalProperties": false
+}

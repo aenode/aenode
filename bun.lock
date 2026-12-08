@@ -8,6 +8,7 @@
         "@aenode/eslint": "workspace:*",
         "@aenode/iam": "workspace:*",
         "@aenode/plugin": "workspace:*",
+        "@aenode/schema": "workspace:*",
         "@eslint/js": "^9.8.0",
         "@faker-js/faker": "^10.6.0",
         "@nx/eslint": "24.0.7",

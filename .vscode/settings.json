@@ -69,5 +69,20 @@
   },
   "[snippets]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "yaml.schemas": {
+    "node_modules/@aenode/schema/schemas/project.json": ["**/*.project.yaml"],
+    "node_modules/@aenode/schema/schemas/model/model.json": [
+      "**/models/*.yaml",
+      "**/*.model.yaml"
+    ],
+    "node_modules/@aenode/schema/schemas/model/enum.json": [
+      "**/enums/*.yaml",
+      "**/*.enum.yaml"
+    ],
+    "node_modules/@aenode/schema/schemas/model/junction.json": [
+      "**/junctions/*.yaml",
+      "**/*.junction.yaml"
+    ]
   }
 }

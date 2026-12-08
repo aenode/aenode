@@ -1,36 +1,69 @@
 {
-  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "Database model schema",
   "$id": "ModelSchema",
-  "properties": {
-    "name": { "type": "string" },
-    "fields": {
-      "patternProperties": {
-        "^.*$": {
-          "$ref": "./field.json"
+  "title": "Model Schema",
+  "anyOf": [{ "$ref": "#/definitions/ModelOptionsSchema" }],
+  "definitions": {
+    "ModelOptionsSchema": {
+      "properties": {
+        "abstract": { "type": "boolean", "default": true },
+        "extends": {
+          "type": "array",
+          "items": { "type": "string", "$ref": "#/definitions/CamelCaseName" }
+        },
+        "name": { "type": "string", "$ref": "#/definitions/CamelCaseName" },
+        "fields": {
+          "patternProperties": {
+            "^.*$": {
+              "$ref": "./field.json"
+            }
+          },
+          "propertyNames": {
+            "type": "string",
+            "$ref": "#/definitions/CamelCaseName"
+          }
+        },
+        "indexes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "$ref": "#/definitions/CamelCaseName"
+            }
+          }
+        },
+        "uniques": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "$ref": "#/definitions/CamelCaseName"
+            }
+          }
+        },
+        "requried": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "$ref": "#/definitions/CamelCaseName"
+          }
         }
       }
     },
-    "indexes": {
-      "type": "array",
-      "uniqueItems": true,
-      "items": {
-        "type": "array",
-        "items": {
-          "type": "string"
-        }
-      }
+    "CamelCaseName": {
+      "type": "string",
+      "pattern": "^[a-z][a-z]*(?:[A-Z][a-z]+)*$"
     },
-    "uniques": {
-      "type": "array",
-      "uniqueItems": true,
-      "items": {
-        "type": "array",
-        "items": {
-          "type": "string"
-        }
+    "ReferencePathSchema": {
+      "properties": {
+        "path": { "type": "string", "format": "uri" }
       }
     }
   },
-  "additionalProperties": false
+  "unevaluatedProperties": false
 }

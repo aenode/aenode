@@ -1,26 +1,60 @@
 {
-  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "ProjectSchema",
+  "title": "Project Schema",
   "description": "Define project",
   "properties": {
-    "name": { "type": "string", "pattern": "^[a-z_]{3,}$" },
+    "name": {
+      "type": "string",
+      "$ref": "#/definitions/KebabCaseName"
+    },
     "description": { "type": "string" },
     "port": { "type": "integer", "minimum": 3000, "maximum": 5000 },
     "models": {
       "description": "Models",
       "patternProperties": {
-        "^[a-z]": {
+        "^.*": {
           "$ref": "./model/model.json"
+        },
+        "propertyNames": {
+          "type": "string",
+          "$ref": "#/definitions/CamelCaseName"
+        }
+      }
+    },
+    "junctions": {
+      "description": "Justion Models",
+      "patternProperties": {
+        "^.*": {
+          "$ref": "./model/junction.json"
+        },
+        "propertyNames": {
+          "type": "string",
+          "$ref": "#/definitions/CamelCaseName"
         }
       }
     },
     "enums": {
       "patternProperties": {
-        "^[a-z]": {
+        "^.*": {
           "$ref": "./model/enum.json"
         }
+      },
+      "propertyNames": {
+        "type": "string",
+        "$ref": "#/definitions/CamelCaseName"
       }
     }
   },
-  "additionalProperties": false
+  "definitions": {
+    "CamelCaseName": {
+      "type": "string",
+      "pattern": "^[a-z][a-z]*(?:[A-Z][a-z]+)*$"
+    },
+    "KebabCaseName": {
+      "type": "string",
+      "pattern": "^[a-z][a-z-]+$"
+    }
+  },
+  "unevaluatedProperties": false
 }
