@@ -62,6 +62,9 @@
     },
     {
       "path": "libs/schema"
+    },
+    {
+      "path": "modules/otp"
     }
   ]
 }

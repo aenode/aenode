@@ -9,7 +9,7 @@ export const PERMISSINS_METADATA_TOKEN = Symbol('PERMISSINS_METADATA_TOKEN');
  * @param permissions
  * @returns
  */
-export const Permissions = (permissions: string[]) =>
+export const Permissions = (permissions: Lowercase<string>[]) =>
   SetMetadata(PERMISSINS_METADATA_TOKEN, permissions);
 
 /**

@@ -1,26 +1,8 @@
 import type { Request } from 'express';
-
-export type JwtPayload = {
-  /**
-   * Session id
-   */
-  sub: number;
-};
-
-export type AuthUser = {
-  id: number;
-  username: string;
-  password: string;
-  roles: Set<string>;
-  permissions: Set<string>;
-};
-
-export type AuthSession = {
-  id: number;
-  userId: number;
-};
+import type { JwtPayload } from './jwt-payload.js';
+import type { UserData } from './user-data.js';
 
 export type AuthRequest = Request & {
   auth?: JwtPayload;
-  user?: AuthUser;
+  user?: UserData;
 };

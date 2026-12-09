@@ -7,62 +7,41 @@ import {
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Reflector } from '@nestjs/core';
-import { JwtService } from '@nestjs/jwt';
 import { Env } from '../env/env.js';
-import { AuthUserService } from '../services/auth-user.service.js';
-import { type AuthRequest, type JwtPayload } from '../types/auth-request.js';
+import { AuthJwtService } from '../services/auth-jwt.service.js';
+import { RequestService } from '../services/request.service.js';
+import { UserCacheService } from '../services/user-cache.service.js';
+import type { AuthRequest } from '../types/auth-request.js';
 
 @Injectable()
 export class AuthGuard implements CanActivate {
   constructor(
     protected readonly reflector: Reflector,
-    protected readonly jwt: JwtService,
-    protected readonly authUserService: AuthUserService,
+    protected readonly jwtService: AuthJwtService,
+    protected readonly requestService: RequestService,
+    protected readonly userCache: UserCacheService,
     protected readonly config: ConfigService,
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const byPassAuthGuard = this.config.get(Env.BYPASS_AUTH_GUARD);
-    if (byPassAuthGuard === 'true') {
-      return true;
-    }
 
-    if (isPublic(context, this.reflector)) {
+    if (byPassAuthGuard === 'true' || isPublic(context, this.reflector)) {
       return true;
     }
 
     const req = context.switchToHttp().getRequest<AuthRequest>();
 
-    const token = this.extractJwtToken(req);
+    const token = this.requestService.extractToken(req);
+
     try {
-      const jwtPayload = await this.jwt.verifyAsync<JwtPayload>(token);
+      const jwtPayload = await this.jwtService.verifyJwt(token);
       req.auth = jwtPayload;
-      req.user = this.authUserService.findBySessionId(jwtPayload.sub);
+      req.user = this.userCache.findBySessionId(jwtPayload.sub);
     } catch {
       throw new UnauthorizedException('Invalid token');
     }
 
     return true;
-  }
-
-  extractJwtTokenFromCookies(req: AuthRequest) {
-    return req.cookies?.['authorization'];
-  }
-
-  extractJwtToken(req: AuthRequest) {
-    const authorization =
-      req.headers.authorization ?? req.cookies?.['authorization'];
-
-    if (!authorization) {
-      throw new UnauthorizedException('authorization token is not provided');
-    }
-
-    const [type, token] = authorization.split(' ');
-
-    if (type !== 'Bearer') {
-      throw new UnauthorizedException('Invalid token type');
-    }
-
-    return token;
   }
 }

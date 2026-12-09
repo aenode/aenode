@@ -1,3 +1,4 @@
+import { OtpManagerModule } from '@aenode/otp';
 import {
   Module,
   type DynamicModule,
@@ -7,15 +8,16 @@ import {
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { APP_GUARD } from '@nestjs/core';
 import { JwtModule } from '@nestjs/jwt';
-import { LoginController } from './controllers/login.controller.js';
+import { LoginController } from './controllers/login/login.controller.js';
 import { Env } from './env/env.js';
 import { AuthGuard } from './guards/auth.guard.js';
 import { PermissionGuard } from './guards/permission.guard.js';
-import { AuthUserService } from './services/auth-user.service.js';
-import { AuthService } from './services/auth.service.js';
-import { DefaultSessionService } from './services/default-session.service.js';
-import { DefaultUserService } from './services/default-user.service.js';
-
+import { DefaultSessionService } from './interfaces/default-session.service.js';
+import { DefaultUserService } from './interfaces/default-user.service.js';
+import { AuthJwtService } from './services/auth-jwt.service.js';
+import { RequestService } from './services/request.service.js';
+import { SessionCacheService } from './services/session.cache.service.js';
+import { UserCacheService } from './services/user-cache.service.js';
 export type AuthModuleOptions = {
   imports: Type[];
   providers: Provider[];
@@ -40,16 +42,17 @@ export function provideUserService<T extends DefaultUserService>(
 }
 
 @Module({
-  providers: [AuthUserService],
-  exports: [AuthUserService],
+  providers: [UserCacheService, SessionCacheService],
+  exports: [UserCacheService, SessionCacheService],
 })
 export class AuthModule {
   static forRoot(options: AuthModuleOptions): DynamicModule {
     return {
       module: AuthModule,
       imports: [
-        ConfigModule,
         ...options.imports,
+        ConfigModule,
+        OtpManagerModule,
         JwtModule.registerAsync({
           imports: [ConfigModule],
           inject: [ConfigService],
@@ -73,8 +76,10 @@ export class AuthModule {
       controllers: [LoginController],
 
       providers: [
-        AuthService,
-        AuthUserService,
+        AuthJwtService,
+        UserCacheService,
+        SessionCacheService,
+        RequestService,
 
         DefaultUserService,
         DefaultSessionService,
@@ -88,7 +93,7 @@ export class AuthModule {
           useClass: PermissionGuard,
         },
       ],
-      exports: [AuthUserService],
+      exports: [UserCacheService],
     };
   }
 }
