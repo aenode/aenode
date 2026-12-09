@@ -12,6 +12,7 @@ import type { UserData } from '../../types/user-data.js';
 import { LoginResponseDto } from './dtos/login-response.dto.js';
 import { LoginWithOtp } from './dtos/login-with-otp.dto.js';
 import { LoginDto } from './dtos/login.dto.js';
+import type { MessageDto } from './dtos/message.dto.js';
 
 @Injectable()
 export class LoginService {
@@ -64,10 +65,25 @@ export class LoginService {
   ): Promise<LoginResponseDto> {
     const user = this.userCache.findByUsername(data.username);
 
+    if (!user.otpSecret) {
+      throw new UnauthorizedException('2FA not enabled');
+    }
     if (await this.otpService.verify(data.otp, user.otpSecret)) {
       return await this.createSession(user, req);
     }
 
     throw new UnauthorizedException('Invalid otp');
+  }
+
+  async logout(sessionId: number): Promise<MessageDto> {
+    this.sessionCache.remove(sessionId);
+    await this.sessionService.deleteSessionById(sessionId);
+    return { message: 'Bye' };
+  }
+
+  async logoutAll(sessionId: number): Promise<MessageDto> {
+    this.sessionCache.removeAll(sessionId);
+    await this.sessionService.deleteAllSessionBySessionId(sessionId);
+    return { message: 'Bye' };
   }
 }

@@ -9,6 +9,8 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { APP_GUARD } from '@nestjs/core';
 import { JwtModule } from '@nestjs/jwt';
 import { LoginController } from './controllers/login/login.controller.js';
+import { LoginService } from './controllers/login/login.service.js';
+import { OtpController } from './controllers/otp/otp.controller.js';
 import { Env } from './env/env.js';
 import { AuthGuard } from './guards/auth.guard.js';
 import { PermissionGuard } from './guards/permission.guard.js';
@@ -73,7 +75,7 @@ export class AuthModule {
         }),
       ],
 
-      controllers: [LoginController],
+      controllers: [LoginController, OtpController],
 
       providers: [
         AuthJwtService,
@@ -83,6 +85,7 @@ export class AuthModule {
 
         DefaultUserService,
         DefaultSessionService,
+        LoginService,
         ...options.providers,
         {
           provide: APP_GUARD,

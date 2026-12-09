@@ -1,7 +1,5 @@
 // @index('./**/*.ts', f => `export * from '${f.path}.js'`)
 export * from './data.module.js';
-export * from './otp/otp-data.module.js';
-export * from './otp/otp.service.js';
 export * from './permission/permission-data.module.js';
 export * from './permission/permission.service.js';
 export * from './role/role-data.module.js';

@@ -1,8 +1,8 @@
 import {
   AuthModule,
-  AuthUserService,
-  type AuthSession,
-  type AuthUser,
+  SessionCacheService,
+  UserCacheService,
+  type SessionData,
 } from '@aenode/auth';
 import { Module, type OnModuleInit } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
@@ -21,7 +21,8 @@ import { AppController } from './app.controller.js';
 })
 export class SeedModule implements OnModuleInit {
   constructor(
-    protected readonly authUserService: AuthUserService,
+    protected readonly userCache: UserCacheService,
+    protected readonly sessionCache: SessionCacheService,
     protected readonly config: ConfigService,
     protected readonly userService: UserService,
     protected readonly roleService: RoleService,
@@ -53,22 +54,33 @@ export class SeedModule implements OnModuleInit {
       roleId: adminRole.id,
     });
 
-    const sessions = await this.sessionService.findMany();
     const users = await this.userService.findMany();
 
-    const authUsers = users.map((e) => {
+    const cachedUsers = users.map((e) => {
       return {
         id: e.id,
         username: e.username,
         password: e.password,
         permissions: new Set(e.userPermissions.map((e) => e.permission.name)),
         roles: new Set(e.userRoles.map((e) => e.role.name)),
-      } as AuthUser;
+      };
     });
-    const authSessions = sessions.map(
-      (e) => ({ id: e.id, userId: e.userId }) as AuthSession,
+
+    this.userCache.load(cachedUsers);
+
+    const sessions = await this.sessionService.findMany();
+
+    const cachedSessions = sessions.map(
+      (e) =>
+        ({
+          deviceUuid: e.deviceUuid,
+          id: e.id,
+          userId: e.userId,
+          ipAddress: e.ipAddress,
+          userAgent: e.userAgent,
+        }) as SessionData,
     );
 
-    this.authUserService.load(authUsers, authSessions);
+    this.sessionCache.load(cachedSessions);
   }
 }

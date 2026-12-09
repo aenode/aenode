@@ -25,4 +25,24 @@ export class SessionCacheService
       this.add(session);
     }
   }
+
+  remove(sessionId: number): void {
+    cache.delete(sessionId);
+  }
+
+  update(sessionId: number, data: Partial<SessionData>): void {
+    const current = cache.get(sessionId)();
+    cache.set(sessionId, () => ({ ...current, ...data }));
+  }
+
+  removeAll(sessionId: number): void {
+    const session = cache.get(sessionId)();
+
+    for (const getSession of cache.values()) {
+      const current = getSession();
+      if (current.userId === session.userId) {
+        this.remove(current.id);
+      }
+    }
+  }
 }

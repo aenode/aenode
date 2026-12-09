@@ -1,4 +1,5 @@
-import type { BaseUser, DefaultUserService } from '@aenode/auth';
+import { DefaultUserService, type UserData } from '@aenode/auth';
+import { EncryptionService } from '@aenode/encryption';
 import { hashPassword } from '@aenode/hash';
 import type { Prisma } from '@aenode/iam-db/client';
 import {
@@ -14,31 +15,50 @@ export class UserService
   extends UserDelegateService
   implements DefaultUserService
 {
-  constructor(@InjectPrismaDelegate('User') delegate: Prisma.UserDelegate) {
+  constructor(
+    @InjectPrismaDelegate('User') delegate: Prisma.UserDelegate,
+    protected readonly encryptionService: EncryptionService,
+  ) {
     super(delegate);
   }
 
   protected override async prepareData<T extends UserCreateDto | UserUpdateDto>(
     data: T,
   ): Promise<T> {
-    const rdata = { ...data };
-    if (rdata.password !== undefined) {
-      rdata.password = await hashPassword(rdata.password);
+    const user = { ...data };
+    if (user.password !== undefined) {
+      user.password = await hashPassword(user.password);
     }
 
-    return rdata;
+    if (user.otpSecret !== undefined) {
+      user.otpSecret = this.encryptionService.encode(user.otpSecret);
+    }
+
+    return user;
   }
 
-  async findManyUsers(): Promise<BaseUser[]> {
+  async findManyUsers(): Promise<UserData[]> {
     const users = await this.findMany();
-    return users.map((u) => {
-      return {
-        id: u.id,
-        username: u.username,
-        password: u.password,
-        roles: new Set(u.userRoles.map((e) => e.role.name)),
-        permissions: new Set(u.userPermissions.map((e) => e.permission.name)),
-      };
-    });
+
+    return await Promise.all(
+      users.map((u) => {
+        const otpSecret = u.otpSecret
+          ? this.encryptionService.decode(u.otpSecret)
+          : u.otpSecret;
+
+        return {
+          id: u.id,
+          username: u.username,
+          password: u.password,
+          roles: new Set(u.userRoles.map((e) => e.role.name)),
+          permissions: new Set(u.userPermissions.map((e) => e.permission.name)),
+          otpSecret: otpSecret ?? undefined,
+        };
+      }),
+    );
+  }
+
+  async enable2FA(userId: number, otpSecret: string): Promise<void> {
+    await this.updateOneById(userId, { otpSecret });
   }
 }

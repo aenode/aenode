@@ -47,8 +47,7 @@ model User {
   /// @include(true)
   sessions Session[]
 
-  /// @include(true)
-  otp Otp?
+  otpSecret String?
 
   @@map("users")
 }
@@ -131,21 +130,4 @@ model Session {
 
   @@index([userId])
   @@map("sessions")
-}
-
-model Otp {
-  id Int @id @default(autoincrement())
-
-  createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
-  isActive  Boolean  @default(true)
-
-  secret    String
-  isEnabled Boolean @default(false)
-
-  user   User @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
-  userId Int  @unique @map("user_id")
-
-  @@index([userId])
-  @@map("otps")
 }

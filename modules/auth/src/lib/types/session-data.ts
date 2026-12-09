@@ -12,7 +12,7 @@ export type SessionData = {
   /**
    * Device uuid
    */
-  deviceUuid?: string;
+  deviceUuid: string;
 
   /**
    * User agent

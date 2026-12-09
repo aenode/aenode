@@ -1,7 +1,7 @@
 import type {
-  BaseCreateUserSession,
-  BaseSession,
   DefaultSessionService,
+  SessionCreateInput,
+  SessionData,
 } from '@aenode/auth';
 import type { Prisma } from '@aenode/iam-db/client';
 import { SessionDelegateService } from '@aenode/iam-db/nestjs';
@@ -19,14 +19,40 @@ export class SessionService
     super(delegate);
   }
 
-  async findManySessions(): Promise<BaseSession[]> {
-    return await this.findMany();
+  async findManySessions(): Promise<SessionData[]> {
+    const result = await this.findMany();
+
+    return result.map((e) => ({
+      ...e,
+      userAgent: e.userAgent ?? undefined,
+      ipAddress: e.ipAddress ?? undefined,
+    }));
   }
 
-  async createSession<I extends BaseCreateUserSession>(
+  async deleteSessionById(sessionId: number): Promise<void> {
+    await this.softDeleteOneById(sessionId);
+  }
+
+  async deleteAllSessionBySessionId(sessionId: number): Promise<void> {
+    await this.delegate.updateMany({
+      where: { id: sessionId },
+      data: { isActive: false },
+    });
+  }
+
+  async createSession<I extends SessionCreateInput>(
     data: I,
-  ): Promise<BaseSession> {
-    const r = await this.createOne(data);
-    return { id: r.id, userId: r.userId, deviceUuid: '' };
+  ): Promise<SessionData> {
+    const created = await this.createOne({
+      userId: data.userId,
+      ipAddress: data.ipAddress ?? '',
+    });
+    return {
+      id: created.id,
+      userId: created.userId,
+      deviceUuid: created.deviceUuid,
+      ipAddress: created.ipAddress ?? undefined,
+      userAgent: created.userAgent ?? undefined,
+    };
   }
 }

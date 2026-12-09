@@ -14,4 +14,12 @@ export class DefaultSessionService {
   async findManySessions(): Promise<SessionData[]> {
     throw new NotImplementedException();
   }
+
+  async deleteSessionById(sessionId: number): Promise<void> {
+    throw new NotImplementedException({ sessionId });
+  }
+
+  async deleteAllSessionBySessionId(sessionId: number): Promise<void> {
+    throw new NotImplementedException({ sessionId });
+  }
 }
