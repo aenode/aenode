@@ -13,7 +13,7 @@ export function GetOneByIdMethod(responseType: () => Type): MethodDecorator {
       //
       ApiOperation({ summary: 'Find one by id' }),
       ApiNotFoundResponse({ description: 'Item not found by id' }),
-      ApiOkResponse({ type: responseType }),
+      ApiOkResponse({ type: responseType() }),
       Get(':id'),
     ].forEach((d) => d(...args));
   };

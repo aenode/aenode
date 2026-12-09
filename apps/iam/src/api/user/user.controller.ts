@@ -16,6 +16,10 @@ import { Body, Query } from '@nestjs/common';
 export class UserController {
   constructor(protected readonly service: UserService) {}
 
+  findOneById(@ParamId() id: number) {
+    return this.service.findUniqueOneById(id);
+  }
+
   findMany(@Query() query: UserFindManyDto) {
     return this.service.findMany(query);
   }

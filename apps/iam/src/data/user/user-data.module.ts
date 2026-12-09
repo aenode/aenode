@@ -6,6 +6,6 @@ import { UserService } from './user.service.js';
 @Module({
   imports: [PrismaClientModule.forFeature([Prisma.ModelName.User])],
   providers: [UserService],
-  exports: [UserService],
+  exports: [UserService, PrismaClientModule],
 })
 export class UserDataModule {}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {},
+  "definitions": {
+   
+    "GeneratorName": {
+      "enum": [
+        "dto",
+        "table",
+        "service",
+        "super-controller",
+        "own-controller",
+        "tenant-controller"
+      ]
+    }
+  }
+}

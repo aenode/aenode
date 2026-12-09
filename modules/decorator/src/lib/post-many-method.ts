@@ -8,7 +8,7 @@ export function PostManyMethod(responseType: () => Type): MethodDecorator {
       CommonMethod(),
       //
       ApiOperation({ summary: 'Crate many items' }),
-      ApiCreatedResponse({ type: responseType }),
+      ApiCreatedResponse({ type: responseType(), isArray: true }),
       Post('many'),
     ].forEach((d) => d(...args));
   };

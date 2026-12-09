@@ -52,30 +52,8 @@
             "type": "string",
             "$ref": "../common/name.json"
           }
-        },
-        "generators": {
-          "properties": {
-            "generate": {
-              "$ref": "#/definitions/ResourceGenerator"
-            },
-            "notGenerate": {
-              "$ref": "#/definitions/ResourceGenerator"
-            }
-          }
         }
       }
-    },
-    "ResourceGenerator": {
-      "oneOf": [
-        { "const": true },
-        { "const": false },
-        {
-          "type": "array",
-          "items": {
-            "enum": ["dto", "database", "service", "controller"]
-          }
-        }
-      ]
     }
   },
   "unevaluatedProperties": false

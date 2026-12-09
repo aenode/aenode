@@ -13,7 +13,7 @@ export function DeleteOneByIdMethod(responseType: () => Type): MethodDecorator {
       //
       ApiOperation({ summary: 'Delete one by id' }),
       ApiNotFoundResponse({ description: 'Item not found by id' }),
-      ApiOkResponse({ type: responseType }),
+      ApiOkResponse({ type: responseType() }),
       Delete(':id'),
     ].forEach((d) => d(...args));
   };

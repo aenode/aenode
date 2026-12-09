@@ -8,7 +8,7 @@ export function GetManyMethod(responseType: () => Type): MethodDecorator {
       CommonMethod(),
       //
       ApiOperation({ summary: 'Query many items' }),
-      ApiOkResponse({ type: responseType }),
+      ApiOkResponse({ type: responseType(), isArray: true }),
       Get(),
     ].forEach((d) => d(...args));
   };

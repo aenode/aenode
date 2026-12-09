@@ -6,6 +6,6 @@ import { SessionService } from './session.service.js';
 @Module({
   imports: [PrismaClientModule.forFeature([Prisma.ModelName.Session])],
   providers: [SessionService],
-  exports: [SessionService],
+  exports: [SessionService, PrismaClientModule],
 })
 export class SessionDataModule {}

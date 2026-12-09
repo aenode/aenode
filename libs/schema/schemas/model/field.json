@@ -38,6 +38,10 @@
         "extends": {
           "$ref": "../common/name.json"
         },
+        "in": {
+          "description": "Define where to get the input",
+          "enum": ["path", "query", "di", "default"]
+        },
         "description": {
           "type": "string",
           "maxLength": 400,

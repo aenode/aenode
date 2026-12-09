@@ -4085,11 +4085,6 @@ export interface ModelOptionsSchema {
   indexes?: string[][];
   uniques?: string[][];
   requried?: string[];
-  generators?: {
-    generate?: true | false | ("dto" | "database" | "service" | "controller")[];
-    notGenerate?: true | false | ("dto" | "database" | "service" | "controller")[];
-    [k: string]: unknown;
-  };
   [k: string]: unknown;
 }
 /**
@@ -4098,6 +4093,10 @@ export interface ModelOptionsSchema {
 export interface CommonFieldOptionsSchema {
   name?: string;
   extends?: string;
+  /**
+   * Define where to get the input
+   */
+  in?: "path" | "query" | "di" | "default";
   /**
    * Field description
    */
@@ -4190,17 +4189,17 @@ export interface StringFieldOptionsSchema {
    */
   unique?: boolean;
   /**
-   * Minimum required length
-   */
-  min?: number;
-  /**
    * Disable the case sensitivity for search / lowercase the text before saving
    */
   citext?: boolean;
   /**
+   * Minimum required length
+   */
+  minLength?: number;
+  /**
    * Maximum allowed length
    */
-  max?: number;
+  maxLength?: number;
   format?: StringFormat;
   [k: string]: unknown;
 }

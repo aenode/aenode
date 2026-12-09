@@ -1,6 +1,7 @@
 import type { Type } from '@nestjs/common';
 import { DeleteOneByIdMethod } from './delete-one-by-id-method.js';
 import { GetManyMethod } from './get-many-method.js';
+import { GetOneByIdMethod } from './get-one-by-id-method.js';
 import { PatchOneByIdMethod } from './patch-one-by-id-method.js';
 import { PostManyMethod } from './post-many-method.js';
 import { PostOneMethod } from './post-one-method.js';
@@ -29,7 +30,6 @@ export function AutowireController(
 
     const methods = Object.getOwnPropertyNames(args[0].prototype);
 
-    console.log(methods);
     for (const methodName of methods) {
       const descriptor = Object.getOwnPropertyDescriptor(
         args[0].prototype,
@@ -46,6 +46,8 @@ export function AutowireController(
 
       if (methodName === 'findMany') {
         GetManyMethod(options.responseType)(...margs);
+      } else if (methodName === 'findOneById') {
+        GetOneByIdMethod(options.responseType)(...margs);
       } else if (methodName === 'createOne') {
         PostOneMethod(options.createOneResponseType)(...margs);
       } else if (methodName === 'createMany') {

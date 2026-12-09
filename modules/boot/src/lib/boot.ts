@@ -62,11 +62,7 @@ export async function boot(options: BootstrapOptions) {
       autoTagControllers: true,
     });
 
-    SwaggerModule.setup('docs', app, swaggerDoc, {
-      patchDocumentOnRequest(_req, _res, doc) {
-        return doc;
-      },
-    });
+    SwaggerModule.setup('docs', app, swaggerDoc);
   }
 
   app.enableShutdownHooks();

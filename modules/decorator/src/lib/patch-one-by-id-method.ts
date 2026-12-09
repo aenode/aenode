@@ -13,7 +13,7 @@ export function PatchOneByIdMethod(responseType: () => Type): MethodDecorator {
       //
       ApiOperation({ summary: 'Update one by id' }),
       ApiNotFoundResponse({ description: 'Item not found by id' }),
-      ApiOkResponse({ type: responseType }),
+      ApiOkResponse({ type: responseType() }),
       Patch(':id'),
     ].forEach((d) => d(...args));
   };

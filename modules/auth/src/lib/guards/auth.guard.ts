@@ -33,7 +33,25 @@ export class AuthGuard implements CanActivate {
 
     const req = context.switchToHttp().getRequest<AuthRequest>();
 
-    const authorization = req.headers.authorization;
+    const token = this.extractJwtToken(req);
+    try {
+      const jwtPayload = await this.jwt.verifyAsync<JwtPayload>(token);
+      req.auth = jwtPayload;
+      req.user = this.authUserService.findBySessionId(jwtPayload.sub);
+    } catch {
+      throw new UnauthorizedException('Invalid token');
+    }
+
+    return true;
+  }
+
+  extractJwtTokenFromCookies(req: AuthRequest) {
+    return req.cookies?.['authorization'];
+  }
+
+  extractJwtToken(req: AuthRequest) {
+    const authorization =
+      req.headers.authorization ?? req.cookies?.['authorization'];
 
     if (!authorization) {
       throw new UnauthorizedException('authorization token is not provided');
@@ -45,14 +63,6 @@ export class AuthGuard implements CanActivate {
       throw new UnauthorizedException('Invalid token type');
     }
 
-    try {
-      const jwtPayload = await this.jwt.verifyAsync<JwtPayload>(token);
-      req.auth = jwtPayload;
-      req.user = this.authUserService.findBySessionId(jwtPayload.sub);
-    } catch {
-      throw new UnauthorizedException('Invalid token');
-    }
-
-    return true;
+    return token;
   }
 }
