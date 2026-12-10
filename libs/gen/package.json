@@ -49,6 +49,7 @@
     }
   },
   "dependencies": {
+    "@aenode/names": "workspace:*",
     "@aenode/schema": "workspace:*",
     "@swc/helpers": "~0.5.18"
   }
