@@ -1,3 +1,4 @@
-models:
+#
+modelNames:
   - user
   - role

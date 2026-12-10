@@ -3,57 +3,56 @@
   "description": "Database model schema",
   "$id": "ModelSchema",
   "title": "Model Schema",
-  "anyOf": [{ "$ref": "#/definitions/ModelOptionsSchema" }],
-  "definitions": {
-    "ModelOptionsSchema": {
-      "properties": {
-        "abstract": { "type": "boolean", "default": true },
-        "extends": {
-          "type": "array",
-          "items": { "type": "string", "$ref": "../common/name.json" }
-        },
-        "name": { "type": "string", "$ref": "../common/name.json" },
-        "fields": {
-          "patternProperties": {
-            "^.*$": {
-              "$ref": "./field.json"
-            }
-          },
-          "propertyNames": {
-            "type": "string",
-            "$ref": "../common/name.json"
-          }
-        },
-        "indexes": {
-          "type": "array",
-          "uniqueItems": true,
-          "items": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "$ref": "../common/name.json"
-            }
-          }
-        },
-        "uniques": {
-          "type": "array",
-          "uniqueItems": true,
-          "items": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "$ref": "../common/name.json"
-            }
-          }
-        },
-        "requried": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "$ref": "../common/name.json"
-          }
-        }
+  "properties": {
+    "abstract": { "type": "boolean", "default": true },
+    "extends": {
+      "type": "array",
+      "items": {
+        "$ref": "./types.json#/$defs/KebabCase"
       }
+    },
+    "name": { "$ref": "./types.json#/$defs/KebabCase" },
+    "fields": {
+      "patternProperties": {
+        "^.*$": {
+          "$ref": "./field.json"
+        }
+      },
+      "propertyNames": {
+        "$ref": "./types.json#/$defs/KebabCase"
+      },
+      "unevaluatedProperties": false
+    },
+    "indexes": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "$ref": "./types.json#/$defs/KebabCase"
+        }
+      },
+
+      "unevaluatedProperties": false
+    },
+    "uniques": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "array",
+        "items": {
+          "$ref": "./types.json#/$defs/KebabCase"
+        }
+      },
+      "unevaluatedProperties": false
+    },
+    "requried": {
+      "type": "array",
+      "items": {
+        "$ref": "./types.json#/$defs/KebabCase"
+      },
+      "unevaluatedProperties": false
     }
   },
   "unevaluatedProperties": false

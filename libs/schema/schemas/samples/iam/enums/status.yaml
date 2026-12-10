@@ -1,4 +1,6 @@
 values:
-  - NEW
-  - IN_PROGRESS
-  - DONE
+  - new
+  - in-progress
+  - done
+
+  

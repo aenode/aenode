@@ -55,7 +55,7 @@
         "executor": "nx:run-commands",
         "options": {
           "commands": [
-            "json2ts ./schemas/project.json > src/lib/schema.ts"
+            "json2ts ./schemas/project.schema.json > src/lib/schema.ts"
           ],
           "cwd": "{projectRoot}"
         }

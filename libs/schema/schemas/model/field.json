@@ -4,39 +4,39 @@
   "title": "Model Field Schema",
   "allOf": [
     {
-      "$ref": "#/definitions/CommonFieldOptionsSchema"
+      "$ref": "#/$defs/CommonFieldOptionsSchema"
     },
     {
-      "$ref": "#/definitions/CommonUIFieldOptionsSchema"
+      "$ref": "#/$defs/CommonUIFieldOptionsSchema"
     },
     {
-      "$ref": "#/definitions/CommonFieldValidationOptionsSchema"
+      "$ref": "#/$defs/CommonFieldValidationOptionsSchema"
     },
     {
-      "$ref": "#/definitions/ModelFieldOptionsSchema"
+      "$ref": "#/$defs/ModelFieldOptionsSchema"
     }
   ],
-  "definitions": {
+  "$defs": {
     "ModelFieldOptionsSchema": {
       "description": "Schema to define model fields",
       "oneOf": [
-        { "$ref": "#/definitions/StringFieldOptionsSchema" },
-        { "$ref": "#/definitions/NumberFieldOptionsSchema" },
-        { "$ref": "#/definitions/BooleanFieldOptionsSchema" },
-        { "$ref": "#/definitions/DateFieldOptionsSchema" },
-        { "$ref": "#/definitions/JsonFieldOptionsSchema" },
-        { "$ref": "#/definitions/BufferFieldOptionsSchema" },
-        { "$ref": "#/definitions/RelationFieldOptionsSchema" }
+        { "$ref": "#/$defs/StringFieldOptionsSchema" },
+        { "$ref": "#/$defs/NumberFieldOptionsSchema" },
+        { "$ref": "#/$defs/BooleanFieldOptionsSchema" },
+        { "$ref": "#/$defs/DateFieldOptionsSchema" },
+        { "$ref": "#/$defs/JsonFieldOptionsSchema" },
+        { "$ref": "#/$defs/BufferFieldOptionsSchema" },
+        { "$ref": "#/$defs/RelationFieldOptionsSchema" }
       ]
     },
     "CommonFieldOptionsSchema": {
       "description": "Common model field options",
       "properties": {
         "name": {
-          "$ref": "../common/name.json"
+          "$ref": "./types.json#/$defs/KebabCase"
         },
         "extends": {
-          "$ref": "../common/name.json"
+          "$ref": "./types.json#/$defs/KebabCase"
         },
         "in": {
           "description": "Define where to get the input",
@@ -107,7 +107,7 @@
     "CommonUIFieldOptionsSchema": {
       "description": "Comon model field ui options",
       "properties": {
-        "inputControl": { "$ref": "../common/input-control.json" },
+        "inputControl": { "$ref": "./types.json#/$defs/InputControl" },
         "prefixText": {
           "type": "string",
           "description": "Text shown right next to the input control"
@@ -117,10 +117,10 @@
           "description": "Text shown right next to the input control"
         },
         "prefixIcon": {
-          "$ref": "../common/icon.json"
+          "$ref": "./types.json#/$defs/Icon"
         },
         "suffixIcon": {
-          "$ref": "../common/icon.json"
+          "$ref": "./types.json#/$defs/Icon"
         },
         "label": { "type": "string", "description": "Input control label" },
         "hint": { "type": "string", "description": "Input control hint" },
@@ -138,7 +138,7 @@
       "properties": {
         "type": { "const": "string" },
         "generated": {
-          "$ref": "#/definitions/GeneratedStringType"
+          "$ref": "./types.json#/$defs/GeneratedStringType"
         },
         "unique": {
           "type": "boolean",
@@ -164,7 +164,7 @@
           "default": 255
         },
         "format": {
-          "$ref": "../common/string-format.json"
+          "$ref": "./types.json#/$defs/StringFormat"
         }
       }
     },
@@ -188,7 +188,7 @@
           "default": 100
         },
         "format": {
-          "$ref": "../common/number-format.json"
+          "$ref": "./types.json#/$defs/NumberFormat"
         }
       }
     },
@@ -237,7 +237,7 @@
       "properties": {
         "type": { "const": "json" },
         "objectName": {
-          "$ref": "../common/name.json"
+          "$ref": "./types.json#/$defs/KebabCase"
         }
       }
     },
@@ -246,47 +246,39 @@
       "properties": {
         "type": { "const": "relation" },
         "modelName": {
-          "$ref": "../common/name.json"
+          "$ref": "./types.json#/$defs/KebabCase"
         },
         "relationName": {
-          "$ref": "../common/name.json"
+          "$ref": "./types.json#/$defs/KebabCase"
         },
         "fields": {
           "type": "array",
           "description": "List of fields",
           "items": {
-            "$ref": "../common/name.json"
+            "$ref": "./types.json#/$defs/KebabCase"
           },
-          "uniqueItems": true
+          "uniqueItems": true,
+          "minItems": 1
         },
         "references": {
           "type": "array",
           "description": "List of reference fields",
           "items": {
-            "$ref": "../common/name.json"
+            "$ref": "./types.json#/$defs/KebabCase"
           },
-          "uniqueItems": true
+          "uniqueItems": true,
+          "minItems": 1
         },
         "onUpdate": {
-          "$ref": "../common/relation-operation.json"
+          "$ref": "./types.json#/$defs/RelationOperation"
         },
         "onDelete": {
-          "$ref": "../common/relation-operation.json"
+          "$ref": "./types.json#/$defs/RelationOperation"
         },
         "unique": { "type": "boolean" },
         "defaultValue": { "type": "integer" }
       },
-      "required": ["modelName", "fields", "references"]
-    },
-    "GeneratedStringType": {
-      "type": "string",
-      "enum": [
-        "uuid4",
-        "uuid7",
-        "random-bytes-16",
-        "random-bytes-32",
-        "random-bytes-64"
-      ]
+      "required": ["modelName"]
     }
   },
   "required": ["type"],

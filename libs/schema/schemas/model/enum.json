@@ -9,13 +9,12 @@
     "values": {
       "type": "array",
       "items": {
-        "type": "string",
-        "pattern": "^[A-Z][A-Z_]+$"
+        "$ref": "./types.json#/$defs/KebabCase"
       },
       "uniqueItems": true,
       "minItems": 2
     }
   },
-  "unevaluatedProperties": false,
-  "required": ["values"]
+  "required": ["values"],
+  "unevaluatedProperties": false
 }

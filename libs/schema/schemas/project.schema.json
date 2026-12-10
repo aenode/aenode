@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ProjectSchema",
+  "title": "Project Schema",
+  "description": "Define project",
+  "properties": {
+    "name": {
+      "$ref": "./model/types.json#/$defs/KebabCase"
+    },
+    "description": { "type": "string" },
+    "port": { "type": "integer", "minimum": 3000, "maximum": 5000 },
+    "models": {
+      "type": "object",
+      "description": "Model schema",
+      "patternProperties": {
+        "^.*": {
+          "$ref": "./model/model.json"
+        }
+      },
+      "propertyNames": {
+        "$ref": "./model/types.json#/$defs/KebabCase"
+      },
+      "unevaluatedProperties": false
+    },
+    "junctions": {
+      "type": "object",
+      "description": "Junction model schema",
+      "patternProperties": {
+        "^.*": {
+          "$ref": "./model/junction.json"
+        }
+      },
+      "propertyNames": {
+        "$ref": "./model/types.json#/$defs/KebabCase"
+      },
+      "unevaluatedProperties": false
+    },
+    "enums": {
+      "type": "object",
+      "patternProperties": {
+        "^.*": {
+          "$ref": "./model/enum.json"
+        }
+      },
+      "propertyNames": {
+        "$ref": "./model/types.json#/$defs/KebabCase"
+      },
+
+      "unevaluatedProperties": false
+    },
+    "arcTypes": {
+      "type": "array",
+      "items": {
+        "$ref": "./model/types.json#/$defs/ArcType"
+      },
+      "uniqueItems": true,
+      "unevaluatedProperties": false
+    }
+  },
+  "unevaluatedProperties": false
+}
