@@ -39,7 +39,7 @@ model User {
   notes Json?
 
   /// @include(role)
-  userRoles UserRole[] @relation()
+  userRoles UserRole[] 
 
   /// @include(permission)
   userPermissions UserPermission[]

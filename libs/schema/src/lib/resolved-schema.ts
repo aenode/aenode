@@ -9,6 +9,9 @@ import type {
 type RequiredProperties<T, K extends keyof T> = T & Required<Pick<T, K>>;
 
 export type ModelField = RequiredProperties<ModelFieldSchema, 'name' | 'type'>;
+
+export type RelationField = ModelField & { type: 'relation' };
+
 export type Model = RequiredProperties<ModelSchema, 'name'>;
 
 export type JunctionModel = RequiredProperties<JunctionModelSchema, 'name'>;
