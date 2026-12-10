@@ -9,6 +9,7 @@
     },
     "description": { "type": "string" },
     "port": { "type": "integer", "minimum": 3000, "maximum": 5000 },
+
     "models": {
       "type": "object",
       "description": "Model schema",

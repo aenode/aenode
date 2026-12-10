@@ -1,3 +1,7 @@
 name: iam
 description: Identity and access management
 port: 3000
+models:
+  name:
+    name: some
+    fields:
