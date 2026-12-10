@@ -27,24 +27,24 @@ export abstract class AbstractModelPrinter implements Printer {
     });
   }
 
-  get fields(): ModelField[] {
+  get modelFields(): ModelField[] {
     return this.__fields.filter((e) => e.type !== 'relation');
   }
 
-  get relations(): ModelField[] {
+  get modelRelations(): ModelField[] {
     return this.__fields.filter((e) => e.type === 'relation');
   }
 
   abstract get definition(): string;
 
-  printFields() {
-    return this.fields
+  get fields() {
+    return this.modelFields
       .map((e) => new this.fieldPrinterClass(e).print())
       .join('\n');
   }
 
-  printRelations() {
-    return this.fields
+  get relations() {
+    return this.modelFields
       .map((e) => new this.relationFieldPrinterClass(e).print())
       .join('\n');
   }

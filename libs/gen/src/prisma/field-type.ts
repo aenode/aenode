@@ -1,3 +1,4 @@
+import { names } from '@aenode/names';
 import { BaseFieldTypePrinter } from '../common/field-type.js';
 
 /**
@@ -34,5 +35,15 @@ export class PrismaFieldTypePrinter extends BaseFieldTypePrinter {
         throw new Error(`Invalid field type`, { cause: this.field });
       }
     }
+  }
+}
+
+export class PrismaRelationFieldTypePrinter extends BaseFieldTypePrinter {
+  override get itemType(): string {
+    if (this.field.type !== 'relation') {
+      throw new Error('This is for relation fields');
+    }
+
+    return names(this.field.modelName).pascal;
   }
 }
