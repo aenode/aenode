@@ -26,6 +26,7 @@
         { "$ref": "#/$defs/DateFieldOptionsSchema" },
         { "$ref": "#/$defs/JsonFieldOptionsSchema" },
         { "$ref": "#/$defs/BufferFieldOptionsSchema" },
+        { "$ref": "#/$defs/EnumFieldOptionsSchema" },
         { "$ref": "#/$defs/RelationFieldOptionsSchema" }
       ]
     },
@@ -33,10 +34,13 @@
       "description": "Common model field options",
       "properties": {
         "name": {
-          "$ref": "./types.json#/$defs/KebabCase"
+          "$ref": "./types.json#/$defs/Name"
+        },
+        "type": {
+          "$ref": "./types.json#/$defs/FieldType"
         },
         "extends": {
-          "$ref": "./types.json#/$defs/KebabCase"
+          "$ref": "./types.json#/$defs/Name"
         },
         "in": {
           "description": "Define where to get the input",
@@ -131,6 +135,17 @@
           "description": "Define the order of the input control"
         }
       }
+    },
+    "EnumFieldOptionsSchema": {
+      "properties": {
+        "type": {
+          "const": "enum"
+        },
+        "enumName": {
+          "$ref": "./types.json#/$defs/Name"
+        }
+      },
+      "required": ["enumName"]
     },
 
     "StringFieldOptionsSchema": {
@@ -237,7 +252,7 @@
       "properties": {
         "type": { "const": "json" },
         "objectName": {
-          "$ref": "./types.json#/$defs/KebabCase"
+          "$ref": "./types.json#/$defs/Name"
         }
       }
     },
@@ -246,16 +261,16 @@
       "properties": {
         "type": { "const": "relation" },
         "modelName": {
-          "$ref": "./types.json#/$defs/KebabCase"
+          "$ref": "./types.json#/$defs/Name"
         },
         "relationName": {
-          "$ref": "./types.json#/$defs/KebabCase"
+          "$ref": "./types.json#/$defs/Name"
         },
         "fields": {
           "type": "array",
           "description": "List of fields",
           "items": {
-            "$ref": "./types.json#/$defs/KebabCase"
+            "$ref": "./types.json#/$defs/Name"
           },
           "uniqueItems": true,
           "minItems": 1
@@ -264,7 +279,7 @@
           "type": "array",
           "description": "List of reference fields",
           "items": {
-            "$ref": "./types.json#/$defs/KebabCase"
+            "$ref": "./types.json#/$defs/Name"
           },
           "uniqueItems": true,
           "minItems": 1

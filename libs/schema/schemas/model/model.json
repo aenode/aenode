@@ -8,10 +8,10 @@
     "extends": {
       "type": "array",
       "items": {
-        "$ref": "./types.json#/$defs/KebabCase"
+        "$ref": "./types.json#/$defs/Name"
       }
     },
-    "name": { "$ref": "./types.json#/$defs/KebabCase" },
+    "name": { "$ref": "./types.json#/$defs/Name" },
     "fields": {
       "patternProperties": {
         "^.*$": {
@@ -19,7 +19,7 @@
         }
       },
       "propertyNames": {
-        "$ref": "./types.json#/$defs/KebabCase"
+        "$ref": "./types.json#/$defs/Name"
       },
       "unevaluatedProperties": false
     },
@@ -30,7 +30,7 @@
         "type": "array",
         "items": {
           "type": "string",
-          "$ref": "./types.json#/$defs/KebabCase"
+          "$ref": "./types.json#/$defs/Name"
         }
       },
 
@@ -42,7 +42,7 @@
       "items": {
         "type": "array",
         "items": {
-          "$ref": "./types.json#/$defs/KebabCase"
+          "$ref": "./types.json#/$defs/Name"
         }
       },
       "unevaluatedProperties": false
@@ -50,7 +50,7 @@
     "requried": {
       "type": "array",
       "items": {
-        "$ref": "./types.json#/$defs/KebabCase"
+        "$ref": "./types.json#/$defs/Name"
       },
       "unevaluatedProperties": false
     }

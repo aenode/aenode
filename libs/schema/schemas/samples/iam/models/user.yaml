@@ -12,7 +12,7 @@ fields:
     required: true
     hash: true
 
-  full-name:
+  fullName:
     type: string
     format: short
     required: true

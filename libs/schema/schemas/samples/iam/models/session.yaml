@@ -1,15 +1,15 @@
 fields:
-  device-uuid:
+  deviceUuid:
     type: string
     description: Device uuid
     generated: uuid7
     unique: true
 
-  user-agent:
+  userAgent:
     type: string
     description: Client such as chorome, desktop, api
 
-  ip-address:
+  ipAddress:
     type: string
 
   user:
@@ -20,5 +20,5 @@ fields:
     onUpdate: Cascade
 
 requried:
-  - device-uuid
-  - user-id
+  - deviceUuid
+  - userId

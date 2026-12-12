@@ -2,9 +2,11 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$defs": {
     "ArcType": {
+      "$id": "ArcType",
       "enum": ["Tenant", "TableAudit", "OperationAudit"]
     },
     "FieldType": {
+      "$id": "FieldType",
       "enum": [
         "string",
         "number",
@@ -12,14 +14,18 @@
         "date",
         "json",
         "buffer",
+        "enum",
         "relation"
       ]
     },
     "RelationOperation": {
       "enum": ["Cascade", "NoAction", "Restring", "SetNull", "SetDefault"]
     },
+    "Name": {
+      "$ref": "#/$defs/CamelCase"
+    },
     "CamelCase": {
-      "$schema": "CamelCase",
+      "$id": "CamelCase",
       "type": "string",
       "pattern": "^[a-z][a-z0-9]*(?:[A-Z][a-z0-9]+)*$"
     },
@@ -34,6 +40,7 @@
       "pattern": "^[a-z][a-z0-9-]*(?:[a-z][a-z0-9]+)*$"
     },
     "StringFormat": {
+      "$id": "StringFormat",
       "enum": [
         "email",
         "password",
@@ -61,6 +68,7 @@
       ]
     },
     "NumberFormat": {
+      "$id": "NumberFormat",
       "enum": [
         "integer",
         "binary",
@@ -73,6 +81,7 @@
     },
 
     "GeneratedStringType": {
+      "$id": "GeneratedStringType",
       "enum": [
         "uuid4",
         "uuid7",
@@ -83,6 +92,7 @@
     },
 
     "InputControl": {
+      "$id": "InputControl",
       "enum": [
         "text",
         "textarea",
@@ -110,6 +120,7 @@
     },
 
     "Icon": {
+      "$id": "Icon",
       "enum": [
         "search",
         "home",
