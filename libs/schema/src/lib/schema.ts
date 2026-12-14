@@ -6,7 +6,7 @@
  */
 
 export type KebabCase = string;
-export type CamelCase = string;
+export type Name = string;
 /**
  * This interface was referenced by `undefined`'s JSON-Schema definition
  * via the `patternProperty` "^.*$".
@@ -19,12 +19,13 @@ export type ModelFieldSchema = CommonFieldOptionsSchema &
     | NumberFieldOptionsSchema
     | BooleanFieldOptionsSchema
     | DateFieldOptionsSchema
-    | JsonFieldOptionsSchema
     | BufferFieldOptionsSchema
     | EnumFieldOptionsSchema
+    | JsonFieldOptionsSchema
+    | ObjectFieldOptionsSchema
     | RelationFieldOptionsSchema
   );
-export type FieldType = "string" | "number" | "boolean" | "date" | "json" | "buffer" | "enum" | "relation";
+export type FieldType = "string" | "number" | "boolean" | "date" | "buffer" | "enum" | "json" | "object" | "relation";
 export type InputControl =
   | "text"
   | "textarea"
@@ -4021,7 +4022,8 @@ export type StringFormat =
   | "random-64"
   | "random-128";
 export type NumberFormat = "integer" | "binary" | "percent" | "rate" | "positive" | "positive-integer" | "fraction";
-export type CamelCase1 = string;
+export type RelationOperation = "Cascade" | "NoAction" | "Restring" | "SetNull" | "SetDefault";
+export type Name1 = string;
 export type ArcType = "Tenant" | "TableAudit" | "OperationAudit";
 
 /**
@@ -4057,23 +4059,23 @@ export interface ProjectSchema {
  */
 export interface ModelSchema {
   abstract?: boolean;
-  extends?: CamelCase[];
-  name?: CamelCase;
+  extends?: Name[];
+  name?: Name;
   fields?: {
     [k: string]: ModelFieldSchema;
   };
-  indexes?: CamelCase1[][];
-  uniques?: CamelCase[][];
-  requried?: CamelCase[];
+  indexes?: Name1[][];
+  uniques?: Name[][];
+  requried?: Name[];
   [k: string]: unknown;
 }
 /**
  * Common model field options
  */
 export interface CommonFieldOptionsSchema {
-  name?: CamelCase;
+  name?: Name;
   type?: FieldType;
-  extends?: CamelCase;
+  extends?: Name;
   /**
    * Define where to get the input
    */
@@ -4223,14 +4225,6 @@ export interface DateFieldOptionsSchema {
   [k: string]: unknown;
 }
 /**
- * Model json field options
- */
-export interface JsonFieldOptionsSchema {
-  type?: "json";
-  objectName?: CamelCase;
-  [k: string]: unknown;
-}
-/**
  * Model buffer field options
  */
 export interface BufferFieldOptionsSchema {
@@ -4239,7 +4233,23 @@ export interface BufferFieldOptionsSchema {
 }
 export interface EnumFieldOptionsSchema {
   type?: "enum";
-  enumName: CamelCase;
+  enumName: Name;
+  [k: string]: unknown;
+}
+/**
+ * Model json field options
+ */
+export interface JsonFieldOptionsSchema {
+  type?: "json";
+  objectName?: Name;
+  [k: string]: unknown;
+}
+/**
+ * Model json field options
+ */
+export interface ObjectFieldOptionsSchema {
+  type?: "object";
+  objectName?: Name;
   [k: string]: unknown;
 }
 /**
@@ -4247,22 +4257,22 @@ export interface EnumFieldOptionsSchema {
  */
 export interface RelationFieldOptionsSchema {
   type?: "relation";
-  modelName: CamelCase;
-  relationName?: CamelCase;
+  modelName: Name;
+  relationName?: Name;
   /**
    * List of fields
    *
    * @minItems 1
    */
-  fields?: [CamelCase, ...CamelCase[]];
+  fields?: [Name, ...Name[]];
   /**
    * List of reference fields
    *
    * @minItems 1
    */
-  references?: [CamelCase, ...CamelCase[]];
-  onUpdate?: "Cascade" | "NoAction" | "Restring" | "SetNull" | "SetDefault";
-  onDelete?: "Cascade" | "NoAction" | "Restring" | "SetNull" | "SetDefault";
+  references?: [Name, ...Name[]];
+  onUpdate?: RelationOperation;
+  onDelete?: RelationOperation;
   unique?: boolean;
   defaultValue?: number;
   [k: string]: unknown;

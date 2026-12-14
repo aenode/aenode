@@ -17,7 +17,7 @@ describe('propetyType', () => {
     ${{ type: 'json', isArray: true }}                     | ${'string[]'}
     ${{ type: 'buffer', isArray: true }}                   | ${'Buffer[]'}
     ${{ type: 'enum', enumName: 'Status', isArray: true }} | ${'Status[]'}
-  `('propertyType($type,$isArray) -> $result', ({ field, result }) => {
+  `('propertyType($field) -> $result', ({ field, result }) => {
     expect(propertyType({ ...field })).toEqual(result);
   });
 });

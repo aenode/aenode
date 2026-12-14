@@ -12,16 +12,19 @@
         "number",
         "boolean",
         "date",
-        "json",
         "buffer",
         "enum",
+        "json",
+        "object",
         "relation"
       ]
     },
     "RelationOperation": {
+      "$id": "RelationOperation",
       "enum": ["Cascade", "NoAction", "Restring", "SetNull", "SetDefault"]
     },
     "Name": {
+      "$id": "Name",
       "$ref": "#/$defs/CamelCase"
     },
     "CamelCase": {

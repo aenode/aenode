@@ -1,7 +1,8 @@
 import type { ApiPropertyOptions } from '@nestjs/swagger';
 import { v4, v7 } from 'uuid';
 import type { PropOptions } from './prop-options.js';
-export function toApiProeprtyOptions(
+
+export function toApiPropertyOptions(
   options: PropOptions,
   ...args: Parameters<PropertyDecorator>
 ): ApiPropertyOptions {

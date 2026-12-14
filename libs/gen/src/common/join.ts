@@ -1,4 +1,4 @@
-function greatestLengths(...lines: string[]): number[] {
+function greatestLengths(lines: string[]): number[] {
   const result: number[] = [];
   for (const line of lines) {
     const words = line.split(' ');
@@ -22,8 +22,8 @@ export function trim(text: string) {
   return text.replace(/\s{1,}/g, ' ');
 }
 
-export function alignAndJoinLines(...lines: string[]): string {
-  const wordLengths = greatestLengths(...lines);
+export function alignAndJoinLines(lines: string[]): string {
+  const wordLengths = greatestLengths(lines);
   return lines
     .map(trim)
     .filter((e) => e)
@@ -37,9 +37,16 @@ export function alignAndJoinLines(...lines: string[]): string {
     .join('\n');
 }
 
-export function joinLines(...lines: string[]): string {
+export function joinLines(lines: string[], indent?: number): string {
   return lines
-    .map(trim)
+    .map((e) => {
+      if (indent) {
+        const result = trim(e);
+        return result.padStart(result.length + indent);
+      }
+
+      return trim(e);
+    })
     .filter((e) => e)
     .join('\n');
 }

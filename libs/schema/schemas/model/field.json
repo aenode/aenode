@@ -24,9 +24,10 @@
         { "$ref": "#/$defs/NumberFieldOptionsSchema" },
         { "$ref": "#/$defs/BooleanFieldOptionsSchema" },
         { "$ref": "#/$defs/DateFieldOptionsSchema" },
-        { "$ref": "#/$defs/JsonFieldOptionsSchema" },
         { "$ref": "#/$defs/BufferFieldOptionsSchema" },
         { "$ref": "#/$defs/EnumFieldOptionsSchema" },
+        { "$ref": "#/$defs/JsonFieldOptionsSchema" },
+        { "$ref": "#/$defs/ObjectFieldOptionsSchema" },
         { "$ref": "#/$defs/RelationFieldOptionsSchema" }
       ]
     },
@@ -245,6 +246,15 @@
       "description": "Model buffer field options",
       "properties": {
         "type": { "const": "buffer" }
+      }
+    },
+    "ObjectFieldOptionsSchema": {
+      "description": "Model json field options",
+      "properties": {
+        "type": { "const": "object" },
+        "objectName": {
+          "$ref": "./types.json#/$defs/Name"
+        }
       }
     },
     "JsonFieldOptionsSchema": {

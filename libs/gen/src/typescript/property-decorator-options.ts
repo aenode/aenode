@@ -1,24 +1,55 @@
 import type { NoneRelationModelField } from '@aenode/schema';
+import { propertyScalarBoxType } from './property-type.js';
 
 export function propertyDecoratorOptions(
   field: NoneRelationModelField,
 ): string {
   const options = new Set<string>();
 
-  const add = (key: keyof NoneRelationModelField, option: string) => {
+  const add = (option: string) => {
+    options.add(option);
+  };
+  const addIfDefined = (key: keyof NoneRelationModelField, option: string) => {
     if (field[key] !== undefined) {
-      options.add(option);
+      add(option);
     }
   };
 
-  add('required', 'required: true');
-  add('citext', 'citext: true');
-  add('minLength', `minLength: ${field.minLength}`);
-  add('maxLength', `maxLength: ${field.maxLength}`);
-  add('min', `min: ${field.min}`);
-  add('max', `max: ${field.max}`);
-  add('format', `format: ${field.format}`);
-  add('', `format: ${field.format}`);
+  const addIfTrue = (key: keyof NoneRelationModelField, option: string) => {
+    if (field[key] === true) {
+      add(option);
+    }
+  };
 
-  return `{${[...options].join(',')}}`;
+  const addIfEqual = <K extends keyof NoneRelationModelField>(
+    key: K,
+    value: NoneRelationModelField[K],
+    option: string,
+  ) => {
+    if (field[key] === value) {
+      add(option);
+    }
+  };
+
+  addIfTrue('isArray', `type: ${propertyScalarBoxType(field)}`);
+  addIfTrue('required', 'required: true');
+
+  addIfEqual('type', 'json', `format: 'json'`);
+  addIfTrue('citext', 'citext: true');
+
+  addIfDefined('minLength', `minLength: ${field.minLength}`);
+  addIfDefined('maxLength', `maxLength: ${field.maxLength}`);
+  addIfDefined('min', `min: ${field.min}`);
+  addIfDefined('max', `max: ${field.max}`);
+  addIfDefined('format', `format: '${field.format}'`);
+
+  addIfDefined('enumName', `enum: ${field.enumName}`)
+
+  const optionsAsString = [...options].join(', ');
+
+  if (optionsAsString) {
+    return `{ ${optionsAsString} }`;
+  }
+
+  return '';
 }

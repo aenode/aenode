@@ -4,8 +4,8 @@ import { propertyComments } from './property-comments.js';
 import { propertyType } from './property-type.js';
 
 export function propertyDefinition(field: NoneRelationModelField) {
-  return joinLines(
+  return joinLines([
     propertyComments(field.description ?? ''),
-    `${field.name}${optionalMarker(field.required)}: ${propertyType(field.type, field.isArray)};`,
-  );
+    `${field.name}${optionalMarker(field.required)}: ${propertyType(field)};`,
+  ]);
 }
