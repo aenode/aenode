@@ -47,6 +47,16 @@ export default [
               sourceTag: 'nx:plugin',
               onlyDependOnLibsWithTags: ['node:lib', 'shared:lib', 'nx:plugin'],
             },
+
+            {
+              sourceTag: 'shared:dev',
+              onlyDependOnLibsWithTags: [
+                'node:lib',
+                'shared:lib',
+                'shared:dev',
+                'nx:plugin',
+              ],
+            },
           ],
         },
       ],

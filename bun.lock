@@ -301,7 +301,12 @@
     "tools/cli": {
       "name": "@aenode/cli",
       "version": "0.0.1",
+      "bin": {
+        "aenode-cli": "./bin/aenode-cli.mjs",
+        "aenode": "./bin/aenode.mjs",
+      },
       "dependencies": {
+        "@aenode/fs": "workspace:*",
         "@swc/helpers": "~0.5.18",
         "commander": "^15.1.0",
       },
