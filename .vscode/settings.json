@@ -70,7 +70,11 @@
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "yaml.schemas": {
-    "libs/schema/schemas/project.schema.json": ["**/*.project.{yaml,yml}"],
+    "libs/schema/schemas/project.schema.json": [
+      "**/*.project.{yaml,yml}",
+      "**/project/project.{yaml,yml}",
+      "**/aenode.{yaml,yml}"
+    ],
     "libs/schema/schemas/model/model.json": [
       "**/models/*.{yaml,yml}",
       "**/*.model.{yaml,yml}"

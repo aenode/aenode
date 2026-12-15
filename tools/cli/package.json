@@ -30,8 +30,14 @@
   },
   "files": [
     "dist",
+    "bin",
+    "templates",
     "!**/*.tsbuildinfo"
   ],
+  "bin": {
+    "aenode-cli": "./bin/aenode-cli.mjs",
+    "aenode": "./bin/aenode.mjs"
+  },
   "nx": {
     "sourceRoot": "tools/cli/src",
     "tags": [
@@ -42,6 +48,7 @@
     }
   },
   "dependencies": {
-    "@swc/helpers": "~0.5.18"
+    "@swc/helpers": "~0.5.18",
+    "commander": "^15.1.0"
   }
 }

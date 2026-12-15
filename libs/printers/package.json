@@ -39,6 +39,13 @@
       "types": "./dist/ts/index.d.ts",
       "import": "./dist/ts/index.js",
       "default": "./dist/ts/index.js"
+    },
+    "./prisma": {
+      "@aenode/source": "./src/prisma/index.ts",
+      "bun": "./src/prisma/index.ts",
+      "types": "./dist/prisma/index.d.ts",
+      "import": "./dist/prisma/index.js",
+      "default": "./dist/prisma/index.js"
     }
   },
   "files": [

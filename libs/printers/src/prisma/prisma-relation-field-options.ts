@@ -10,6 +10,7 @@ export function prismaRelationReferenceFieldOptions(
   }
   return '';
 }
+
 export function prismaRelationFieldOptions(
   field: ModelField & { type: 'relation' },
 ): string {
@@ -19,6 +20,7 @@ export function prismaRelationFieldOptions(
     options.add(`"${field.relationName}"`);
   }
 
+  
   if (field.fields && field.fields.length > 0) {
     options.add(`fields: [${field.fields}]`);
   } else {

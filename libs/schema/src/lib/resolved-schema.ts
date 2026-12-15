@@ -13,6 +13,8 @@ export type ModelField = RequiredProperties<ModelFieldSchema, 'name' | 'type'>;
 export type NoneRelationModelField = ModelField & {
   type: Exclude<FieldType, 'relation'>;
 };
+
+
 export type RelationField = ModelField & { type: 'relation' };
 
 export type Model = RequiredProperties<ModelSchema, 'name'>;

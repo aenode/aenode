@@ -1,7 +1,13 @@
 import type { Model, ModelField, NoneRelationModelField } from '@aenode/schema';
 import { alignAndJoinLines, joinLines } from '../common/join.js';
 import { prismaFieldDefinition } from './prisma-field-definition.js';
-import { prismaRelationFieldDefinition } from './prisma-relation-field.definition.js';
+import {
+  prismaRelationFieldOptions,
+} from './prisma-relation-field-options.js';
+import {
+  prismaRelationFieldDefinition,
+  prismaRelationFieldModelDefinition,
+} from './prisma-relation-field.definition.js';
 
 export function prismaModel(modelName: string, model: Model) {
   const fields = Object.entries(model.fields ?? {}).map(([key, value]) => {
@@ -16,21 +22,33 @@ export function prismaModel(modelName: string, model: Model) {
   ) as NoneRelationModelField[];
 
   const relationFields = fields.filter(
-    (e) => e.type === 'relation',
+    (e) => e.type === 'relation' && e.isReference !== true,
   ) as (ModelField & { type: 'relation' })[];
 
-  const printedOwnFields = ownFields.map((field) =>
+  const relationReferenceFields = fields.filter(
+    (e) => e.type === 'relation' && e.isReference === true,
+  ) as (ModelField & { type: 'relation' })[];
+
+  const ownFieldsContent = ownFields.map((field) =>
     prismaFieldDefinition(field),
   );
 
-  const printedRelationFields = relationFields.map((field) =>
+  const relationModelFieldsContent = relationFields.map((field) =>
+    prismaRelationFieldModelDefinition(
+      field,
+      prismaRelationFieldOptions(field),
+    ),
+  );
+
+  const relationFieldsContent = relationReferenceFields.map((field) =>
     prismaRelationFieldDefinition(field),
   );
 
   return joinLines([
     `model ${modelName} {`,
-    alignAndJoinLines(printedOwnFields),
-    alignAndJoinLines(printedRelationFields),
+    alignAndJoinLines(ownFieldsContent),
+    alignAndJoinLines(relationModelFieldsContent),
+    alignAndJoinLines(relationFieldsContent),
     '}',
   ]);
 }
