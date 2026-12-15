@@ -1,9 +1,7 @@
-import type { NoneRelationModelField } from '@aenode/schema';
+import type { ModelField } from '@aenode/schema';
 import { arrayMarker } from '../common/index.js';
 
-export function propertyScalarBoxType(
-  field: Readonly<NoneRelationModelField>,
-): string {
+export function propertyScalarBoxType(field: Readonly<ModelField>): string {
   const { type } = field;
 
   switch (type) {
@@ -23,9 +21,7 @@ export function propertyScalarBoxType(
       return field.enumName;
   }
 }
-export function propertyScalarType(
-  field: Readonly<NoneRelationModelField>,
-): string {
+export function propertyScalarType(field: Readonly<ModelField>): string {
   const { type } = field;
 
   switch (type) {
@@ -47,6 +43,6 @@ export function propertyScalarType(
   }
 }
 
-export function propertyType(field: NoneRelationModelField): string {
+export function propertyType(field: ModelField): string {
   return `${propertyScalarType(field)}${arrayMarker(field.isArray)}`;
 }

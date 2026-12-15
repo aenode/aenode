@@ -1,9 +1,9 @@
 import { codify } from '@aenode/codify';
 import { names } from '@aenode/names';
-import type { NoneRelationModelField } from '@aenode/schema';
+import type { ModelField } from '@aenode/schema';
 import { joinWords } from '../common/join.js';
 
-export function prismaFieldOptions(field: NoneRelationModelField) {
+export function prismaFieldOptions(field: ModelField) {
   const options = new Set<string>();
 
   if (field.unique) {

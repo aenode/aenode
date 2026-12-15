@@ -23,9 +23,8 @@ export type ModelFieldSchema = CommonFieldOptionsSchema &
     | EnumFieldOptionsSchema
     | JsonFieldOptionsSchema
     | ObjectFieldOptionsSchema
-    | RelationFieldOptionsSchema
   );
-export type FieldType = "string" | "number" | "boolean" | "date" | "buffer" | "enum" | "json" | "object" | "relation";
+export type FieldType = "string" | "number" | "boolean" | "date" | "buffer" | "enum" | "json" | "object";
 export type InputControl =
   | "text"
   | "textarea"
@@ -4039,12 +4038,6 @@ export interface ProjectSchema {
   models?: {
     [k: string]: ModelSchema;
   };
-  /**
-   * Junction model schema
-   */
-  junctions?: {
-    [k: string]: JunctionModelSchema;
-  };
   enums?: {
     [k: string]: EnumModelSchema;
   };
@@ -4064,9 +4057,16 @@ export interface ModelSchema {
   fields?: {
     [k: string]: ModelFieldSchema;
   };
+  relations?: {
+    [k: string]: RelationFieldSchema;
+  };
   indexes?: Name1[][];
   uniques?: Name[][];
   requried?: Name[];
+  /**
+   * List of junction tables
+   */
+  junctions?: Name[][];
   [k: string]: unknown;
 }
 /**
@@ -4152,7 +4152,7 @@ export interface CommonFieldValidationOptionsSchema {
    */
   coerce?: boolean;
   /**
-   * Define the field is required or not
+   * Define the field is required or not. For relation field, it means the realtion is the owner.
    */
   required?: boolean;
   /**
@@ -4170,7 +4170,7 @@ export interface StringFieldOptionsSchema {
   type?: "string";
   generated?: GeneratedStringType;
   /**
-   * Define if the string is unique or not
+   * Define if the string is unique or not. For relation fields, it means the relation is one to one.
    */
   unique?: boolean;
   /**
@@ -4267,39 +4267,24 @@ export interface ObjectFieldOptionsSchema {
 }
 /**
  * Schema to define model relations
- */
-export interface RelationFieldOptionsSchema {
-  type?: "relation";
-  modelName: Name;
-  relationName?: Name;
-  isReference?: boolean;
-  /**
-   * List of fields
-   *
-   * @minItems 1
-   */
-  fields?: [Name, ...Name[]];
-  /**
-   * List of reference fields
-   *
-   * @minItems 1
-   */
-  references?: [Name, ...Name[]];
-  onUpdate?: RelationOperation;
-  onDelete?: RelationOperation;
-  unique?: boolean;
-  defaultValue?: number;
-  [k: string]: unknown;
-}
-/**
- * Design a junction table.
  *
  * This interface was referenced by `undefined`'s JSON-Schema definition
- * via the `patternProperty` "^.*".
+ * via the `patternProperty` "^.*$".
  */
-export interface JunctionModelSchema {
-  name?: KebabCase;
-  modelNames: KebabCase[];
+export interface RelationFieldSchema {
+  name?: Name;
+  modelName: Name;
+  onUpdate?: RelationOperation;
+  onDelete?: RelationOperation;
+  /**
+   * It make the realtion one to one
+   */
+  unique?: boolean;
+  /**
+   * It makes the relation required means that the relation is kind of parent/owner model
+   */
+  required?: boolean;
+  defaultValue?: number;
   [k: string]: unknown;
 }
 /**

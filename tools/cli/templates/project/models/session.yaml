@@ -12,12 +12,11 @@ fields:
   ipAddress:
     type: string
 
+relations:
   user:
-    type: relation
     modelName: user
-
-    onDelete: Cascade
-    onUpdate: Cascade
+    required: true
+    
 
 requried:
   - deviceUuid

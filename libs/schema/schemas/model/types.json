@@ -15,8 +15,7 @@
         "buffer",
         "enum",
         "json",
-        "object",
-        "relation"
+        "object"
       ]
     },
     "RelationOperation": {

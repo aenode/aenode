@@ -39,7 +39,7 @@ model User {
   notes Json?
 
   /// @include(role)
-  userRoles UserRole[] 
+  userRoles UserRole[]
 
   /// @include(permission)
   userPermissions UserPermission[]
@@ -49,7 +49,7 @@ model User {
 
   otpSecret String?
 
-  @@map("users")
+  @@map("user")
 }
 
 model Role {
@@ -63,7 +63,7 @@ model Role {
 
   userRoles UserRole[]
 
-  @@map("roles")
+  @@map("role")
 }
 
 model UserRole {
@@ -80,7 +80,7 @@ model UserRole {
   roleId Int  @map("role_id")
 
   @@unique([userId, roleId])
-  @@map("user_roles")
+  @@map("user_role")
 }
 
 model Permission {
@@ -94,7 +94,7 @@ model Permission {
 
   userPermissions UserPermission[]
 
-  @@map("permissions")
+  @@map("permission")
 }
 
 model UserPermission {
@@ -111,7 +111,7 @@ model UserPermission {
   permissionId Int        @map("permission_id")
 
   @@unique([userId, permissionId])
-  @@map("user_permissions")
+  @@map("user_permission")
 }
 
 model Session {
@@ -129,5 +129,49 @@ model Session {
   userId Int  @map("user_id")
 
   @@index([userId])
-  @@map("sessions")
+  @@map("session")
+}
+
+model Product {
+  id   Int    @id @default(autoincrement())
+  uuid String @unique @default(uuid(7)) @db.Uuid
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  isActive  Boolean  @default(true) @map("is_active")
+
+  productCategorys ProductCategory[]
+
+  @@map("product")
+}
+
+model Category {
+  id Int @id @default(autoincrement())
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  isActive  Boolean  @default(true) @map("is_active")
+
+  productCategorys ProductCategory[]
+
+  @@map("category")
+}
+
+model ProductCategory {
+  id   Int    @id @default(autoincrement())
+  uuid String @unique @default(uuid(7)) @db.Uuid
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  isActive  Boolean  @default(true) @map("is_active")
+
+  product   Product @relation(fields: [productId], references: [id])
+  productId Int
+
+  category   Category @relation(fields: [categoryId], references: [id])
+  categoryId Int
+
+  @@unique([productId, categoryId])
+  @@index([categoryId])
+  @@map("product_category")
 }

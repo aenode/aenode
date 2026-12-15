@@ -1,0 +1,24 @@
+fields:
+  deviceUuid:
+    type: string
+    description: Device uuid
+    generated: uuid7
+    unique: true
+
+  userAgent:
+    type: string
+    description: Client such as chorome, desktop, api
+
+  ipAddress:
+    type: string
+
+  user:
+    type: relation
+    modelName: user
+
+    onDelete: Cascade
+    onUpdate: Cascade
+
+requried:
+  - deviceUuid
+  - userId

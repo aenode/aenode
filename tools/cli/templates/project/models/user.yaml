@@ -16,3 +16,7 @@ fields:
     type: string
     format: short
     required: true
+
+junctions:
+  - - role
+  - - permission

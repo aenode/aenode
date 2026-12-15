@@ -23,19 +23,6 @@
       },
       "unevaluatedProperties": false
     },
-    "junctions": {
-      "type": "object",
-      "description": "Junction model schema",
-      "patternProperties": {
-        "^.*": {
-          "$ref": "./model/junction.json"
-        }
-      },
-      "propertyNames": {
-        "$ref": "./model/types.json#/$defs/KebabCase"
-      },
-      "unevaluatedProperties": false
-    },
     "enums": {
       "type": "object",
       "patternProperties": {

@@ -25,9 +25,6 @@ export function prismaScalarType(field: ModelField): string {
     case 'enum': {
       return field.enumName;
     }
-    case 'relation': {
-      return field.modelName;
-    }
   }
 }
 

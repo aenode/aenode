@@ -1,22 +1,27 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "ModelFieldSchema",
-  "title": "Model Field Schema",
-  "allOf": [
-    {
-      "$ref": "#/$defs/CommonFieldOptionsSchema"
-    },
-    {
-      "$ref": "#/$defs/CommonUIFieldOptionsSchema"
-    },
-    {
-      "$ref": "#/$defs/CommonFieldValidationOptionsSchema"
-    },
-    {
-      "$ref": "#/$defs/ModelFieldOptionsSchema"
-    }
-  ],
   "$defs": {
+    "ModelFieldSchema": {
+      "$id": "ModelFieldSchema",
+      "allOf": [
+        {
+          "$ref": "#/$defs/CommonFieldOptionsSchema"
+        },
+        {
+          "$ref": "#/$defs/CommonUIFieldOptionsSchema"
+        },
+        {
+          "$ref": "#/$defs/CommonFieldValidationOptionsSchema"
+        },
+        {
+          "$ref": "#/$defs/ModelFieldOptionsSchema"
+        }
+      ]
+    },
+    "RelationFieldSchema": {
+      "$id": "RelationFieldSchema",
+      "$ref": "#/$defs/RelationFieldOptionsSchema"
+    },
     "ModelFieldOptionsSchema": {
       "description": "Schema to define model fields",
       "oneOf": [
@@ -27,10 +32,10 @@
         { "$ref": "#/$defs/BufferFieldOptionsSchema" },
         { "$ref": "#/$defs/EnumFieldOptionsSchema" },
         { "$ref": "#/$defs/JsonFieldOptionsSchema" },
-        { "$ref": "#/$defs/ObjectFieldOptionsSchema" },
-        { "$ref": "#/$defs/RelationFieldOptionsSchema" }
+        { "$ref": "#/$defs/ObjectFieldOptionsSchema" }
       ]
     },
+
     "CommonFieldOptionsSchema": {
       "description": "Common model field options",
       "properties": {
@@ -96,7 +101,7 @@
         },
         "required": {
           "type": "boolean",
-          "description": "Define the field is required or not",
+          "description": "Define the field is required or not. For relation field, it means the realtion is the owner.",
           "default": true
         },
         "groups": {
@@ -161,7 +166,7 @@
         },
         "unique": {
           "type": "boolean",
-          "description": "Define if the string is unique or not",
+          "description": "Define if the string is unique or not. For relation fields, it means the relation is one to one.",
           "default": true
         },
 
@@ -262,34 +267,11 @@
     "RelationFieldOptionsSchema": {
       "description": "Schema to define model relations",
       "properties": {
-        "type": { "const": "relation" },
+        "name": {
+          "$ref": "./types.json#/$defs/Name"
+        },
         "modelName": {
           "$ref": "./types.json#/$defs/Name"
-        },
-        "relationName": {
-          "$ref": "./types.json#/$defs/Name"
-        },
-        "isReference": {
-          "type": "boolean",
-          "default": true
-        },
-        "fields": {
-          "type": "array",
-          "description": "List of fields",
-          "items": {
-            "$ref": "./types.json#/$defs/Name"
-          },
-          "uniqueItems": true,
-          "minItems": 1
-        },
-        "references": {
-          "type": "array",
-          "description": "List of reference fields",
-          "items": {
-            "$ref": "./types.json#/$defs/Name"
-          },
-          "uniqueItems": true,
-          "minItems": 1
         },
         "onUpdate": {
           "$ref": "./types.json#/$defs/RelationOperation"
@@ -297,12 +279,18 @@
         "onDelete": {
           "$ref": "./types.json#/$defs/RelationOperation"
         },
-        "unique": { "type": "boolean" },
+        "unique": {
+          "type": "boolean",
+          "description": "It make the realtion one to one"
+        },
+        "required": {
+          "type": "boolean",
+          "description": "It makes the relation required means that the relation is kind of parent/owner model"
+        },
         "defaultValue": { "type": "integer" }
       },
       "required": ["modelName"]
     }
   },
-  "required": ["type"],
   "unevaluatedProperties": false
 }

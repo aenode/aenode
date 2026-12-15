@@ -1,48 +1,33 @@
-import type { ModelField } from '@aenode/schema';
+import { names } from '@aenode/names';
+import type { RelationField } from '@aenode/schema';
 
-export function prismaRelationReferenceFieldOptions(
-  field: ModelField & { type: 'relation' },
-) {
-  if (field.isReference) {
-    if (field.relationName) {
-      return `@relation("${field.relationName}")`;
-    }
+export function prismaRelationReferenceFieldOptions(field: RelationField) {
+  if (field.relationName) {
+    return `@relation("${field.relationName}")`;
   }
   return '';
 }
 
-export function prismaRelationFieldOptions(
-  field: ModelField & { type: 'relation' },
-): string {
+export function prismaRelationFieldOptions(field: RelationField): string {
   const options = new Set<string>();
 
-  if (field.relationName) {
-    options.add(`"${field.relationName}"`);
-  }
+  options.add(`"${field.name}"`);
 
-  
-  if (field.fields && field.fields.length > 0) {
-    options.add(`fields: [${field.fields}]`);
-  } else {
-    throw new Error('fields is required!');
-  }
-
-  if (field.references && field.references.length > 0) {
-    options.add(`references: [${field.references}]`);
-  } else {
-    throw new Error('references is required ');
-  }
-
-  if (field.references.length !== field.fields.length) {
-    throw new Error('fields and references does not match!');
-  }
+  options.add(`fields: [ ${names(field.name + '_id').camel} ]`);
+  options.add(`references: [ id ]`);
 
   if (field.onUpdate) {
     options.add(`onUpdate: ${field.onUpdate}`);
+  } else if (field.required) {
+    options.add(`onUpdate: Cascade`);
   }
 
   if (field.onDelete) {
     options.add(`onDelete: ${field.onDelete}`);
+  } else if (field.required && field.unique !== true) {
+    options.add(`onDelete: Restrict`);
+  } else if (field.unique) {
+    options.add(`onDelete: Cascade`);
   }
 
   const o = [...options].join(', ');

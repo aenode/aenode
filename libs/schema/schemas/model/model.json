@@ -15,7 +15,18 @@
     "fields": {
       "patternProperties": {
         "^.*$": {
-          "$ref": "./field.json"
+          "$ref": "./field.json#/$defs/ModelFieldSchema"
+        }
+      },
+      "propertyNames": {
+        "$ref": "./types.json#/$defs/Name"
+      },
+      "unevaluatedProperties": false
+    },
+    "relations": {
+      "patternProperties": {
+        "^.*$": {
+          "$ref": "./field.json#/$defs/RelationFieldSchema"
         }
       },
       "propertyNames": {
@@ -52,7 +63,20 @@
       "items": {
         "$ref": "./types.json#/$defs/Name"
       },
-      "unevaluatedProperties": false
+      "unevaluatedProperties": false,
+      "uniqueItems": true
+    },
+    "junctions": {
+      "type": "array",
+      "description": "List of junction tables",
+      "items": {
+        "type": "array",
+        "items": {
+          "$ref": "./types.json#/$defs/Name"
+        }
+      },
+      "unevaluatedProperties": false,
+      "uniqueItems": true
     }
   },
   "unevaluatedProperties": false
