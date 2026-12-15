@@ -1,13 +1,6 @@
 import { names } from '@aenode/names';
 import type { RelationField } from '@aenode/schema';
 
-export function prismaRelationReferenceFieldOptions(field: RelationField) {
-  if (field.relationName) {
-    return `@relation("${field.relationName}")`;
-  }
-  return '';
-}
-
 export function prismaRelationFieldOptions(field: RelationField): string {
   const options = new Set<string>();
 
@@ -28,6 +21,8 @@ export function prismaRelationFieldOptions(field: RelationField): string {
     options.add(`onDelete: Restrict`);
   } else if (field.unique) {
     options.add(`onDelete: Cascade`);
+  } else {
+    options.add('onDelete: SetNull');
   }
 
   const o = [...options].join(', ');

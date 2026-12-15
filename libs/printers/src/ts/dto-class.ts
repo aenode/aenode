@@ -1,4 +1,4 @@
-import type { NoneRelationModelField } from '@aenode/schema';
+import type { ModelField } from '@aenode/schema';
 import { joinLines } from '../common/join.js';
 import { basicClass } from './class-definition.js';
 import { propertyDecoratorOptions } from './property-decorator-options.js';
@@ -7,7 +7,7 @@ import { propertyDefinition } from './property-definition.js';
 
 export function dtoClass(
   className: string,
-  fields: NoneRelationModelField[],
+  fields: ModelField[],
   extendingClass: string | undefined,
   externalProperties: string | undefined,
 ): string {

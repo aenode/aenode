@@ -10,13 +10,11 @@ export function prismaFieldOptions(field: ModelField) {
     options.add('@unique');
   }
 
-  const { snake } = names(field.name);
+  const { snake: mapName } = names(field.name);
 
-  if (snake !== field.name) {
-    options.add(`@map("${snake}")`);
-  }
-
-  if (field.generated === 'uuid4') {
+  if (field.generated === 'autoincrement') {
+    options.add('@default(autoincrement())');
+  } else if (field.generated === 'uuid4') {
     options.add('@default(uuid(4))');
   } else if (field.generated === 'uuid7') {
     options.add('@default(uuid(7))');
@@ -24,7 +22,11 @@ export function prismaFieldOptions(field: ModelField) {
     options.add(`@default(${codify(field.defaultValue)})`);
   }
 
-  if (field.maxLength) {
+  if (mapName !== field.name) {
+    options.add(`@map("${mapName}")`);
+  }
+
+  if (field.maxLength !== undefined) {
     options.add(`@db.VarChar(${field.maxLength})`);
   }
 

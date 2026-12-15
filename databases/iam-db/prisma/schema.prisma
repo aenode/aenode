@@ -49,7 +49,7 @@ model User {
 
   otpSecret String?
 
-  @@map("user")
+  @@map("users")
 }
 
 model Role {
@@ -153,6 +153,10 @@ model Category {
   isActive  Boolean  @default(true) @map("is_active")
 
   productCategorys ProductCategory[]
+
+  category   Category?  @relation("category", fields: [categoryId], references: [id])
+  categories Category[] @relation("category")
+  categoryId Int?
 
   @@map("category")
 }

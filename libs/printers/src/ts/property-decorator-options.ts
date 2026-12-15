@@ -1,29 +1,29 @@
-import type { NoneRelationModelField } from '@aenode/schema';
+import type { ModelField } from '@aenode/schema';
 import { propertyScalarBoxType } from './property-type.js';
 
 export function propertyDecoratorOptions(
-  field: NoneRelationModelField,
+  field: ModelField,
 ): string {
   const options = new Set<string>();
 
   const add = (option: string) => {
     options.add(option);
   };
-  const addIfDefined = (key: keyof NoneRelationModelField, option: string) => {
+  const addIfDefined = (key: keyof ModelField, option: string) => {
     if (field[key] !== undefined) {
       add(option);
     }
   };
 
-  const addIfTrue = (key: keyof NoneRelationModelField, option: string) => {
+  const addIfTrue = (key: keyof ModelField, option: string) => {
     if (field[key] === true) {
       add(option);
     }
   };
 
-  const addIfEqual = <K extends keyof NoneRelationModelField>(
+  const addIfEqual = <K extends keyof ModelField>(
     key: K,
-    value: NoneRelationModelField[K],
+    value: ModelField[K],
     option: string,
   ) => {
     if (field[key] === value) {

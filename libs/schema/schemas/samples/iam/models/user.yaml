@@ -16,3 +16,13 @@ fields:
     type: string
     format: short
     required: true
+
+relations:
+  manager:
+    modelName: user
+    onDelete: SetNull
+    onUpdate: SetNull
+
+junctions:
+  - - role
+  - - permission
