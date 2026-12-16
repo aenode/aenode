@@ -3,23 +3,48 @@ fields:
   username:
     type: string
     unique: true
-    required: true
+
     format: email
 
   password:
     type: string
     format: password
-    required: true
+
     hash: true
 
   fullName:
     type: string
     format: short
+
+  age:
+    type: number
+    format: integer
     required: true
+    min: 18
+
+  tags:
+    type: string
+    isArray: true
+    citext: true
+
+  data:
+    type: json
+
+relations:
+  manager:
+    modelName: user
+
+  owner:
+    modelName: user
+
+requried:
+  - username
+  - fullName
+  - password
 
 indexes:
   - - fullName
-  
+
 junctions:
   - - role
   - - permission

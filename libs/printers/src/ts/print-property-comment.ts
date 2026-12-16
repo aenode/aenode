@@ -5,7 +5,7 @@ import { joinLines, trim } from '../common/index.js';
  * @param comments
  * @returns
  */
-export function propertyComments(...comments: string[]) {
+export function printPropertyComment(...comments: string[]) {
   comments = comments.map(trim).filter((e) => e);
   if (comments && comments.length > 0) {
     return joinLines([

@@ -1,4 +1,4 @@
-import { propertyDefinition } from '../../src/ts/property-definition.js';
+import { printPropertyDefinition } from '../../src/ts/print-property-definition.js';
 
 describe('propertyDefinition', () => {
   describe('optional fields', () => {
@@ -13,7 +13,7 @@ describe('propertyDefinition', () => {
         ${{ type: 'buffer' }}                   | ${'some?: Buffer;'}
         ${{ type: 'enum', enumName: 'Status' }} | ${'some?: Status;'}
       `('propretyDefinition($field) -> $result', ({ field, result }) => {
-        expect(propertyDefinition({ name: 'some', ...field })).toEqual(result);
+        expect(printPropertyDefinition({ name: 'some', ...field })).toEqual(result);
       });
     });
     describe('array fields', () => {
@@ -26,7 +26,7 @@ describe('propertyDefinition', () => {
         ${{ type: 'json', isArray: true }}    | ${'some?: string[];'}
         ${{ type: 'buffer', isArray: true }}  | ${'some?: Buffer[];'}
       `('propretyDefinition($field) -> $result', ({ field, result }) => {
-        expect(propertyDefinition({ name: 'some', ...field })).toEqual(result);
+        expect(printPropertyDefinition({ name: 'some', ...field })).toEqual(result);
       });
     });
   });
@@ -44,7 +44,7 @@ describe('propertyDefinition', () => {
         ${{ type: 'enum', enumName: 'Status' }} | ${'some: Status;'}
       `('propretyDefinition($field) -> $result', ({ field, result }) => {
         expect(
-          propertyDefinition({ name: 'some', required: true, ...field }),
+          printPropertyDefinition({ name: 'some', required: true, ...field }),
         ).toEqual(result);
       });
     });
@@ -59,7 +59,7 @@ describe('propertyDefinition', () => {
         ${{ type: 'buffer', isArray: true }}  | ${'some: Buffer[];'}
       `('propretyDefinition($field) -> $result', ({ field, result }) => {
         expect(
-          propertyDefinition({ name: 'some', required: true, ...field }),
+          printPropertyDefinition({ name: 'some', required: true, ...field }),
         ).toEqual(result);
       });
     });

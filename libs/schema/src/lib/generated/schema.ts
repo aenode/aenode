@@ -4021,6 +4021,11 @@ export type StringFormat =
   | "random-64"
   | "random-128";
 export type NumberFormat = "integer" | "binary" | "percent" | "rate" | "positive" | "positive-integer" | "fraction";
+/**
+ * This interface was referenced by `undefined`'s JSON-Schema definition
+ * via the `patternProperty` "^.*$".
+ */
+export type RelationFieldSchema = CommonFieldOptionsSchema & RelationFieldOptionsSchema;
 export type RelationOperation = "Cascade" | "NoAction" | "Restring" | "SetNull" | "SetDefault";
 export type Name1 = string;
 export type ArcType = "Tenant" | "TableAudit" | "OperationAudit";
@@ -4267,11 +4272,8 @@ export interface ObjectFieldOptionsSchema {
 }
 /**
  * Schema to define model relations
- *
- * This interface was referenced by `undefined`'s JSON-Schema definition
- * via the `patternProperty` "^.*$".
  */
-export interface RelationFieldSchema {
+export interface RelationFieldOptionsSchema {
   name?: Name;
   modelName: Name;
   onUpdate?: RelationOperation;

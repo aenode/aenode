@@ -1,6 +1,7 @@
 import { names } from '@aenode/names';
 import type { Model, ModelField, RelationField } from '@aenode/schema';
 import { alignAndJoinLines, joinLines } from '../common/join.js';
+import { prismaCommonFields } from './prisma-common-fields.js';
 import { prismaFieldDefinition } from './prisma-field-definition.js';
 import { prismaFieldOptions } from './prisma-field-options.js';
 import { prismaRelationFieldDefinition } from './prisma-relation-field.definition.js';
@@ -8,18 +9,8 @@ import { prismaRelationFieldDefinition } from './prisma-relation-field.definitio
 export function prismaModel(model: Model, references: string) {
   const { pascal: modelName, snake: modelTableName } = names(model.name);
 
-  const fields = Object.entries(model.fields ?? {}).map(([key, value]) => {
-    return {
-      name: key,
-      ...value,
-    } as ModelField;
-  });
-
-  const relations = Object.entries(model.relations ?? {}).map(
-    ([key, value]) => {
-      return { name: key, ...value } as RelationField;
-    },
-  );
+  const fields = Object.values(model.fields ?? {}) as ModelField[];
+  const relations = Object.values(model.relations ?? {}) as RelationField[];
 
   const fieldsContent = fields.map((field) =>
     prismaFieldDefinition(field, prismaFieldOptions(field)),
@@ -41,24 +32,12 @@ export function prismaModel(model: Model, references: string) {
 
   return joinLines([
     `model ${modelName} {`,
-    alignAndJoinLines(
-      [
-        `id Int @id @default(autoincrement())`,
-        `createdAt DateTime @default(now()) @map("created_at")`,
-        `updatedAt DateTime @updatedAt @map("updated_at")`,
-        `isActive  Boolean  @default(true) @map("is_active")`,
+    prismaCommonFields(),
 
-        ...fieldsContent,
-
-        ...relationsContent,
-
-        references,
-
-        ...uniques,
-        ...indexes,
-      ],
-      2,
-    ),
+    ...fieldsContent,
+    ...relationsContent,
+    references,
+    alignAndJoinLines([...uniques, ...indexes]),
     `  @map("${modelTableName}s")`,
     '}',
   ]);

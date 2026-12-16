@@ -20,7 +20,14 @@
     },
     "RelationFieldSchema": {
       "$id": "RelationFieldSchema",
-      "$ref": "#/$defs/RelationFieldOptionsSchema"
+      "allOf": [
+        {
+          "$ref": "#/$defs/CommonFieldOptionsSchema"
+        },
+        {
+          "$ref": "#/$defs/RelationFieldOptionsSchema"
+        }
+      ]
     },
     "ModelFieldOptionsSchema": {
       "description": "Schema to define model fields",

@@ -1,7 +1,7 @@
 import type { ModelField } from '@aenode/schema';
-import { propertyScalarBoxType } from './property-type.js';
+import { printPropertyScalarBoxType } from './print-property-type.js';
 
-export function propertyDecoratorOptions(
+export function printPropertyDecoratorOptions(
   field: ModelField,
 ): string {
   const options = new Set<string>();
@@ -31,7 +31,7 @@ export function propertyDecoratorOptions(
     }
   };
 
-  addIfTrue('isArray', `type: ${propertyScalarBoxType(field)}`);
+  addIfTrue('isArray', `type: ${printPropertyScalarBoxType(field)}`);
   addIfTrue('required', 'required: true');
 
   addIfEqual('type', 'json', `format: 'json'`);

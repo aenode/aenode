@@ -1,6 +1,6 @@
-import type { ModelField } from '@aenode/schema';
+import type { CommonFieldOptionsSchema, ModelField } from '@aenode/schema';
 
-export function isInputField(field: ModelField): boolean {
+export function isInputField(field: CommonFieldOptionsSchema): boolean {
   if (
     field.internal ||
     field.generated ||
@@ -14,7 +14,5 @@ export function isInputField(field: ModelField): boolean {
 }
 
 export function isUpdateField(field: ModelField): boolean {
-  return (
-    isInputField(field) && field.readonly !== true && field.writeonly !== true
-  );
+  return isInputField(field) && !field.readonly && !field.writeonly;
 }

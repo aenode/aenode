@@ -1,4 +1,4 @@
-import { propertyType } from '../../src/ts/index.js';
+import { printPropertyType } from '../../src/ts/index.js';
 
 describe('propetyType', () => {
   it.each`
@@ -18,6 +18,6 @@ describe('propetyType', () => {
     ${{ type: 'buffer', isArray: true }}                   | ${'Buffer[]'}
     ${{ type: 'enum', enumName: 'Status', isArray: true }} | ${'Status[]'}
   `('propertyType($field) -> $result', ({ field, result }) => {
-    expect(propertyType({ ...field })).toEqual(result);
+    expect(printPropertyType({ ...field })).toEqual(result);
   });
 });

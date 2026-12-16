@@ -33,6 +33,13 @@
       "import": "./dist/index.js",
       "default": "./dist/index.js"
     },
+    "./common": {
+      "@aenode/source": "./src/common/index.ts",
+      "bun": "./src/common/index.ts",
+      "types": "./dist/common/index.d.ts",
+      "import": "./dist/common/index.js",
+      "default": "./dist/common/index.js"
+    },
     "./ts": {
       "@aenode/source": "./src/ts/index.ts",
       "bun": "./src/ts/index.ts",

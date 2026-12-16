@@ -1,6 +1,7 @@
 import { readYamlFile } from '@aenode/fs';
-import { prismaModel } from '@aenode/printers/prisma';
-import { classDefinition } from '@aenode/printers/ts';
+import { normalizeModel } from '@aenode/printers/common';
+import { prismaJunctionModel, prismaModel } from '@aenode/printers/prisma';
+import { filterCreateDtoFields, printDtoClass } from '@aenode/printers/ts';
 import type { Model } from '@aenode/schema';
 import type { Command } from 'commander';
 import { join } from 'node:path';
@@ -10,23 +11,29 @@ export function inspect(program: Command) {
   program
     .command('inspect')
     .description('Display model configuration by model name')
-    .requiredOption('-m,--model <string>')
-    .action(async ({ model }) => {
-      const modelFilePath = join(modelsRoot(), `${model}.yaml`);
+    .requiredOption('-m,--modelName <string>')
+    .action(async ({ modelName }) => {
+      const modelFilePath = join(modelsRoot(), `${modelName}.yaml`);
 
-      const content = await readYamlFile<Model>(modelFilePath);
-      console.log(content);
+      let model = await readYamlFile<Model>(modelFilePath);
+      model = normalizeModel(modelName, model);
+      console.log(model);
 
       {
-        const result = prismaModel(content, '');
+        const result = prismaModel(model, '');
         console.log('Prisma Model');
         console.log(result);
       }
 
+      const fields = filterCreateDtoFields(model);
       {
-        const result = classDefinition('UserCreateDto', content);
+        const result = printDtoClass('UserCreateDto', fields);
         console.log('Model Dto');
         console.log(result);
+      }
+
+      {
+        console.log(prismaJunctionModel('user', ['role']));
       }
     });
 }

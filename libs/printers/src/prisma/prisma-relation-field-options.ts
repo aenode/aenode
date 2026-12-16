@@ -11,7 +11,7 @@ export function prismaRelationFieldOptions(field: RelationField): string {
 
   if (field.onUpdate) {
     options.add(`onUpdate: ${field.onUpdate}`);
-  } else if (field.required) {
+  } else {
     options.add(`onUpdate: Cascade`);
   }
 

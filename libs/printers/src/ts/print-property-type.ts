@@ -1,7 +1,7 @@
 import type { ModelField } from '@aenode/schema';
 import { arrayMarker } from '../common/index.js';
 
-export function propertyScalarBoxType(field: Readonly<ModelField>): string {
+export function printPropertyScalarBoxType(field: Readonly<ModelField>): string {
   const { type } = field;
 
   switch (type) {
@@ -21,7 +21,7 @@ export function propertyScalarBoxType(field: Readonly<ModelField>): string {
       return field.enumName;
   }
 }
-export function propertyScalarType(field: Readonly<ModelField>): string {
+export function printPropertyScalarType(field: Readonly<ModelField>): string {
   const { type } = field;
 
   switch (type) {
@@ -43,6 +43,6 @@ export function propertyScalarType(field: Readonly<ModelField>): string {
   }
 }
 
-export function propertyType(field: ModelField): string {
-  return `${propertyScalarType(field)}${arrayMarker(field.isArray)}`;
+export function printPropertyType(field: ModelField): string {
+  return `${printPropertyScalarType(field)}${arrayMarker(field.isArray)}`;
 }

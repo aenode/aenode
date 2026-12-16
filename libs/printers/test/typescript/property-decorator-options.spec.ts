@@ -1,4 +1,4 @@
-import { propertyDecoratorOptions } from '../../src/ts/property-decorator-options.js';
+import { printPropertyDecoratorOptions } from '../../src/ts/print-property-decorator-options.js';
 
 describe('propertyDecoratorOptions', () => {
   //
@@ -15,7 +15,7 @@ describe('propertyDecoratorOptions', () => {
         ${{ type: 'buffer' }}                   | ${''}
         ${{ type: 'enum', enumName: 'Status' }} | ${'{ enum: Status }'}
       `('propretyDefinition($field) -> $result', ({ field, result }) => {
-        expect(propertyDecoratorOptions({ name: 'some', ...field })).toEqual(
+        expect(printPropertyDecoratorOptions({ name: 'some', ...field })).toEqual(
           result,
         );
       });
@@ -31,7 +31,7 @@ describe('propertyDecoratorOptions', () => {
         ${{ type: 'json', isArray: true }}    | ${`{ type: String, format: 'json' }`}
         ${{ type: 'buffer', isArray: true }}  | ${`{ type: Buffer }`}
       `('propretyDefinition($field) -> $result', ({ field, result }) => {
-        expect(propertyDecoratorOptions({ name: 'some', ...field })).toEqual(
+        expect(printPropertyDecoratorOptions({ name: 'some', ...field })).toEqual(
           result,
         );
       });
@@ -55,7 +55,7 @@ describe('propertyDecoratorOptions', () => {
         ${{ type: 'enum', enumName: 'Status' }} | ${'{ required: true, enum: Status }'}
       `('propretyDefinition($field) -> $result', ({ field, result }) => {
         expect(
-          propertyDecoratorOptions({ name: 'some', required: true, ...field }),
+          printPropertyDecoratorOptions({ name: 'some', required: true, ...field }),
         ).toEqual(result);
       });
     });
@@ -71,7 +71,7 @@ describe('propertyDecoratorOptions', () => {
         ${{ type: 'buffer', isArray: true }}  | ${`{ type: Buffer, required: true }`}
       `('propretyDefinition($field) -> $result', ({ field, result }) => {
         expect(
-          propertyDecoratorOptions({ name: 'some', required: true, ...field }),
+          printPropertyDecoratorOptions({ name: 'some', required: true, ...field }),
         ).toEqual(result);
       });
     });
