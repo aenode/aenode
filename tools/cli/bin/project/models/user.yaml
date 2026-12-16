@@ -17,6 +17,9 @@ fields:
     format: short
     required: true
 
+indexes:
+  - - fullName
+  
 junctions:
   - - role
   - - permission

@@ -27,28 +27,26 @@ export function alignAndJoinLines(lines: string[], indent = 2): string {
   return lines
     .map(trim)
     .filter((e) => e)
-    .map((e) =>
-      e
-        .split(' ')
-        .map((word, index) => word.padEnd(wordLengths[index]))
-        .join(' ')
-        .trim()
-        .padStart(indent),
+    .map(
+      (e) =>
+        `${' '.repeat(indent)}${e
+          .split(' ')
+          .map((word, index) => word.padEnd(wordLengths[index]))
+          .join(' ')}`,
     )
     .join('\n');
 }
 
-export function joinLines(lines: string[], indent?: number): string {
+export function joinLines(lines: string[], indent = 0): string {
   return lines
+    .filter((e) => e.trim())
     .map((e) => {
-      if (indent) {
-        const result = trim(e);
-        return result.padStart(result.length + indent);
+      if (indent > 0) {
+        return [` `.repeat(indent), e].join('');
       }
 
-      return trim(e);
+      return e;
     })
-    .filter((e) => e)
     .join('\n');
 }
 
