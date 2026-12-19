@@ -7,7 +7,6 @@
       "$ref": "#/$defs/PropertyNumberOwnOptions"
     }
   ],
-
   "$defs": {
     "PropertyNumberOwnOptions": {
       "$id": "PropertyNumberOwnOptions",

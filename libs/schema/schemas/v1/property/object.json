@@ -15,7 +15,10 @@
         "objectName": { "type": "string" },
         "default": {
           "type": "array",
-          "items": { "type": "object", "additionalProperties": true }
+          "items": {
+            "type": "object",
+            "additionalProperties": { "$ref": "./types.json#/$defs/Any" }
+          }
         }
       }
     }
