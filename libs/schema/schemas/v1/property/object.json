@@ -16,8 +16,7 @@
         "default": {
           "type": "array",
           "items": {
-            "type": "object",
-            "additionalProperties": { "$ref": "./types.json#/$defs/Any" }
+            "$ref": "./types.json#/$defs/Json"
           }
         }
       }

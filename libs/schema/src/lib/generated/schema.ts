@@ -51,6 +51,8 @@ export interface PropertyCommonOptions {
   in?: ValuePosition;
   readonly?: boolean;
   writeonly?: boolean;
+  order?: number;
+  group?: string;
   hash?: boolean;
   encript?: boolean;
 }
@@ -93,7 +95,5 @@ export interface PropertyJsonOwnOptions {
 export interface PropertyObjectOwnOptions {
   type?: "object";
   objectName?: string;
-  default?: {
-    [k: string]: unknown;
-  }[];
+  default?: Json[];
 }
