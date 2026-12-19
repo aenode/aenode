@@ -41,6 +41,7 @@ export type PropertyObjectOptions = PropertyCommonOptions & PropertyObjectOwnOpt
 
 export interface PropertyCommonOptions {
   name?: string;
+  columnName?: string;
   isArray?: boolean;
   required?: boolean;
   unique?: boolean;

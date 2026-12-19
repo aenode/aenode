@@ -3,9 +3,7 @@
   "$id": "PropertyObjectOptions",
   "allOf": [
     { "$ref": "./common.json" },
-    {
-      "$ref": "#/$defs/PropertyObjectOwnOptions"
-    }
+    { "$ref": "#/$defs/PropertyObjectOwnOptions" }
   ],
   "$defs": {
     "PropertyObjectOwnOptions": {
@@ -16,7 +14,7 @@
         "default": {
           "type": "array",
           "items": {
-            "$ref": "./types.json#/$defs/Json"
+            "$ref": "./../types/types.json#/$defs/Json"
           }
         }
       }

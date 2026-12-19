@@ -1,5 +1,0 @@
-# yaml-language-server: $schema=./boolean.json
-type: boolean
-required: true
-index: true
-unique: true

@@ -1,6 +1,19 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "Types",
   "$defs": {
+    "Name": {
+      "type": "string",
+      "pattern": "^[a-z]{1,}[a-zA-Z]{1,}$"
+    },
+    "Snake": {
+      "type": "string",
+      "pattern": "^[a-z_]{1,}$"
+    },
+    "Pascal": {
+      "type": "string",
+      "pattern": "^[A-Z]{1,}[a-z_]{1,}$"
+    },
     "Any": {
       "$id": "Any"
     },

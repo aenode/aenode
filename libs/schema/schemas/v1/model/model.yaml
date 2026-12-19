@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=./model.json
+name: model
+properties:
+  username:
+
+required:
+  - id
+
+indexes:
+  some:
+    - id
+    - some
+    - otherSome

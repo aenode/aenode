@@ -10,7 +10,7 @@
       "$id": "PropertyJsonOwnOptions",
       "properties": {
         "type": { "const": "json" },
-        "default": { "$ref": "./types.json#/$defs/Json" }
+        "default": { "$ref": "./../types/types.json#/$defs/Json" }
       }
     }
   },

@@ -2,7 +2,11 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "PropertyCommonOptions",
   "properties": {
-    "name": { "type": "string" },
+    "name": { "$ref": "./../types/types.json#/$defs/Name" },
+    "columnName": {
+      "$ref": "./../types/types.json#/$defs/Snake",
+      "readOnly": true
+    },
     "isArray": { "type": "boolean", "default": true },
     "required": { "type": "boolean", "default": true },
     "unique": { "type": "boolean", "default": true },

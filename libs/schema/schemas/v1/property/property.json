@@ -1,15 +1,36 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "PropertyOptions",
-  "oneOf": [
-    { "$ref": "./string.json" },
-    { "$ref": "./number.json" },
-    { "$ref": "./boolean.json" },
-    { "$ref": "./date.json" },
-    { "$ref": "./buffer.json" },
-    { "$ref": "./json.json" },
-    { "$ref": "./object.json" }
-  ],
+  "$ref": "#/$defs/PropertyOptions",
 
+  "$defs": {
+    "PropertyOptions": {
+      "$id": "PropertyOptions",
+      "oneOf": [
+        { "$ref": "./string.json" },
+        { "$ref": "./number.json" },
+        { "$ref": "./boolean.json" },
+        { "$ref": "./date.json" },
+        { "$ref": "./buffer.json" },
+        { "$ref": "./json.json" },
+        { "$ref": "./object.json" }
+      ],
+      "required": ["type"]
+    },
+    "PropertyOptionsRecord": {
+      "patternProperties": {
+        "*": {
+          "$ref": "#/$defs/PropertyOptions",
+          "required": ["type"]
+        }
+      }
+    },
+    "PropertyOptionsArray": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/PropertyOptions",
+        "required": ["type", "name"]
+      }
+    }
+  },
   "unevaluatedProperties": false
 }
