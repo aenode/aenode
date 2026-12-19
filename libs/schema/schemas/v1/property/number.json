@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "PropertyNumberOptions",
+  "allOf": [
+    { "$ref": "./common.json" },
+    {
+      "$ref": "#/$defs/PropertyNumberOwnOptions"
+    }
+  ],
+
+  "$defs": {
+    "PropertyNumberOwnOptions": {
+      "$id": "PropertyNumberOwnOptions",
+      "properties": {
+        "type": { "const": "number" },
+        "min": { "type": "number" },
+        "max": { "type": "number" },
+        "format": { "$ref": "#/$defs/NumberFormat" },
+        "default": { "type": "array", "items": { "type": "number" } }
+      }
+    },
+    "NumberFormat": {
+      "$id": "NumberFormat",
+      "enum": ["integer", "positive-integer", "rate", "percent"]
+    }
+  },
+  "unevaluatedProperties": false
+}

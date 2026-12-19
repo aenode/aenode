@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Any": {
+      "$id": "Any"
+    },
+    "Json": {
+      "$id": "Json",
+      "anyOf": [
+        { "type": "string" },
+        { "type": "number" },
+        { "type": "boolean" },
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/Json" }
+        },
+        {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Json" }
+        }
+      ]
+    }
+  }
+}

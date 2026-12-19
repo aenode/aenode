@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "PropertyJsonOptions",
+  "allOf": [
+    { "$ref": "./common.json" },
+    { "$ref": "#/$defs/PropertyJsonOwnOptions" }
+  ],
+  "$defs": {
+    "PropertyJsonOwnOptions": {
+      "$id": "PropertyJsonOwnOptions",
+      "properties": {
+        "type": { "const": "json" },
+        "default": { "$ref": "./types.json#/$defs/Json" }
+      }
+    }
+  },
+  "unevaluatedProperties": false
+}

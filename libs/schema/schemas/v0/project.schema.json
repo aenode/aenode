@@ -15,7 +15,7 @@
       "description": "Model schema",
       "patternProperties": {
         "^.*": {
-          "$ref": "./model/model.json"
+          "$ref": "./model/model.json#/$defs/Model"
         }
       },
       "propertyNames": {
@@ -27,7 +27,7 @@
       "type": "object",
       "patternProperties": {
         "^.*": {
-          "$ref": "./model/enum.json"
+          "$ref": "./model/enum.json#/$defs/EnumModel"
         }
       },
       "propertyNames": {

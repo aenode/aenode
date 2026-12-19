@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "PropertyBufferOptions",
+  "allOf": [
+    { "$ref": "./common.json" },
+    {
+      "$ref": "#/$defs/PropertyBufferOwnOptions"
+    }
+  ],
+  "$defs": {
+    "PropertyBufferOwnOptions": {
+      "$id": "PropertyBufferOwnOptions",
+      "properties": {
+        "type": { "const": "buffer" },
+        "default": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "default": []
+        }
+      }
+    }
+  },
+  "unevaluatedProperties": false
+}

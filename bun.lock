@@ -150,6 +150,20 @@
         "@swc/helpers": "~0.5.18",
       },
     },
+    "libs/orm": {
+      "name": "@aenode/orm",
+      "version": "0.0.1",
+      "dependencies": {
+        "@swc/helpers": "~0.5.18",
+      },
+      "devDependencies": {
+        "@types/pg": "^8.23.1",
+      },
+      "peerDependencies": {
+        "better-sqlite3": "^13.2.0",
+        "pg": "^8.23.1",
+      },
+    },
     "libs/printers": {
       "name": "@aenode/printers",
       "version": "0.0.1",
@@ -368,6 +382,8 @@
     "@aenode/metadata": ["@aenode/metadata@workspace:modules/metadata"],
 
     "@aenode/names": ["@aenode/names@workspace:libs/names"],
+
+    "@aenode/orm": ["@aenode/orm@workspace:libs/orm"],
 
     "@aenode/otp": ["@aenode/otp@workspace:modules/otp"],
 
@@ -1346,6 +1362,8 @@
     "bcryptjs": ["bcryptjs@2.4.3", "", {}, "sha512-V/Hy/X9Vt7f3BbPJEi8BdVFMByHi+jNXrYkW3huaybV/kQ0KJg0Y6PkEMbn+zeT+i+SiKZ/HMqJGIIt4LZDqNQ=="],
 
     "better-result": ["better-result@2.10.0", "", {}, "sha512-oQhh0y1qo2/ZKdAAEvHZAqKKiHOFU5k/bW96fE2ScgQOVkJRiHwB+nOS1SgFsYqRlxMDWvefXi9Q3px7QvgNDw=="],
+
+    "better-sqlite3": ["better-sqlite3@13.2.0", "", { "dependencies": { "node-addon-api": "^8.0.0" } }, "sha512-Z8Q/9x/uNyKxA1v4FNodyItRVRw1TeKBrmj32JhxhR0ceNcBY+wMobt/Bv7M7TzwPAXjnZRtNaEsATnUZSKWZQ=="],
 
     "binary-version": ["binary-version@7.1.0", "", { "dependencies": { "execa": "^8.0.1", "find-versions": "^6.0.0" } }, "sha512-Iy//vPc3ANPNlIWd242Npqc8MK0a/i4kVcHDlDA6HNMv5zMxz4ulIFhOSYJVKw/8AbHdHy0CnGYEt1QqSXxPsw=="],
 

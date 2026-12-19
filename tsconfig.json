@@ -71,6 +71,9 @@
     },
     {
       "path": "libs/printers"
+    },
+    {
+      "path": "libs/orm"
     }
   ]
 }

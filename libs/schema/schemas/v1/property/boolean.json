@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "PropertyBooleanOptions",
+  "allOf": [
+    { "$ref": "./common.json" },
+    {
+      "$ref": "#/$defs/PropertyBooleanOwnOptions"
+    }
+  ],
+  "$defs": {
+    "PropertyBooleanOwnOptions": {
+      "$id": "PropertyBooleanOwnOptions",
+      "properties": {
+        "type": { "const": "boolean" },
+        "default": {
+          "type": "array",
+          "items": { "type": "boolean" },
+          "default": [true]
+        }
+      }
+    }
+  },
+  "unevaluatedProperties": false
+}

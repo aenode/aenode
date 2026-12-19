@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Control Options",
+  "description": "User interface control options",
+  "$id": "ControlOptions",
+  "$ref": "#/$defs/ControlOptions",
+  "$defs": {
+    "ControlOptions": {
+      "properties": {
+        "label": { "type": "string", "description": "Input label" },
+        "inputControl": { "$ref": "#/$defs/InputControl" }
+      }
+    },
+    "InputControl": {
+      "$id": "InputControl",
+      "enum": ["text", "number", "checkbox", "radio"],
+      "description": "Input control type such as text, textarea, checkbox, radio and so on"
+    }
+  }
+}

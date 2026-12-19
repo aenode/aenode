@@ -91,5 +91,8 @@
       "**/fields/*.{yaml,yml}",
       "**/*.field.{yaml,yml}"
     ]
+  },
+  "[sql]": {
+    "editor.defaultFormatter": "cweijan.vscode-postgresql-client2"
   }
 }

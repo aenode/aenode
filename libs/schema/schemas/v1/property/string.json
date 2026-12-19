@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "PropertyStringOptions",
+  "allOf": [
+    { "$ref": "./common.json" },
+    {
+      "$ref": "#/$defs/PropertyStringOwnOptions"
+    }
+  ],
+  "$defs": {
+    "PropertyStringOwnOptions": {
+      "$id": "PropertyStringOwnOptions",
+      "properties": {
+        "type": { "const": "string" },
+        "minLength": { "type": "integer", "minimum": 1 },
+        "maxLength": { "type": "integer", "minimum": 1 },
+        "format": { "$ref": "#/$defs/StringFormat" },
+        "citext": { "type": "boolean", "default": true },
+        "default": { "type": "array", "items": { "type": "string" } },
+        "generated": { "$ref": "#/$defs/StringGenerated" }
+      }
+    },
+    "StringFormat": {
+      "$id": "StringFormat",
+      "enum": ["email", "password", "phone", "uuid", "uuid4", "uuid7"]
+    },
+    "StringGenerated": {
+      "$id": "StringGenerated",
+      "enum": ["uuid4", "uuid7"]
+    }
+  },
+  "unevaluatedProperties": false
+}

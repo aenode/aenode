@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "PropertyOptions",
+  "oneOf": [
+    { "$ref": "./string.json" },
+    { "$ref": "./number.json" },
+    { "$ref": "./boolean.json" },
+    { "$ref": "./date.json" },
+    { "$ref": "./buffer.json" },
+    { "$ref": "./json.json" },
+    { "$ref": "./object.json" }
+  ],
+
+  "unevaluatedProperties": false
+}

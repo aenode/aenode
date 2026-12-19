@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "PropertyCommonOptions",
+  "properties": {
+    "name": { "type": "string" },
+    "isArray": { "type": "boolean", "default": true },
+    "required": { "type": "boolean", "default": true },
+    "unique": { "type": "boolean", "default": true },
+    "index": { "type": "boolean", "default": true },
+    "label": { "type": "string" },
+    "hint": { "type": "string" },
+    "icon": { "type": "string" },
+    "in": { "$ref": "#/$defs/ValuePosition" },
+    "readonly": { "type": "boolean", "default": true },
+    "writeonly": { "type": "boolean", "default": true },
+    "order": { "type": "integer", "minimum": 0 },
+    "group": { "type": "string" },
+    "hash": { "type": "boolean", "default": true },
+    "encript": { "type": "boolean", "default": true }
+  },
+  "$defs": {
+    "ValuePosition": {
+      "$id": "ValuePosition",
+      "description": "Where to get the input value from such as request body, query, path, header, di(dependency injection). Default is request body.",
+      "enum": ["query", "di", "path", "header", "default"]
+    }
+  }
+}

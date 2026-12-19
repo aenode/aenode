@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "PropertyDateOptions",
+  "allOf": [
+    { "$ref": "./common.json" },
+    { "$ref": "#/$defs/PropertyDateOwnOptions" }
+  ],
+  "$defs": {
+    "PropertyDateOwnOptions": {
+      "$id": "PropertyDateOwnOptions",
+      "properties": {
+        "type": { "const": "date" },
+        "future": { "type": "boolean", "default": true },
+        "past": { "type": "boolean", "default": true },
+        "format": { "$ref": "#/$defs/DateFormat", "default": "static" },
+        "timestamp": {
+          "$ref": "#/$defs/TimestampType",
+          "default": "createdAt"
+        },
+        "default": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": ["12-12-2026 12:12 PM"]
+        }
+      }
+    },
+    "DateFormat": {
+      "$id": "DateFormat",
+      "enum": ["static", "iso"]
+    },
+
+    "TimestampType": {
+      "$id": "TimestampType",
+      "enum": ["createdAt", "updatedAt"]
+    }
+  },
+
+  "unevaluatedProperties": false
+}
