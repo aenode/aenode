@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ViewModel",
+  "properties": {
+    "name": {
+      "$ref": "./../types/types.json#/$defs/Name"
+    },
+    "model": {
+      "$ref": "./../types/types.json#/$defs/Name"
+    },
+    "joins": {
+      "type": "array",
+      "items": {
+        "$ref": "./../types/types.json#/$defs/Name"
+      },
+      "uniqueItems": true
+    }
+  }
+}

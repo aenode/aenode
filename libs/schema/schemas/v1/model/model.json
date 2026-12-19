@@ -21,31 +21,66 @@
           "default": ["id"]
         },
         "uniques": {
-          "type": "object",
-          "description": "Unique groups",
-          "patternProperties": {
-            ".*": {
-              "type": "array",
-              "items": { "$ref": "./../types/types.json#/$defs/Name" },
-              "uniqueItems": true
-            }
-          }
+          "$ref": "#/$defs/IndexRecord"
         },
         "indexes": {
-          "type": "object",
-          "title": "Index Groups",
+          "$ref": "#/$defs/IndexRecord"
+        },
+        "references": {
+          "description": "Relation references such as for user model reference might be UserRole records of the relative user record",
           "patternProperties": {
             ".*": {
-              "type": "array",
-              "items": { "$ref": "./../types/types.json#/$defs/Name" },
-              "uniqueItems": true,
-              "unevaluatedProperties": false
+              "$ref": "#/$defs/RelationReference"
             }
           },
           "propertyNames": {
             "$ref": "./../types/types.json#/$defs/Name"
-          }
+          },
+          "unevaluatedProperties": false
+        },
+        "junctions": {
+          "patternProperties": {
+            ".*": {
+              "type": "array",
+              "items": {
+                "$ref": "./../types/types.json#/$defs/Name"
+              }
+            }
+          },
+          "propertyNames": {
+            "$ref": "./../types/types.json#/$defs/Name"
+          },
+          "unevaluatedProperties": false
         }
+      }
+    },
+    "IndexRecord": {
+      "$id": "IndexRecord",
+      "type": "object",
+      "patternProperties": {
+        ".*": {
+          "$ref": "#/$defs/IndexOption"
+        }
+      },
+      "propertyNames": {
+        "$ref": "./../types/types.json#/$defs/Name"
+      }
+    },
+    "IndexOption": {
+      "$id": "IndexOption",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "RelationReference": {
+      "$id": "RelationReference",
+      "properties": {
+        "model": {
+          "$ref": "./../types/types.json#/$defs/Name"
+        },
+        "isArray": { "type": "boolean" }
       }
     }
   }

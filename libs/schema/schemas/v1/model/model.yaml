@@ -11,3 +11,16 @@ indexes:
     - id
     - some
     - otherSome
+
+references:
+  userRole:
+    model: userRole
+    isArray: true
+    required: false
+
+junctions:
+  userRole:
+    - role
+
+  userPermission:
+    - permission

@@ -12,7 +12,10 @@
       "$id": "RelationOwnOptions",
       "properties": {
         "type": { "const": "relation" },
-        "modelName": {
+        "model": {
+          "$ref": "./../types/types.json#/$defs/Name"
+        },
+        "foreignKey": {
           "$ref": "./../types/types.json#/$defs/Name"
         },
         "onDelete": { "$ref": "#/$defs/RelationOnOption" },
