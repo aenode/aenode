@@ -13,7 +13,7 @@
   "$defs": {
     "RelationOptions": {
       "$id": "RelationOptions",
-      "oneOf": [
+      "allOf": [
         { "$ref": "./common.json" },
         {
           "oneOf": [
@@ -60,10 +60,10 @@
     },
 
     "RelationOptionsRecord": {
+      "$id": "RelationOptionsRecord",
       "patternProperties": {
         ".*": {
-          "$ref": "#/$defs/RelationOptions",
-          "required": ["type", "model"]
+          "$ref": "#/$defs/RelationOptions"
         }
       },
       "propertyNames": {

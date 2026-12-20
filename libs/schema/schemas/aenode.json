@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "Project",
+  "properties": {
+    "name": { "$ref": "./types/types.json#/$defs/Name" },
+    "description": { "type": "string" },
+
+    "models": {
+      "type": "array",
+      "items": {
+        "$ref": "./model/model.json#/$defs/Model"
+      }
+    },
+    "database": {
+      "$ref": "#/$defs/DatabaseOptions"
+    }
+  },
+
+  "$defs": {
+    "DatabaseEngine": {
+      "$id": "DatabaseEngine",
+      "enum": ["pg", "sqlite"]
+    },
+    "DatabaseOptions": {
+      "properties": {
+        "type": { "$ref": "#/$defs/DatabaseEngine" },
+        "url": { "type": "string" },
+        "apiKey": { "type": "string" },
+        "host": { "type": "string" },
+        "username": { "type": "string" },
+        "password": { "type": "string" },
+        "port": { "type": "string" }
+      }
+    }
+  }
+}

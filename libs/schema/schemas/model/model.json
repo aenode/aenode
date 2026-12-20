@@ -1,11 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$ref": "#/$defs/Model",
+
   "$defs": {
     "Model": {
       "$id": "Model",
       "properties": {
-        "name": { "$ref": "./../types/types.json#/$defs/Name" },
+        "name": {
+          "$ref": "./../types/types.json#/$defs/Name"
+        },
         "properties": {
           "$ref": "./../property/property.json#/$defs/PropertyOptionsRecord"
         },
@@ -14,6 +16,7 @@
         },
         "required": {
           "type": "array",
+
           "items": { "$ref": "./../types/types.json#/$defs/Name" },
           "uniqueItems": true,
           "default": ["id"]

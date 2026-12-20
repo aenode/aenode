@@ -1,8 +1,16 @@
-# yaml-language-server: $schema=./model.json
+# yaml-language-server: $schema=./model.json#/$defs/Model
 name: model
 properties:
   username:
     type: string
+
+relations:
+  userId:
+    type: relation
+    model: user
+    foreignKey: id
+    required: true
+    unique: true
 
 required:
   - id

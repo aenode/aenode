@@ -32,6 +32,9 @@ export type DateFormat = "static" | "iso";
 export type TimestampType = "createdAt" | "updatedAt";
 export type PropertyBufferOptions = PropertyCommonOptions & PropertyBufferOwnOptions;
 export type PropertyJsonOptions = PropertyCommonOptions & PropertyJsonOwnOptions;
+/**
+ * Json type
+ */
 export type Json =
   | string
   | number
@@ -43,23 +46,37 @@ export type Json =
   | Json[];
 export type PropertyObjectOptions = PropertyCommonOptions & PropertyObjectOwnOptions;
 /**
- * This interface was referenced by `undefined`'s JSON-Schema definition
+ * This interface was referenced by `RelationOptionsRecord`'s JSON-Schema definition
  * via the `patternProperty` ".*".
  */
-export type RelationOptions = PropertyCommonOptions | (RelationOwnOptions | RelationReference);
+export type RelationOptions = PropertyCommonOptions & (RelationOwnOptions | RelationReference);
 export type RelationOnOption = "Cascade" | "Set Null" | "No Actions" | "Restrict";
 /**
  * This interface was referenced by `IndexRecord`'s JSON-Schema definition
  * via the `patternProperty` ".*".
  */
 export type IndexOption = string[];
+export type DatabaseEngine = "pg" | "sqlite";
 
+export interface Project {
+  /**
+   * Model and property name
+   */
+  name?: string;
+  description?: string;
+  models?: Model[];
+  database?: DatabaseOptions;
+}
 export interface Model {
+  /**
+   * Model and property name
+   */
   name?: string;
   properties?: PropertyOptionsRecord;
-  relations?: {
-    [k: string]: RelationOptions;
-  };
+  relations?: RelationOptionsRecord;
+  /**
+   * Items: Model and property name
+   */
   required?: string[];
   uniques?: IndexRecord;
   indexes?: IndexRecord;
@@ -69,8 +86,10 @@ export interface PropertyOptionsRecord {
   [k: string]: PropertyOptions;
 }
 export interface PropertyCommonOptions {
+  /**
+   * Model and property name
+   */
   name?: string;
-  columnName?: string;
   isArray?: boolean;
   required?: boolean;
   unique?: boolean;
@@ -127,9 +146,18 @@ export interface PropertyObjectOwnOptions {
   objectName?: string;
   default?: Json[];
 }
+export interface RelationOptionsRecord {
+  [k: string]: RelationOptions;
+}
 export interface RelationOwnOptions {
   type: "relation";
+  /**
+   * Model and property name
+   */
   model: string;
+  /**
+   * Model and property name
+   */
   foreignKey?: string;
   onDelete?: RelationOnOption;
   onUpdate?: RelationOnOption;
@@ -137,6 +165,9 @@ export interface RelationOwnOptions {
 }
 export interface RelationReference {
   type: "reference";
+  /**
+   * Model and property name
+   */
   model: string;
   isArray?: boolean;
 }
@@ -147,6 +178,17 @@ export interface JunctionRecord {
   /**
    * This interface was referenced by `JunctionRecord`'s JSON-Schema definition
    * via the `patternProperty` ".*".
+   *
+   * Items: Model and property name
    */
   [k: string]: string[];
+}
+export interface DatabaseOptions {
+  type?: DatabaseEngine;
+  url?: string;
+  apiKey?: string;
+  host?: string;
+  username?: string;
+  password?: string;
+  port?: string;
 }

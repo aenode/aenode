@@ -4,21 +4,26 @@
   "$defs": {
     "Name": {
       "type": "string",
+      "description": "Model and property name",
       "pattern": "^[a-z]{1,}[a-zA-Z]{1,}$"
     },
     "Snake": {
       "type": "string",
+      "description": "Database table and column name",
       "pattern": "^[a-z_]{1,}$"
     },
     "Pascal": {
       "type": "string",
+      "description": "Class name",
       "pattern": "^[A-Z]{1,}[a-z_]{1,}$"
     },
     "Any": {
-      "$id": "Any"
+      "$id": "Any",
+      "description": "Any type"
     },
     "Json": {
       "$id": "Json",
+      "description": "Json type",
       "anyOf": [
         { "type": "string" },
         { "type": "number" },

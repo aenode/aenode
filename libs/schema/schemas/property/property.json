@@ -1,15 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "PropertyOptionsSchema",
-  "oneOf": [
-    { "$ref": "./string.json" },
-    { "$ref": "./number.json" },
-    { "$ref": "./boolean.json" },
-    { "$ref": "./date.json" },
-    { "$ref": "./buffer.json" },
-    { "$ref": "./json.json" },
-    { "$ref": "./object.json" }
-  ],
+  "oneOf": [{ "$ref": "#/$defs/PropertyOptions" }],
   "$defs": {
     "PropertyOptions": {
       "$id": "PropertyOptions",
