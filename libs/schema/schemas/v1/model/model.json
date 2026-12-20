@@ -1,18 +1,16 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "Model",
   "$ref": "#/$defs/Model",
   "$defs": {
     "Model": {
       "$id": "Model",
       "properties": {
         "name": { "$ref": "./../types/types.json#/$defs/Name" },
-        "tableName": {
-          "$ref": "./../types/types.json#/$defs/Snake",
-          "readOnly": true
-        },
         "properties": {
           "$ref": "./../property/property.json#/$defs/PropertyOptionsRecord"
+        },
+        "relations": {
+          "$ref": "./../property/relation.json#/$defs/RelationOptionsRecord"
         },
         "required": {
           "type": "array",
@@ -26,31 +24,8 @@
         "indexes": {
           "$ref": "#/$defs/IndexRecord"
         },
-        "references": {
-          "description": "Relation references such as for user model reference might be UserRole records of the relative user record",
-          "patternProperties": {
-            ".*": {
-              "$ref": "#/$defs/RelationReference"
-            }
-          },
-          "propertyNames": {
-            "$ref": "./../types/types.json#/$defs/Name"
-          },
-          "unevaluatedProperties": false
-        },
         "junctions": {
-          "patternProperties": {
-            ".*": {
-              "type": "array",
-              "items": {
-                "$ref": "./../types/types.json#/$defs/Name"
-              }
-            }
-          },
-          "propertyNames": {
-            "$ref": "./../types/types.json#/$defs/Name"
-          },
-          "unevaluatedProperties": false
+          "$ref": "#/$defs/JunctionRecord"
         }
       }
     },
@@ -82,6 +57,21 @@
         },
         "isArray": { "type": "boolean" }
       }
+    },
+    "JunctionRecord": {
+      "$id": "JunctionRecord",
+      "patternProperties": {
+        ".*": {
+          "type": "array",
+          "items": {
+            "$ref": "./../types/types.json#/$defs/Name"
+          }
+        }
+      },
+      "propertyNames": {
+        "$ref": "./../types/types.json#/$defs/Name"
+      },
+      "unevaluatedProperties": false
     }
   }
 }

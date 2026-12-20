@@ -1,13 +1,39 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "RelationOptions",
-  "allOf": [
+  "$id": "RelationOptionsSchema",
+  "oneOf": [
     { "$ref": "./common.json" },
     {
-      "$ref": "#/$defs/RelationOwnOptions"
+      "oneOf": [
+        { "$ref": "#/$defs/RelationOwnOptions" },
+        { "$ref": "#/$defs/RelationReference" }
+      ]
     }
   ],
   "$defs": {
+    "RelationOptions": {
+      "$id": "RelationOptions",
+      "oneOf": [
+        { "$ref": "./common.json" },
+        {
+          "oneOf": [
+            { "$ref": "#/$defs/RelationOwnOptions" },
+            { "$ref": "#/$defs/RelationReference" }
+          ]
+        }
+      ]
+    },
+    "RelationReference": {
+      "$id": "RelationReference",
+      "properties": {
+        "type": { "const": "reference" },
+        "model": {
+          "$ref": "./../types/types.json#/$defs/Name"
+        },
+        "isArray": { "type": "boolean" }
+      },
+      "required": ["type", "model"]
+    },
     "RelationOwnOptions": {
       "$id": "RelationOwnOptions",
       "properties": {
@@ -25,13 +51,34 @@
           "items": { "type": "integer" },
           "default": [1]
         }
-      }
+      },
+      "required": ["type", "model"]
     },
     "RelationOnOption": {
       "$id": "RelationOnOption",
       "enum": ["Cascade", "Set Null", "No Actions", "Restrict"]
+    },
+
+    "RelationOptionsRecord": {
+      "patternProperties": {
+        ".*": {
+          "$ref": "#/$defs/RelationOptions",
+          "required": ["type", "model"]
+        }
+      },
+      "propertyNames": {
+        "type": "string"
+      }
+    },
+    "RelationOptionsArray": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/RelationOptions",
+        "required": ["name", "type", "model"]
+      }
     }
   },
 
+  "required": ["type"],
   "unevaluatedProperties": false
 }

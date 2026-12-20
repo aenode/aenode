@@ -1,7 +1,15 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$ref": "#/$defs/PropertyOptions",
-
+  "$id": "PropertyOptionsSchema",
+  "oneOf": [
+    { "$ref": "./string.json" },
+    { "$ref": "./number.json" },
+    { "$ref": "./boolean.json" },
+    { "$ref": "./date.json" },
+    { "$ref": "./buffer.json" },
+    { "$ref": "./json.json" },
+    { "$ref": "./object.json" }
+  ],
   "$defs": {
     "PropertyOptions": {
       "$id": "PropertyOptions",
@@ -13,22 +21,24 @@
         { "$ref": "./buffer.json" },
         { "$ref": "./json.json" },
         { "$ref": "./object.json" }
-      ],
-      "required": ["type"]
+      ]
     },
     "PropertyOptionsRecord": {
+      "$id": "PropertyOptionsRecord",
       "patternProperties": {
-        "*": {
-          "$ref": "#/$defs/PropertyOptions",
-          "required": ["type"]
+        ".*": {
+          "$ref": "#/$defs/PropertyOptions"
         }
+      },
+      "propertyNames": {
+        "$ref": "./../types/types.json#/$defs/Name"
       }
     },
     "PropertyOptionsArray": {
+      "$id": "PropertyOptionsArray",
       "type": "array",
       "items": {
-        "$ref": "#/$defs/PropertyOptions",
-        "required": ["type", "name"]
+        "$ref": "#/$defs/PropertyOptions"
       }
     }
   },

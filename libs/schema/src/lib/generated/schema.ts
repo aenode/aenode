@@ -5,6 +5,10 @@
  * and run json-schema-to-typescript to regenerate this file.
  */
 
+/**
+ * This interface was referenced by `PropertyOptionsRecord`'s JSON-Schema definition
+ * via the `patternProperty` ".*".
+ */
 export type PropertyOptions =
   | PropertyStringOptions
   | PropertyNumberOptions
@@ -38,7 +42,32 @@ export type Json =
     }
   | Json[];
 export type PropertyObjectOptions = PropertyCommonOptions & PropertyObjectOwnOptions;
+/**
+ * This interface was referenced by `undefined`'s JSON-Schema definition
+ * via the `patternProperty` ".*".
+ */
+export type RelationOptions = PropertyCommonOptions | (RelationOwnOptions | RelationReference);
+export type RelationOnOption = "Cascade" | "Set Null" | "No Actions" | "Restrict";
+/**
+ * This interface was referenced by `IndexRecord`'s JSON-Schema definition
+ * via the `patternProperty` ".*".
+ */
+export type IndexOption = string[];
 
+export interface Model {
+  name?: string;
+  properties?: PropertyOptionsRecord;
+  relations?: {
+    [k: string]: RelationOptions;
+  };
+  required?: string[];
+  uniques?: IndexRecord;
+  indexes?: IndexRecord;
+  junctions?: JunctionRecord;
+}
+export interface PropertyOptionsRecord {
+  [k: string]: PropertyOptions;
+}
 export interface PropertyCommonOptions {
   name?: string;
   columnName?: string;
@@ -97,4 +126,27 @@ export interface PropertyObjectOwnOptions {
   type?: "object";
   objectName?: string;
   default?: Json[];
+}
+export interface RelationOwnOptions {
+  type: "relation";
+  model: string;
+  foreignKey?: string;
+  onDelete?: RelationOnOption;
+  onUpdate?: RelationOnOption;
+  default?: number[];
+}
+export interface RelationReference {
+  type: "reference";
+  model: string;
+  isArray?: boolean;
+}
+export interface IndexRecord {
+  [k: string]: IndexOption;
+}
+export interface JunctionRecord {
+  /**
+   * This interface was referenced by `JunctionRecord`'s JSON-Schema definition
+   * via the `patternProperty` ".*".
+   */
+  [k: string]: string[];
 }

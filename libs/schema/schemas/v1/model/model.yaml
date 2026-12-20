@@ -2,6 +2,7 @@
 name: model
 properties:
   username:
+    type: string
 
 required:
   - id
