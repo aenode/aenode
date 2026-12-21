@@ -1,0 +1,12 @@
+properties:
+  username:
+    type: string
+    format: email
+    required: true
+    unique: true
+
+  password:
+    type: string
+    format: password
+    required: true
+    unique: true

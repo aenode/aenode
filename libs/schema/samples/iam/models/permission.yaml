@@ -1,0 +1,6 @@
+properties:
+  name:
+    type: string
+    required: true
+    unique: true
+    citext: true

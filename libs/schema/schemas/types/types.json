@@ -4,7 +4,7 @@
   "$defs": {
     "Name": {
       "type": "string",
-      "description": "Model and property name",
+      "description": "Any name. ",
       "pattern": "^[a-z]{1,}[a-zA-Z]{1,}$"
     },
 

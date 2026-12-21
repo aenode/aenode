@@ -28,7 +28,8 @@
             { "$ref": "#/$defs/RelationReference" }
           ]
         }
-      ]
+      ],
+      "unevaluatedProperties": false
     },
     "RelationReference": {
       "$id": "RelationReference",
@@ -48,8 +49,17 @@
         "model": {
           "$ref": "./../types/types.json#/$defs/Name"
         },
-        "foreignKey": {
-          "$ref": "./../types/types.json#/$defs/Name"
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "./../types/types.json#/$defs/Name"
+          }
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "$ref": "./../types/types.json#/$defs/Name"
+          }
         },
         "onDelete": { "$ref": "#/$defs/RelationOnOption" },
         "onUpdate": { "$ref": "#/$defs/RelationOnOption" },

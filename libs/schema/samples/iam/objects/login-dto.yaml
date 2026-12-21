@@ -1,0 +1,11 @@
+description: Credentials used for login
+properties:
+  username:
+    type: string
+    required: true
+    format: email
+
+  password:
+    type: string
+    required: true
+    format: password

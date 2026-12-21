@@ -15,6 +15,7 @@
         "name": {
           "$ref": "./../types/types.json#/$defs/Name"
         },
+        "description": { "type": "string" },
         "properties": {
           "$ref": "./../property/property.json#/$defs/PropertyOptionsRecord"
         },
@@ -46,11 +47,10 @@
         },
         "indexes": {
           "$ref": "#/$defs/IndexRecord"
-        },
-        "junctions": {
-          "$ref": "#/$defs/JunctionRecord"
         }
-      }
+      },
+
+      "unevaluatedProperties": false
     },
     "IndexRecord": {
       "$id": "IndexRecord",
@@ -81,23 +81,34 @@
         "isArray": { "type": "boolean" }
       }
     },
-    "JunctionRecord": {
-      "$id": "JunctionRecord",
+    "RelationRecord": {
+      "$id": "RelationRecord",
+      "type": "object",
       "patternProperties": {
         ".*": {
-          "type": "array",
-          "items": {
-            "$ref": "./../types/types.json#/$defs/Name"
-          }
+          "properties": {
+            "model": {
+              "$ref": "./../types/types.json#/$defs/Name"
+            },
+            "reuqired": { "type": "boolean", "default": true },
+            "unique": { "type": "boolean", "default": true },
+            "onDelete": {
+              "$ref": "./../property/relation.json#/$defs/RelationOnOption"
+            },
+            "onUpdate": {
+              "$ref": "./../property/relation.json#/$defs/RelationOnOption"
+            }
+          },
+          "required": ["model"]
         }
       },
       "propertyNames": {
         "$ref": "./../types/types.json#/$defs/Name"
-      },
-      "unevaluatedProperties": false
+      }
     },
     "ModelRecord": {
       "$id": "ModelRecord",
+      "type": "object",
       "patternProperties": {
         ".*": {
           "$ref": "#/$defs/Model"
@@ -107,5 +118,6 @@
         "$ref": "./../types/types.json#/$defs/Name"
       }
     }
-  }
+  },
+  "unevaluatedProperties": false
 }

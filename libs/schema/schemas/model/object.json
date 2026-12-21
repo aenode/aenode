@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [{ "$ref": "#/$defs/ObjectModel" }],
+  "$defs": {
+    "NormalizedObjectModel": {
+      "$id": "NormalizedObjectModel",
+      "allOf": [
+        { "$ref": "#/$defs/ObjectModel" },
+        { "$ref": "./../types/types.json#/$defs/NameObject" }
+      ]
+    },
+    "ObjectModel": {
+      "$id": "ObjectModel",
+      "properties": {
+        "name": {
+          "$ref": "./../types/types.json#/$defs/Name"
+        },
+        "description": { "type": "string" },
+        "properties": {
+          "$ref": "./../property/property.json#/$defs/PropertyOptionsRecord"
+        },
+
+        "__properties": {
+          "type": "array",
+          "items": {
+            "$ref": "./../property/property.json#/$defs/NormalizedPropertyOptions"
+          }
+        },
+        "required": {
+          "type": "array",
+
+          "items": { "$ref": "./../types/types.json#/$defs/Name" },
+          "uniqueItems": true,
+          "default": ["id"]
+        }
+      }
+    },
+    "IndexRecord": {
+      "$id": "IndexRecord",
+      "type": "object",
+      "patternProperties": {
+        ".*": {
+          "$ref": "#/$defs/IndexOption"
+        }
+      },
+      "propertyNames": {
+        "$ref": "./../types/types.json#/$defs/Name"
+      }
+    },
+    "IndexOption": {
+      "$id": "IndexOption",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "RelationReference": {
+      "$id": "RelationReference",
+      "properties": {
+        "model": {
+          "$ref": "./../types/types.json#/$defs/Name"
+        },
+        "isArray": { "type": "boolean" }
+      }
+    },
+    "JunctionRecord": {
+      "$id": "JunctionRecord",
+      "patternProperties": {
+        ".*": {
+          "type": "array",
+          "items": {
+            "$ref": "./../types/types.json#/$defs/Name"
+          }
+        }
+      },
+      "propertyNames": {
+        "$ref": "./../types/types.json#/$defs/Name"
+      },
+      "unevaluatedProperties": false
+    },
+    "ObjectModelRecord": {
+      "$id": "ObjectModelRecord",
+      "patternProperties": {
+        ".*": {
+          "$ref": "#/$defs/ObjectModel"
+        }
+      },
+      "propertyNames": {
+        "$ref": "./../types/types.json#/$defs/Name"
+      }
+    }
+  },
+  "unevaluatedProperties": false
+}

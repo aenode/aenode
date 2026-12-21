@@ -1,0 +1,10 @@
+description: Login with one time password
+properties:
+  username:
+    type: string
+    required: true
+    format: email
+
+  otp:
+    type: string
+    required: true

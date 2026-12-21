@@ -1,0 +1,24 @@
+properties:
+  userAgent:
+    type: string
+    description: Client application type, such as chrome, firefox, desktop, mobile
+
+  deviceUUID:
+    type: string
+    format: uuid7
+    generated: uuid7
+
+  ipAddress:
+    type: string
+
+relations:
+  ownerId:
+    type: relation
+    required: true
+    readonly: true
+    model: user
+    fields:
+      - ownerId
+    references:
+      - id
+    onDelete: Cascade

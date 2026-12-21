@@ -1,0 +1,5 @@
+description: Enable 2FA
+properties:
+  otp:
+    type: string
+    required: true

@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "Project",
+  "properties": {
+    "name": { "$ref": "./types/types.json#/$defs/Name" },
+    "description": { "type": "string" },
+    "models": {
+      "$ref": "./model/model.json#/$defs/ModelRecord"
+    },
+    "enums": {
+      "$ref": "./model/enum.json#/$defs/EnumModelRecord"
+    },
+    "objects": {
+      "$ref": "./model/object.json#/$defs/ObjectModelRecord"
+    },
+    "__models": {
+      "type": "array",
+      "items": {
+        "$ref": "./model/model.json#/$defs/NormalizedModel"
+      }
+    },
+    "__enums": {
+      "type": "array",
+      "items": {
+        "$ref": "./model/enum.json#/$defs/NormalizedEnumModel"
+      }
+    },
+    "__objects": {
+      "type": "array",
+      "items": {
+        "$ref": "./model/object.json#/$defs/NormalizedObjectModel"
+      }
+    },
+    "database": {
+      "$ref": "#/$defs/DatabaseOptions"
+    }
+  },
+
+  "$defs": {
+    "DatabaseEngine": {
+      "$id": "DatabaseEngine",
+      "enum": ["postgres", "sqlite"]
+    },
+    "DatabaseOptions": {
+      "$id": "DatabaseOptions",
+      "oneOf": [
+        { "$ref": "#/$defs/SqliteDatabaseOptions" },
+        { "$ref": "#/$defs/PostgresDatabaseOptions" }
+      ]
+    },
+    "SqliteDatabaseOptions": {
+      "$id": "SqliteDatabaseOptions",
+      "properties": {
+        "type": { "const": "sqlite" },
+        "database": {
+          "type": "string",
+          "default": "./aenode.sqlite",
+          "description": "SQLite database file path"
+        }
+      },
+      "additionalProperties": false
+    },
+    "PostgresDatabaseOptions": {
+      "$id": "PostgresDatabaseOptions",
+      "properties": {
+        "type": { "const": "postgres" },
+        "name": {
+          "$ref": "./types/types.json#/$defs/Name",
+          "description": "Database name",
+          "default": "aenode"
+        },
+        "schema": { "type": "string", "default": "aenode" },
+        "username": { "type": "string", "default": "aenode" },
+        "password": { "type": "string", "default": "!Password123." },
+        "apiKey": { "type": "string" },
+        "host": { "type": "string", "default": "localhost" },
+        "url": {
+          "type": "string",
+          "format": "url",
+          "default": "postgres://aenode:password@localhost:5432/aenode?schema=aenode"
+        },
+        "port": { "type": "integer", "minimum": 1, "default": 5432 }
+      },
+      "additionalProperties": false
+    }
+  }
+}

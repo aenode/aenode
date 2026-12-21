@@ -72,6 +72,7 @@
   "yaml.schemas": {
     "libs/schema/schemas/project.schema.json": [
       "**/*.project.{yaml,yml}",
+      "**/aenode.config.{yaml,yml}",
       "**/project/project.{yaml,yml}",
       "**/aenode.{yaml,yml}"
     ],
@@ -79,17 +80,17 @@
       "**/models/*.{yaml,yml}",
       "**/*.model.{yaml,yml}"
     ],
+    "libs/schema/schemas/model/object.json": [
+      "**/objects/*.{yaml,yml}",
+      "**/*.object.{yaml,yml}"
+    ],
     "libs/schema/schemas/model/enum.json": [
       "**/enums/*.{yaml,yml}",
       "**/*.enum.{yaml,yml}"
     ],
-    "libs/schema/schemas/model/junction.json": [
-      "**/junctions/*.{yaml,yml}",
-      "**/*.junction.{yaml,yml}"
-    ],
-    "libs/schema/schemas/model/field.json": [
-      "**/fields/*.{yaml,yml}",
-      "**/*.field.{yaml,yml}"
+    "libs/schema/schemas/property/property.json": [
+      "**/properties/*.{yaml,yml}",
+      "**/*.property.{yaml,yml}"
     ]
   },
   "[sql]": {

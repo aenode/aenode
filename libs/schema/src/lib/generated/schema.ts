@@ -60,7 +60,8 @@ export type NormalizedRelationOptions = RelationOptions & NameObject;
 export type IndexOption = string[];
 export type NormalizedModel = Model & NameObject;
 export type NormalizedEnumModel = NameObject & EnumModel;
-export type DatabaseEngine = "pg" | "sqlite";
+export type NormalizedObjectModel = ObjectModel & NameObject;
+export type DatabaseOptions = SqliteDatabaseOptions | PostgresDatabaseOptions;
 
 export interface Project {
   /**
@@ -70,8 +71,10 @@ export interface Project {
   description?: string;
   models?: ModelRecord;
   enums?: EnumModelRecord;
+  objects?: ObjectModelRecord;
   __models?: NormalizedModel[];
   __enums?: NormalizedEnumModel[];
+  __objects?: NormalizedObjectModel[];
   database?: DatabaseOptions;
 }
 export interface ModelRecord {
@@ -226,12 +229,43 @@ export interface EnumModel {
    */
   values: string[];
 }
-export interface DatabaseOptions {
-  type?: DatabaseEngine;
-  url?: string;
-  apiKey?: string;
-  host?: string;
+export interface ObjectModelRecord {
+  [k: string]: ObjectModel;
+}
+/**
+ * This interface was referenced by `ObjectModelRecord`'s JSON-Schema definition
+ * via the `patternProperty` ".*".
+ */
+export interface ObjectModel {
+  /**
+   * Model and property name
+   */
+  name?: string;
+  properties?: PropertyOptionsRecord;
+  __properties?: NormalizedPropertyOptions[];
+  /**
+   * Items: Model and property name
+   */
+  required?: string[];
+}
+export interface SqliteDatabaseOptions {
+  type?: "sqlite";
+  /**
+   * SQLite database file path
+   */
+  database?: string;
+}
+export interface PostgresDatabaseOptions {
+  type?: "postgres";
+  /**
+   * Model and property name
+   */
+  name?: string;
+  schema?: string;
   username?: string;
   password?: string;
-  port?: string;
+  apiKey?: string;
+  host?: string;
+  url?: string;
+  port?: number;
 }
