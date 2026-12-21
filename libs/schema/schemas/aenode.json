@@ -4,11 +4,22 @@
   "properties": {
     "name": { "$ref": "./types/types.json#/$defs/Name" },
     "description": { "type": "string" },
-
     "models": {
+      "$ref": "./model/model.json#/$defs/ModelRecord"
+    },
+    "enums": {
+      "$ref": "./model/enum.json#/$defs/EnumModelRecord"
+    },
+    "__models": {
       "type": "array",
       "items": {
-        "$ref": "./model/model.json#/$defs/Model"
+        "$ref": "./model/model.json#/$defs/NormalizedModel"
+      }
+    },
+    "__enums": {
+      "type": "array",
+      "items": {
+        "$ref": "./model/enum.json#/$defs/NormalizedEnumModel"
       }
     },
     "database": {
@@ -22,6 +33,7 @@
       "enum": ["pg", "sqlite"]
     },
     "DatabaseOptions": {
+      "$id": "DatabaseOptions",
       "properties": {
         "type": { "$ref": "#/$defs/DatabaseEngine" },
         "url": { "type": "string" },

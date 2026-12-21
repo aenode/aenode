@@ -7,6 +7,16 @@
       "description": "Model and property name",
       "pattern": "^[a-z]{1,}[a-zA-Z]{1,}$"
     },
+
+    "NameObject": {
+      "$id": "NameObject",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/Name"
+        }
+      },
+      "required": ["name"]
+    },
     "Snake": {
       "type": "string",
       "description": "Database table and column name",

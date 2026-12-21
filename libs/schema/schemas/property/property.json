@@ -2,6 +2,13 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "oneOf": [{ "$ref": "#/$defs/PropertyOptions" }],
   "$defs": {
+    "NormalizedPropertyOptions": {
+      "$id": "NormalizedPropertyOptions",
+      "allOf": [
+        { "$ref": "#/$defs/PropertyOptions" },
+        { "$ref": "./../types/types.json#/$defs/NameObject" }
+      ]
+    },
     "PropertyOptions": {
       "$id": "PropertyOptions",
       "oneOf": [

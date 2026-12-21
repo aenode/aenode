@@ -51,11 +51,15 @@ export type PropertyObjectOptions = PropertyCommonOptions & PropertyObjectOwnOpt
  */
 export type RelationOptions = PropertyCommonOptions & (RelationOwnOptions | RelationReference);
 export type RelationOnOption = "Cascade" | "Set Null" | "No Actions" | "Restrict";
+export type NormalizedPropertyOptions = PropertyOptions & NameObject;
+export type NormalizedRelationOptions = RelationOptions & NameObject;
 /**
  * This interface was referenced by `IndexRecord`'s JSON-Schema definition
  * via the `patternProperty` ".*".
  */
 export type IndexOption = string[];
+export type NormalizedModel = Model & NameObject;
+export type NormalizedEnumModel = NameObject & EnumModel;
 export type DatabaseEngine = "pg" | "sqlite";
 
 export interface Project {
@@ -64,9 +68,19 @@ export interface Project {
    */
   name?: string;
   description?: string;
-  models?: Model[];
+  models?: ModelRecord;
+  enums?: EnumModelRecord;
+  __models?: NormalizedModel[];
+  __enums?: NormalizedEnumModel[];
   database?: DatabaseOptions;
 }
+export interface ModelRecord {
+  [k: string]: Model;
+}
+/**
+ * This interface was referenced by `ModelRecord`'s JSON-Schema definition
+ * via the `patternProperty` ".*".
+ */
 export interface Model {
   /**
    * Model and property name
@@ -74,6 +88,8 @@ export interface Model {
   name?: string;
   properties?: PropertyOptionsRecord;
   relations?: RelationOptionsRecord;
+  __properties?: NormalizedPropertyOptions[];
+  __relations?: NormalizedRelationOptions[];
   /**
    * Items: Model and property name
    */
@@ -109,6 +125,8 @@ export interface PropertyStringOwnOptions {
   type?: "string";
   minLength?: number;
   maxLength?: number;
+  isIn?: string[];
+  isNotIn?: string[];
   format?: StringFormat;
   citext?: boolean;
   default?: string[];
@@ -119,6 +137,8 @@ export interface PropertyNumberOwnOptions {
   min?: number;
   max?: number;
   format?: NumberFormat;
+  isIn?: number[];
+  isNotIn?: number[];
   default?: number[];
 }
 export interface PropertyBooleanOwnOptions {
@@ -171,6 +191,12 @@ export interface RelationReference {
   model: string;
   isArray?: boolean;
 }
+export interface NameObject {
+  /**
+   * Model and property name
+   */
+  name: string;
+}
 export interface IndexRecord {
   [k: string]: IndexOption;
 }
@@ -182,6 +208,23 @@ export interface JunctionRecord {
    * Items: Model and property name
    */
   [k: string]: string[];
+}
+export interface EnumModelRecord {
+  [k: string]: EnumModel;
+}
+/**
+ * This interface was referenced by `EnumModelRecord`'s JSON-Schema definition
+ * via the `patternProperty` ".*".
+ */
+export interface EnumModel {
+  /**
+   * Model and property name
+   */
+  name?: string;
+  /**
+   * Items: Model and property name
+   */
+  values: string[];
 }
 export interface DatabaseOptions {
   type?: DatabaseEngine;

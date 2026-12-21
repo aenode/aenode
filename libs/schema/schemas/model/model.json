@@ -1,7 +1,14 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-
+  "oneOf": [{ "$ref": "#/$defs/Model" }],
   "$defs": {
+    "NormalizedModel": {
+      "$id": "NormalizedModel",
+      "allOf": [
+        { "$ref": "#/$defs/Model" },
+        { "$ref": "./../types/types.json#/$defs/NameObject" }
+      ]
+    },
     "Model": {
       "$id": "Model",
       "properties": {
@@ -11,8 +18,21 @@
         "properties": {
           "$ref": "./../property/property.json#/$defs/PropertyOptionsRecord"
         },
+
         "relations": {
           "$ref": "./../property/relation.json#/$defs/RelationOptionsRecord"
+        },
+        "__properties": {
+          "type": "array",
+          "items": {
+            "$ref": "./../property/property.json#/$defs/NormalizedPropertyOptions"
+          }
+        },
+        "__relations": {
+          "type": "array",
+          "items": {
+            "$ref": "./../property/relation.json#/$defs/NormalizedRelationOptions"
+          }
         },
         "required": {
           "type": "array",
@@ -75,6 +95,17 @@
         "$ref": "./../types/types.json#/$defs/Name"
       },
       "unevaluatedProperties": false
+    },
+    "ModelRecord": {
+      "$id": "ModelRecord",
+      "patternProperties": {
+        ".*": {
+          "$ref": "#/$defs/Model"
+        }
+      },
+      "propertyNames": {
+        "$ref": "./../types/types.json#/$defs/Name"
+      }
     }
   }
 }

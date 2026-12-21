@@ -11,6 +11,13 @@
     }
   ],
   "$defs": {
+    "NormalizedRelationOptions": {
+      "$id": "NormalizedRelationOptions",
+      "allOf": [
+        { "$ref": "#/$defs/RelationOptions" },
+        { "$ref": "./../types/types.json#/$defs/NameObject" }
+      ]
+    },
     "RelationOptions": {
       "$id": "RelationOptions",
       "allOf": [

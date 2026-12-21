@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [{ "$ref": "#/$defs/EnumModel" }],
+  "$defs": {
+    "NormalizedEnumModel": {
+      "$id": "NormalizedEnumModel",
+      "allOf": [
+        { "$ref": "./../types/types.json#/$defs/NameObject" },
+        { "$ref": "#/$defs/EnumModel" }
+      ]
+    },
+    "EnumModel": {
+      "properties": {
+        "name": {
+          "$ref": "./../types/types.json#/$defs/Name"
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "$ref": "./../types/types.json#/$defs/Name"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": ["values"]
+    },
+
+    "EnumModelRecord": {
+      "$id": "EnumModelRecord",
+      "patternProperties": {
+        ".*": {
+          "$ref": "#/$defs/EnumModel"
+        }
+      },
+      "propertyNames": {
+        "$ref": "./../types/types.json#/$defs/Name"
+      }
+    }
+  }
+}
