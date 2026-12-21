@@ -11,7 +11,8 @@
       "properties": {
         "type": { "const": "json" },
         "default": { "$ref": "./../types/types.json#/$defs/Json" }
-      }
+      },
+      "required": ["type"]
     }
   },
   "unevaluatedProperties": false

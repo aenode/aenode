@@ -15,7 +15,13 @@
       "$id": "NormalizedRelationOptions",
       "allOf": [
         { "$ref": "#/$defs/RelationOptions" },
-        { "$ref": "./../types/types.json#/$defs/NameObject" }
+        { "$ref": "./../types/types.json#/$defs/NameObject" },
+        {
+          "properties": {
+            "relationName": { "type": "string" }
+          },
+          "required": ["relationName"]
+        }
       ]
     },
     "RelationOptions": {
@@ -46,6 +52,9 @@
       "$id": "RelationOwnOptions",
       "properties": {
         "type": { "const": "relation" },
+        "relationName": {
+          "$ref": "./../types/types.json#/$defs/Name"
+        },
         "model": {
           "$ref": "./../types/types.json#/$defs/Name"
         },
@@ -69,7 +78,7 @@
           "default": [1]
         }
       },
-      "required": ["type", "model"]
+      "required": ["type", "model", "fields", "references"]
     },
     "RelationOnOption": {
       "$id": "RelationOnOption",

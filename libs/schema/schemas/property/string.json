@@ -20,7 +20,8 @@
         "citext": { "type": "boolean", "default": true },
         "default": { "type": "array", "items": { "type": "string" } },
         "generated": { "$ref": "#/$defs/StringGenerated" }
-      }
+      },
+      "required": ["type"]
     },
     "StringFormat": {
       "$id": "StringFormat",

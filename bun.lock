@@ -178,9 +178,12 @@
       "name": "@aenode/schema",
       "version": "0.0.1",
       "dependencies": {
+        "@aenode/codify": "workspace:*",
+        "@aenode/names": "workspace:*",
         "@swc/helpers": "~0.5.18",
       },
       "devDependencies": {
+        "@aenode/schema": "workspace:*",
         "json-schema-to-typescript": "^16.0.0",
       },
     },

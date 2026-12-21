@@ -3,6 +3,7 @@
   "$id": "PropertyCommonOptions",
   "properties": {
     "name": { "$ref": "./../types/types.json#/$defs/Name" },
+    "columnName": { "$ref": "./../types/types.json#/$defs/Snake" },
     "description": { "type": "string" },
     "isArray": { "type": "boolean", "default": true },
     "required": { "type": "boolean", "default": true },

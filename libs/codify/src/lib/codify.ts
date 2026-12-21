@@ -5,7 +5,7 @@ export function isPlainObject(value: unknown): value is object {
   return false;
 }
 
-export function codify(value: unknown, delimeter = "'"): string {
+export function codify(value: unknown, delimeter = `"`): string {
   switch (typeof value) {
     case 'undefined': {
       return 'undefined';

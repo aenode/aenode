@@ -27,10 +27,18 @@
   "exports": {
     "./package.json": "./package.json",
     ".": {
-      "@aenode/source": "./src/index.ts",
+      "@aenode/source": "./dist/index.js",
+      "bun": "./dist/index.js",
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "default": "./dist/index.js"
+    },
+    "./prisma": {
+      "@aenode/source": "./dist/lib/printers/prisma/index.js",
+      "bun": "./dist/lib/printers/prisma/index.js",
+      "types": "./dist/lib/printers/prisma/index.d.ts",
+      "import": "./dist/lib/printers/prisma/index.js",
+      "default": "./dist/lib/printers/prisma/index.js"
     }
   },
   "files": [
@@ -42,7 +50,7 @@
   "nx": {
     "sourceRoot": "libs/schema/src",
     "tags": [
-      "shared:lib"
+      "node:lib"
     ],
     "targets": {
       "build": {
@@ -63,9 +71,12 @@
     }
   },
   "dependencies": {
+    "@aenode/codify": "workspace:*",
+    "@aenode/names": "workspace:*",
     "@swc/helpers": "~0.5.18"
   },
   "devDependencies": {
+    "@aenode/schema": "workspace:*",
     "json-schema-to-typescript": "^16.0.0"
   }
 }

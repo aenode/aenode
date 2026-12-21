@@ -1,0 +1,8 @@
+description: Login response dto
+properties:
+  token:
+    type: string
+
+  deviceUUID:
+    type: string
+

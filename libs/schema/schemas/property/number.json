@@ -18,7 +18,8 @@
         "isIn": { "type": "array", "items": { "type": "number" } },
         "isNotIn": { "type": "array", "items": { "type": "number" } },
         "default": { "type": "array", "items": { "type": "number" } }
-      }
+      },
+      "required": ["type"]
     },
     "NumberFormat": {
       "$id": "NumberFormat",

@@ -22,7 +22,8 @@
           "items": { "type": "string" },
           "default": ["12-12-2026 12:12 PM"]
         }
-      }
+      },
+      "required": ["type"]
     },
     "DateFormat": {
       "$id": "DateFormat",

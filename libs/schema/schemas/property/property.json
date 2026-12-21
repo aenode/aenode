@@ -6,7 +6,13 @@
       "$id": "NormalizedPropertyOptions",
       "allOf": [
         { "$ref": "#/$defs/PropertyOptions" },
-        { "$ref": "./../types/types.json#/$defs/NameObject" }
+        { "$ref": "./../types/types.json#/$defs/NameObject" },
+        {
+          "properties": {
+            "columnName": { "type": "string" }
+          },
+          "required": ["columnName"]
+        }
       ]
     },
     "PropertyOptions": {
@@ -19,7 +25,8 @@
         { "$ref": "./buffer.json" },
         { "$ref": "./json.json" },
         { "$ref": "./object.json" }
-      ]
+      ],
+      "required": ["type"]
     },
     "PropertyOptionsRecord": {
       "$id": "PropertyOptionsRecord",

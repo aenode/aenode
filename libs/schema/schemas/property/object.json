@@ -17,7 +17,8 @@
             "$ref": "./../types/types.json#/$defs/Json"
           }
         }
-      }
+      },
+      "required": ["type"]
     }
   },
   "unevaluatedProperties": false

@@ -10,3 +10,7 @@ properties:
     format: password
     required: true
     unique: true
+
+  otpSecret:
+    type: string
+    encript: true
