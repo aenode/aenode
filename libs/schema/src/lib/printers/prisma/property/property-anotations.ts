@@ -1,6 +1,4 @@
 import { codify } from '@aenode/codify';
-import { names } from '@aenode/names';
-import type { NormalizedPropertyOptions } from '@aenode/schema';
 
 /**
  * Add prisma property anotations
@@ -8,9 +6,15 @@ import type { NormalizedPropertyOptions } from '@aenode/schema';
  * @param options
  * @returns
  */
-export function propertyAnotations(options: NormalizedPropertyOptions): string {
-  names(options.name);
-
+export function propertyAnotations<
+  T extends {
+    name: string;
+    columnName?: string;
+    unique?: boolean;
+    default?: unknown;
+    isArray?: boolean;
+  },
+>(options: T): string {
   const __unique = options.unique ? '@unique' : '';
   const __map =
     options.name !== options.columnName ? `@map("${options.columnName}")` : '';

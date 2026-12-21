@@ -15,6 +15,9 @@
         "name": {
           "$ref": "./../types/types.json#/$defs/Name"
         },
+        "tableName": {
+          "$ref": "./../types/types.json#/$defs/Snake"
+        },
         "description": { "type": "string" },
         "properties": {
           "$ref": "./../property/property.json#/$defs/PropertyOptionsRecord"

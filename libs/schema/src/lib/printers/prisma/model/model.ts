@@ -38,6 +38,9 @@ export function model(
   model: Readonly<NormalizedModel>,
   properties: string,
 ): string {
+
+
+  
   return [
     `model ${model.name} {`,
     commonModelProperties(),
@@ -46,6 +49,7 @@ export function model(
     '\n',
     modelUniqueAnotations(model),
     modelIndexAnotations(model),
+    `  @@map("${model.tableName}")`,
     '}',
   ]
     .filter((e) => e)

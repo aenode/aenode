@@ -5,6 +5,7 @@
  * and run json-schema-to-typescript to regenerate this file.
  */
 
+export type ProjectSchema = Project;
 /**
  * This interface was referenced by `PropertyOptionsRecord`'s JSON-Schema definition
  * via the `patternProperty` ".*".
@@ -64,10 +65,10 @@ export type NormalizedRelationOptions = RelationOptions &
  * via the `patternProperty` ".*".
  */
 export type IndexOption = string[];
+export type DatabaseOptions = SqliteDatabaseOptions | PostgresDatabaseOptions;
 export type NormalizedModel = Model & NameObject;
 export type NormalizedEnumModel = NameObject & EnumModel;
 export type NormalizedObjectModel = ObjectModel & NameObject;
-export type DatabaseOptions = SqliteDatabaseOptions | PostgresDatabaseOptions;
 
 export interface Project {
   /**
@@ -78,10 +79,8 @@ export interface Project {
   models?: ModelRecord;
   enums?: EnumModelRecord;
   objects?: ObjectModelRecord;
-  __models?: NormalizedModel[];
-  __enums?: NormalizedEnumModel[];
-  __objects?: NormalizedObjectModel[];
   database?: DatabaseOptions;
+  __normalized__?: NormalizedProject;
 }
 export interface ModelRecord {
   [k: string]: Model;
@@ -95,6 +94,10 @@ export interface Model {
    * Any name.
    */
   name?: string;
+  /**
+   * Database table and column name
+   */
+  tableName?: string;
   description?: string;
   properties?: PropertyOptionsRecord;
   relations?: RelationOptionsRecord;
@@ -279,4 +282,15 @@ export interface PostgresDatabaseOptions {
   host?: string;
   url?: string;
   port?: number;
+}
+export interface NormalizedProject {
+  /**
+   * Any name.
+   */
+  name?: string;
+  description?: string;
+  models?: NormalizedModel[];
+  enums?: NormalizedEnumModel[];
+  objects?: NormalizedObjectModel[];
+  database?: DatabaseOptions;
 }

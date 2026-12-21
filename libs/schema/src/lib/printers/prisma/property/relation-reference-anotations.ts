@@ -1,6 +1,8 @@
 import type { NormalizedRelationOptions } from '@aenode/schema';
 
-export function relationAnotations(options: NormalizedRelationOptions): string {
+export function relationReferenceAnotations(
+  options: NormalizedRelationOptions,
+): string {
   const rel = (content: string) => `@relation(${content})`;
 
   if (options.type === 'relation') {

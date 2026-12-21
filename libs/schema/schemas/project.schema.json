@@ -1,42 +1,63 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "Project",
-  "properties": {
-    "name": { "$ref": "./types/types.json#/$defs/Name" },
-    "description": { "type": "string" },
-    "models": {
-      "$ref": "./model/model.json#/$defs/ModelRecord"
-    },
-    "enums": {
-      "$ref": "./model/enum.json#/$defs/EnumModelRecord"
-    },
-    "objects": {
-      "$ref": "./model/object.json#/$defs/ObjectModelRecord"
-    },
-    "__models": {
-      "type": "array",
-      "items": {
-        "$ref": "./model/model.json#/$defs/NormalizedModel"
-      }
-    },
-    "__enums": {
-      "type": "array",
-      "items": {
-        "$ref": "./model/enum.json#/$defs/NormalizedEnumModel"
-      }
-    },
-    "__objects": {
-      "type": "array",
-      "items": {
-        "$ref": "./model/object.json#/$defs/NormalizedObjectModel"
-      }
-    },
-    "database": {
-      "$ref": "#/$defs/DatabaseOptions"
+  "oneOf": [
+    {
+      "$ref": "#/$defs/Project"
     }
-  },
-
+  ],
   "$defs": {
+    "NormalizedProject": {
+      "$id": "NormalizedProject",
+      "properties": {
+        "name": { "$ref": "./types/types.json#/$defs/Name" },
+        "description": { "type": "string" },
+        "models": {
+          "type": "array",
+          "items": {
+            "$ref": "./model/model.json#/$defs/NormalizedModel"
+          }
+        },
+        "enums": {
+          "type": "array",
+          "items": {
+            "$ref": "./model/enum.json#/$defs/NormalizedEnumModel"
+          }
+        },
+        "objects": {
+          "type": "array",
+          "items": {
+            "$ref": "./model/object.json#/$defs/NormalizedObjectModel"
+          }
+        },
+        "database": {
+          "$ref": "#/$defs/DatabaseOptions"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Project": {
+      "$id": "Project",
+      "properties": {
+        "name": { "$ref": "./types/types.json#/$defs/Name" },
+        "description": { "type": "string" },
+        "models": {
+          "$ref": "./model/model.json#/$defs/ModelRecord"
+        },
+        "enums": {
+          "$ref": "./model/enum.json#/$defs/EnumModelRecord"
+        },
+        "objects": {
+          "$ref": "./model/object.json#/$defs/ObjectModelRecord"
+        },
+        "database": {
+          "$ref": "#/$defs/DatabaseOptions"
+        },
+        "__normalized__": {
+          "$ref": "#/$defs/NormalizedProject"
+        }
+      },
+      "additionalProperties": false
+    },
     "DatabaseEngine": {
       "$id": "DatabaseEngine",
       "enum": ["postgres", "sqlite"]
