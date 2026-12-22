@@ -5,7 +5,7 @@ function common(): string {
     `  id Int @id @default(autoincrement()) @unique`,
     ``,
     `  createdAt DateTime @default(now())`,
-    `  updatedAt DateTime @updatedAt @default(autoincrement()) @unique @map("updated_at")`,
+    `  updatedAt DateTime @updatedAt @map("updated_at")`,
   ].join('\n');
 }
 
@@ -37,6 +37,10 @@ export function model(
   model: Readonly<NormalizedModel>,
   properties: string,
 ): string {
+  properties = properties
+    .split('\n')
+    .map((e) => `  ${e}`)
+    .join('\n');
   return [
     `model ${model.name} {`,
     common(),

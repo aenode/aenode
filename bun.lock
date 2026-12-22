@@ -325,6 +325,7 @@
       "dependencies": {
         "@aenode/fs": "workspace:*",
         "@aenode/printers": "workspace:*",
+        "@aenode/schema": "workspace:*",
         "@swc/helpers": "~0.5.18",
         "commander": "^15.1.0",
       },

@@ -1,4 +1,4 @@
-fields:
+properties:
   name:
     type: string
     format: short

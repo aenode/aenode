@@ -25,7 +25,16 @@
     },
     "StringFormat": {
       "$id": "StringFormat",
-      "enum": ["email", "password", "phone", "uuid", "uuid4", "uuid7"]
+      "enum": [
+        "email",
+        "password",
+        "phone",
+        "uuid",
+        "uuid4",
+        "uuid7",
+        "short",
+        "long"
+      ]
     },
     "StringGenerated": {
       "$id": "StringGenerated",

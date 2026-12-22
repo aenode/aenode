@@ -1,0 +1,21 @@
+properties:
+  name:
+    type: string
+    unique: true
+  barcode:
+    type: string
+    unique: true
+
+  cost:
+    type: number
+    format: integer
+
+  price:
+    type: number
+    format: integer
+
+required:
+  - name
+  - barcode
+  - cost
+  - price

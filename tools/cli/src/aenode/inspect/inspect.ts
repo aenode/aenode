@@ -1,8 +1,13 @@
 import { readYamlFile } from '@aenode/fs';
-import { normalizeModel } from '@aenode/printers/common';
-import { prismaJunctionModel, prismaModel } from '@aenode/printers/prisma';
-import { filterCreateDtoFields, printDtoClass } from '@aenode/printers/ts';
 import type { Model } from '@aenode/schema';
+import {
+  model,
+  normalizeModel,
+  property,
+  propertyAnotations,
+  relation,
+  relationReference,
+} from '@aenode/schema/prisma';
 import type { Command } from 'commander';
 import { join } from 'node:path';
 import { modelsRoot } from '../common/common.js';
@@ -15,25 +20,31 @@ export function inspect(program: Command) {
     .action(async ({ modelName }) => {
       const modelFilePath = join(modelsRoot(), `${modelName}.yaml`);
 
-      let model = await readYamlFile<Model>(modelFilePath);
-      model = normalizeModel(modelName, model);
-      console.log(model);
+      const modelContent = await readYamlFile<Model>(modelFilePath);
+      const modelData = normalizeModel(modelName, modelContent);
 
+      console.log(modelData);
       {
-        const result = prismaModel(model, '');
-        console.log('Prisma Model');
+        const result = model(
+          modelData,
+          [
+            modelData.__properties
+              ?.map((m) => property(m, propertyAnotations(m)))
+              .join('\n'),
+            ``,
+            '',
+            modelData.__relations
+              ?.map((m) => {
+                if (m.type === 'relation') {
+                  return relation(m);
+                } else {
+                  return relationReference(m);
+                }
+              })
+              .join('\n\n'),
+          ].join('\n'),
+        );
         console.log(result);
-      }
-
-      const fields = filterCreateDtoFields(model);
-      {
-        const result = printDtoClass('UserCreateDto', fields);
-        console.log('Model Dto');
-        console.log(result);
-      }
-
-      {
-        console.log(prismaJunctionModel('user', ['role']));
       }
     });
 }

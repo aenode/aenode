@@ -1,4 +1,4 @@
-fields:
+properties:
   name:
     type: string
     unique: true
@@ -14,9 +14,8 @@ fields:
     type: number
     format: integer
 
-junctions:
-  - - category
-
-requried:
+required:
   - name
   - barcode
+  - cost
+  - price

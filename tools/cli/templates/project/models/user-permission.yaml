@@ -1,0 +1,31 @@
+relations:
+  user:
+    type: relation
+    model: user
+    fields:
+      - userId
+    references:
+      - id
+    required: true
+    readonly: true
+    onDelete: Cascade
+
+  permission:
+    type: relation
+    model: permission
+    fields:
+      - permissionId
+    references:
+      - id
+    required: true
+    readonly: true
+    onDelete: Cascade
+
+uniques:
+  userIdpermissionId:
+    - userId
+    - permissionId
+
+indexes:
+  permissionId:
+    - permissionId

@@ -22,7 +22,7 @@ export function normalizeRelationOptions(
     options.name ?? propertyName,
   );
   const { pascal: ModelName } = names(options.model);
-  const relationName = names(`${ModelName}_${name}`).snake;
+  const relationName = names(`${options.model}${propertyName}`).snake;
   return {
     ...options,
     model: ModelName,

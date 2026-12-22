@@ -1,4 +1,4 @@
-fields:
+properties:
   deviceUuid:
     type: string
     description: Device uuid
@@ -14,10 +14,14 @@ fields:
 
 relations:
   user:
-    modelName: user
+    model: user
+    type: relation
+    fields:
+      - userId
+    references:
+      - id
     required: true
-    
 
-requried:
+required:
   - deviceUuid
   - userId

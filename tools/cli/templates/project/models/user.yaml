@@ -1,5 +1,5 @@
 name: user
-fields:
+properties:
   username:
     type: string
     unique: true
@@ -16,7 +16,3 @@ fields:
     type: string
     format: short
     required: true
-
-junctions:
-  - - role
-  - - permission

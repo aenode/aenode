@@ -1,15 +1,16 @@
 import { names } from '@aenode/names';
 import type {
-    EnumModel,
-    Model,
-    NormalizedEnumModel,
-    NormalizedModel,
-    NormalizedObjectModel,
-    ObjectModel,
+  EnumModel,
+  Model,
+  NormalizedEnumModel,
+  NormalizedModel,
+  NormalizedObjectModel,
+  NormalizedRelationOptions,
+  ObjectModel,
 } from '@aenode/schema';
 import {
-    normalizePropertyOptions,
-    normalizeRelationOptions,
+  normalizePropertyOptions,
+  normalizeRelationOptions,
 } from '../property/normalize.js';
 
 export function normalizeEnumModel(
@@ -50,7 +51,7 @@ export function normalizeModel(
   const nModel: NormalizedModel = {
     ...model,
     name: __ModelName,
-    tableName: __table_name,
+    tableName: `${__table_name}s`,
     properties: model.properties,
     relations: model.relations,
 
@@ -63,4 +64,32 @@ export function normalizeModel(
   };
 
   return nModel;
+}
+
+export function normalizeModels(models: NormalizedModel[]): NormalizedModel[] {
+  for (const m of models) {
+    if (m.__relations) {
+      for (const r of m.__relations) {
+        const targetModel = models.find((e) => e.name === r.model);
+
+        if (r.type === 'relation') {
+          if (!targetModel) {
+            throw new Error(`Model not found, ${r.model}`);
+          }
+
+          targetModel.__relations ??= [];
+
+          targetModel.__relations.push({
+            type: 'reference',
+            name: names(m.name).camel,
+            model: m.name,
+            relationName: r.relationName,
+            required: false,
+            isArray: r.unique ? false : true,
+          } as NormalizedRelationOptions & { type: 'reference' });
+        }
+      }
+    }
+  }
+  return models;
 }

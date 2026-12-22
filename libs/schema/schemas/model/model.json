@@ -50,7 +50,9 @@
         },
         "indexes": {
           "$ref": "#/$defs/IndexRecord"
-        }
+        },
+        "archivable": { "type": "boolean", "default": true },
+        "lockable": { "type": "boolean", "default": true }
       },
 
       "unevaluatedProperties": false

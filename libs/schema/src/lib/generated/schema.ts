@@ -23,7 +23,7 @@ export type PropertyStringOptions = PropertyCommonOptions & PropertyStringOwnOpt
  * Where to get the input value from such as request body, query, path, header, di(dependency injection). Default is request body.
  */
 export type ValuePosition = "query" | "di" | "path" | "header" | "default";
-export type StringFormat = "email" | "password" | "phone" | "uuid" | "uuid4" | "uuid7";
+export type StringFormat = "email" | "password" | "phone" | "uuid" | "uuid4" | "uuid7" | "short" | "long";
 export type StringGenerated = "uuid4" | "uuid7";
 export type PropertyNumberOptions = PropertyCommonOptions & PropertyNumberOwnOptions;
 export type NumberFormat = "integer" | "positive-integer" | "rate" | "percent";
@@ -77,6 +77,7 @@ export interface Project {
    */
   name?: string;
   description?: string;
+  port?: number;
   models?: ModelRecord;
   enums?: EnumModelRecord;
   objects?: ObjectModelRecord;
@@ -110,6 +111,8 @@ export interface Model {
   required?: string[];
   uniques?: IndexRecord;
   indexes?: IndexRecord;
+  archivable?: boolean;
+  lockable?: boolean;
 }
 export interface PropertyOptionsRecord {
   [k: string]: PropertyOptions;

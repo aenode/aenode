@@ -38,7 +38,7 @@ export function relationAnotations(
       `"${options.relationName}"`,
       `fields: [${options.fields}]`,
       `references: [${options.references}]`,
-      `onDelete: [${options.onDelete ?? 'Set Null'}]`,
+      `onDelete: ${options.onDelete ?? 'Set Null'}`,
     ].join(', '),
     ')',
   ].join('');

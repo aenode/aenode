@@ -1,4 +1,4 @@
-fields:
+properties:
   deviceUuid:
     type: string
     description: Device uuid
@@ -12,13 +12,16 @@ fields:
   ipAddress:
     type: string
 
+relations:
   user:
+    model: user
     type: relation
-    modelName: user
+    fields:
+      - userId
+    references:
+      - id
+    required: true
 
-    onDelete: Cascade
-    onUpdate: Cascade
-
-requried:
+required:
   - deviceUuid
   - userId
