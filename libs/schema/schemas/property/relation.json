@@ -83,7 +83,7 @@
     },
     "RelationOnOption": {
       "$id": "RelationOnOption",
-      "enum": ["Cascade", "Set Null", "No Actions", "Restrict"]
+      "enum": ["Cascade", "SetNull", "SetDefault", "NoAction", "Restrict"]
     },
 
     "RelationOptionsRecord": {

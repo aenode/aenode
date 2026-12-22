@@ -15,14 +15,3 @@ properties:
     type: string
     format: short
     required: true
-
-relations:
-  userRoles:
-    type: reference
-    model: userRole
-    isArray: true
-
-  userPermissions:
-    type: reference
-    model: userPermission
-    isArray: true

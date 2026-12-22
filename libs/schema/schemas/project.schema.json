@@ -57,6 +57,7 @@
           "$ref": "#/$defs/NormalizedProject"
         }
       },
+      "required": ["name"],
       "additionalProperties": false
     },
     "DatabaseEngine": {

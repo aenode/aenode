@@ -1,0 +1,228 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Archive {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now()) @map("created_at")
+
+  modelName String @map("model_name")
+  recordId  Int
+  data      Json
+
+  @@unique([modelName, recordId])
+  @@index([recordId])
+  @@map("archives")
+}
+
+model Lock {
+  id Int @id @default(autoincrement())
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  modelName String @map("model_name")
+  recordId  Int    @map("record_id")
+
+  @@unique([recordId, modelName])
+  @@index([modelName])
+  @@map("locks")
+}
+
+enum TriggerType {
+  EVENT
+  INTERVAL
+  CRON
+  MANUAL
+}
+
+enum DeliveryStatus {
+  PENDING
+  SUCCESS
+  FAILED
+}
+
+model Hook {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  name    String  @unique
+  enabled Boolean @default(true)
+
+  // When to run
+  trigger   TriggerType
+  event     String? // "user.created"
+  interval  Int? // seconds
+  cron      String? // "0 9 * * *"
+  nextRunAt DateTime?   @map("next_run_at") // set when creating a scheduled hook
+
+  // What to send
+  url        String
+  method     String  @default("POST")
+  headers    Json?
+  data       Json? // payload template
+  conditions Json? // [{ "path": "plan", "op": "eq", "value": "pro" }]
+  secret     String?
+
+  // How to send
+  timeoutMs   Int @default(10000) @map("timeout_ms")
+  maxAttempts Int @default(5) @map("max_attempts")
+
+  deliveries HookDelivery[]
+
+  @@index([trigger, event])
+  @@index([nextRunAt])
+  @@map("hooks")
+}
+
+model HookDelivery {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now()) @map("created_at")
+
+  status        DeliveryStatus @default(PENDING)
+  payload       Json?
+  attempts      Int            @default(0)
+  nextAttemptAt DateTime       @default(now()) @map("next_attempt_at")
+  responseCode  Int?           @map("response_code")
+  error         String?
+
+  hookId Int  @map("hook_id")
+  hook   Hook @relation(fields: [hookId], references: [id], onDelete: Cascade)
+
+  @@index([status, nextAttemptAt])
+  @@map("hook_deliveries")
+}
+
+enum Status {
+  NEW
+  IN_PROGRESS
+  DONE
+}
+
+model Category {
+  id Int @id @unique @default(autoincrement())
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  name String @unique
+
+  @@map("categorys")
+}
+
+model Org {
+  id Int @id @unique @default(autoincrement())
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  name String @unique
+
+  @@map("orgs")
+}
+
+model Permission {
+  id Int @id @unique @default(autoincrement())
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  name            String           @unique
+  userPermissions UserPermission[] @relation("user_permission_permission")
+
+  @@map("permissions")
+}
+
+model Product {
+  id Int @id @unique @default(autoincrement())
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  name    String? @unique
+  barcode String? @unique
+  cost    Int?
+  price   Int?
+
+  @@map("products")
+}
+
+model Role {
+  id Int @id @unique @default(autoincrement())
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  name      String     @unique
+  userRoles UserRole[] @relation("user_role_role")
+
+  @@map("roles")
+}
+
+model Session {
+  id Int @id @unique @default(autoincrement())
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  deviceUuid String? @unique @map("device_uuid")
+  userAgent  String? @map("user_agent")
+  ipAddress  String? @map("ip_address")
+  user       User    @relation("session_user", fields: [userId], references: [id], onDelete: Cascade)
+  userId     Int     @map("user_id")
+
+  @@map("sessions")
+}
+
+model UserPermission {
+  id Int @id @unique @default(autoincrement())
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user         User       @relation("user_permission_user", fields: [userId], references: [id], onDelete: Cascade)
+  userId       Int        @map("user_id")
+  permission   Permission @relation("user_permission_permission", fields: [permissionId], references: [id], onDelete: Cascade)
+  permissionId Int        @map("permission_id")
+
+  @@unique([userId, permissionId])
+  @@index([permissionId])
+  @@map("user_permissions")
+}
+
+model UserRole {
+  id Int @id @unique @default(autoincrement())
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user   User @relation("user_role_user", fields: [userId], references: [id], onDelete: Cascade)
+  userId Int  @unique @map("user_id")
+  role   Role @relation("user_role_role", fields: [roleId], references: [id], onDelete: Cascade)
+  roleId Int  @map("role_id")
+
+  @@unique([userId, roleId])
+  @@index([roleId])
+  @@map("user_roles")
+}
+
+model User {
+  id Int @id @unique @default(autoincrement())
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  username        String           @unique
+  password        String
+  fullName        String           @map("full_name")
+  sessions        Session[]        @relation("session_user")
+  userPermissions UserPermission[] @relation("user_permission_user")
+  userRole        UserRole?        @relation("user_role_user")
+
+  @@map("users")
+}

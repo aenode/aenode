@@ -1,18 +1,19 @@
 import { names } from '@aenode/names';
 import type { NormalizedRelationOptions } from '@aenode/schema';
-import { optionalMarker } from '../common/optional-marker.js';
-import { relationType } from '../common/type.js';
+import { toPropertyOptions } from '../../common/index.js';
+import { optionalMarker, relationType } from '../common/index.js';
 import { propertyAnotations, relationAnotations } from './annotations.js';
-import { toPropertyOptions } from './normalize.js';
 
 export function relationReference(
   options: NormalizedRelationOptions & { type: 'reference' },
 ): string {
-  const arrayMarker = options.unique ? '[]' : '';
-  const optionalMarker = arrayMarker ? '' : '?';
+  const isArray = options.isArray;
+  const arrayMarker = isArray ? '[]' : '';
+  const optionalMarker = isArray ? '' : '?';
 
+  const propertyName = options.name + (isArray ? 's' : '');
   return [
-    options.name,
+    propertyName,
     [options.model, arrayMarker, optionalMarker].join(''),
     `@relation("${options.relationName}")`,
   ].join(' ');

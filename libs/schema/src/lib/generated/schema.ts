@@ -51,7 +51,7 @@ export type PropertyObjectOptions = PropertyCommonOptions & PropertyObjectOwnOpt
  * via the `patternProperty` ".*".
  */
 export type RelationOptions = PropertyCommonOptions & (RelationOwnOptions | RelationReference);
-export type RelationOnOption = "Cascade" | "Set Null" | "No Actions" | "Restrict";
+export type RelationOnOption = "Cascade" | "SetNull" | "SetDefault" | "NoAction" | "Restrict";
 export type NormalizedPropertyOptions = PropertyOptions &
   NameObject & {
     columnName: string;
@@ -75,7 +75,7 @@ export interface Project {
   /**
    * Any name.
    */
-  name?: string;
+  name: string;
   description?: string;
   port?: number;
   models?: ModelRecord;

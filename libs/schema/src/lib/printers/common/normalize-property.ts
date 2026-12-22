@@ -15,6 +15,7 @@ export function normalizePropertyOptions(
 }
 
 export function normalizeRelationOptions(
+  definedModelName: string,
   propertyName: string,
   options: RelationOptions,
 ): NormalizedRelationOptions {
@@ -22,7 +23,15 @@ export function normalizeRelationOptions(
     options.name ?? propertyName,
   );
   const { pascal: ModelName } = names(options.model);
-  const relationName = names(`${options.model}${propertyName}`).snake;
+  const relationName = names(`${definedModelName}_${propertyName}`).snake;
+
+  if (options.type === 'relation')
+    if (options.required) {
+      options.onDelete ??= 'Cascade';
+    } else {
+      options.onDelete ??= 'SetNull';
+    }
+
   return {
     ...options,
     model: ModelName,
@@ -42,19 +51,5 @@ export function toPropertyOptions(
     columnName: options.columnName,
     required: options.required,
     unique: options.unique,
-  };
-}
-
-export function toTargetReferenceOptions(
-  modelName: string,
-  options: NormalizedRelationOptions,
-): NormalizedRelationOptions & { type: 'reference' } {
-  return {
-    model: modelName,
-    relationName: options.relationName,
-    type: 'reference',
-    columnName: options.columnName,
-    name: options.name,
-    isArray: options.unique ? true : false,
   };
 }

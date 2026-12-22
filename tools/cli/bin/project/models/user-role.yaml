@@ -8,6 +8,7 @@ relations:
       - id
     required: true
     readonly: true
+    unique: true
     onDelete: Cascade
 
   role:

@@ -1,16 +1,16 @@
 import { readYamlFile } from '@aenode/fs';
 import type { Model } from '@aenode/schema';
 import {
-  model,
-  normalizeModel,
-  property,
-  propertyAnotations,
-  relation,
-  relationReference,
+    model,
+    normalizeModel,
+    property,
+    propertyAnotations,
+    relation,
+    relationReference,
 } from '@aenode/schema/prisma';
 import type { Command } from 'commander';
 import { join } from 'node:path';
-import { modelsRoot } from '../common/common.js';
+import { modelsPath } from '../common/common.js';
 
 export function inspect(program: Command) {
   program
@@ -18,7 +18,7 @@ export function inspect(program: Command) {
     .description('Display model configuration by model name')
     .requiredOption('-m,--modelName <string>')
     .action(async ({ modelName }) => {
-      const modelFilePath = join(modelsRoot(), `${modelName}.yaml`);
+      const modelFilePath = join(modelsPath(), `${modelName}.yaml`);
 
       const modelContent = await readYamlFile<Model>(modelFilePath);
       const modelData = normalizeModel(modelName, modelContent);

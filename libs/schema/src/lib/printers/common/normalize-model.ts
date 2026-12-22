@@ -7,11 +7,11 @@ import type {
   NormalizedObjectModel,
   NormalizedRelationOptions,
   ObjectModel,
-} from '@aenode/schema';
+} from '../../generated/schema.js';
 import {
   normalizePropertyOptions,
   normalizeRelationOptions,
-} from '../property/normalize.js';
+} from './normalize-property.js';
 
 export function normalizeEnumModel(
   modelName: string,
@@ -58,9 +58,13 @@ export function normalizeModel(
     __properties: Object.entries(model.properties ?? {}).map(([key, value]) => {
       return normalizePropertyOptions(key, value);
     }),
-    __relations: Object.entries(model.relations ?? {}).map(([key, value]) =>
-      normalizeRelationOptions(key, value),
-    ),
+    __relations: Object.entries(model.relations ?? {}).map(([key, value]) => {
+      if (value.type === 'reference') {
+        return value as NormalizedRelationOptions;
+      }
+
+      return normalizeRelationOptions(__ModelName, key, value);
+    }),
   };
 
   return nModel;
@@ -84,7 +88,6 @@ export function normalizeModels(models: NormalizedModel[]): NormalizedModel[] {
             name: names(m.name).camel,
             model: m.name,
             relationName: r.relationName,
-            required: false,
             isArray: r.unique ? false : true,
           } as NormalizedRelationOptions & { type: 'reference' });
         }
