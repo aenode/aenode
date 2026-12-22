@@ -1,4 +1,4 @@
-export function prismaDatabaseDefinition() {
+export function databaseDefinition() {
   return [
     `generator client {`,
     `  provider = "prisma-client"`,

@@ -1,6 +1,9 @@
 import { type Project } from '@aenode/schema';
-import { prismaDatabaseDefinition } from './common/index.js';
+import { databaseDefinition } from './common/index.js';
+import { normalizeProject } from './normalize.js';
 
-export function prisma(project: Project): string {
-  return [prismaDatabaseDefinition(), project.name].join('\n');
+export function prisma(projectName: string, project: Project): string {
+  const nProject = normalizeProject(projectName, project);
+
+  return [databaseDefinition(), nProject.name].join('\n');
 }

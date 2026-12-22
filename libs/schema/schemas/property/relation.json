@@ -18,9 +18,10 @@
         { "$ref": "./../types/types.json#/$defs/NameObject" },
         {
           "properties": {
-            "relationName": { "type": "string" }
+            "relationName": { "type": "string" },
+            "columnName": { "type": "string" }
           },
-          "required": ["relationName"]
+          "required": ["name", "relationName", "columnName"]
         }
       ]
     },

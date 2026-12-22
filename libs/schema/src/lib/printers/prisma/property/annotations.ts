@@ -1,4 +1,8 @@
 import { codify } from '@aenode/codify';
+import type {
+  NormalizedPropertyOptions,
+  NormalizedRelationOptions,
+} from '@aenode/schema';
 
 /**
  * Add prisma property anotations
@@ -6,15 +10,7 @@ import { codify } from '@aenode/codify';
  * @param options
  * @returns
  */
-export function propertyAnotations<
-  T extends {
-    name: string;
-    columnName?: string;
-    unique?: boolean;
-    default?: unknown;
-    isArray?: boolean;
-  },
->(options: T): string {
+export function propertyAnotations(options: NormalizedPropertyOptions): string {
   const __unique = options.unique ? '@unique' : '';
   const __map =
     options.name !== options.columnName ? `@map("${options.columnName}")` : '';
@@ -31,4 +27,19 @@ export function propertyAnotations<
     .map((e) => e.trim())
     .filter(Boolean)
     .join(' ');
+}
+
+export function relationAnotations(
+  options: NormalizedRelationOptions & { type: 'relation' },
+): string {
+  return [
+    `@relation(`,
+    [
+      `"${options.relationName}"`,
+      `fields: [${options.fields}]`,
+      `references: [${options.references}]`,
+      `onDelete: [${options.onDelete ?? 'Set Null'}]`,
+    ].join(', '),
+    ')',
+  ].join('');
 }

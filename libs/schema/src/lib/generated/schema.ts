@@ -59,6 +59,7 @@ export type NormalizedPropertyOptions = PropertyOptions &
 export type NormalizedRelationOptions = RelationOptions &
   NameObject & {
     relationName: string;
+    columnName: string;
   };
 /**
  * This interface was referenced by `IndexRecord`'s JSON-Schema definition

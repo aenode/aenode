@@ -11,13 +11,107 @@ datasource db {
   provider = "postgresql"
 }
 
+model Archive {
+  id          Int      @id @default(autoincrement())
+  createdAt   DateTime @default(now()) @map("created_at")
+  createdBy   User     @relation(fields: [createdById], references: [id])
+  createdById Int
+
+  modelName String @map("model_name")
+  recordId  Int
+  data      Json
+
+  @@unique([modelName, recordId])
+  @@index([recordId])
+  @@index([createdById])
+  @@map("archives")
+}
+
+model Lock {
+  id Int @id @default(autoincrement())
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  modelName String @map("model_name")
+  recordId  Int    @map("record_id")
+
+  @@unique([recordId, modelName])
+  @@index([modelName])
+  @@map("locks")
+}
+
+enum TriggerType {
+  EVENT
+  INTERVAL
+  CRON
+  MANUAL
+}
+
+enum DeliveryStatus {
+  PENDING
+  SUCCESS
+  FAILED
+}
+
+model Hook {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  name    String  @unique
+  enabled Boolean @default(true)
+
+  // When to run
+  trigger   TriggerType
+  event     String? // "user.created"
+  interval  Int? // seconds
+  cron      String? // "0 9 * * *"
+  nextRunAt DateTime?   @map("next_run_at") // set when creating a scheduled hook
+
+  // What to send
+  url        String
+  method     String  @default("POST")
+  headers    Json?
+  data       Json? // payload template
+  conditions Json? // [{ "path": "plan", "op": "eq", "value": "pro" }]
+  secret     String?
+
+  // How to send
+  timeoutMs   Int @default(10000) @map("timeout_ms")
+  maxAttempts Int @default(5) @map("max_attempts")
+
+  deliveries HookDelivery[]
+
+  @@index([trigger, event])
+  @@index([nextRunAt])
+  @@map("hooks")
+}
+
+model HookDelivery {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now()) @map("created_at")
+
+  status        DeliveryStatus @default(PENDING)
+  payload       Json?
+  attempts      Int            @default(0)
+  nextAttemptAt DateTime       @default(now()) @map("next_attempt_at")
+  responseCode  Int?           @map("response_code")
+  error         String?
+
+  hookId Int  @map("hook_id")
+  hook   Hook @relation(fields: [hookId], references: [id], onDelete: Cascade)
+
+  @@index([status, nextAttemptAt])
+  @@map("hook_deliveries")
+}
+
 model User {
   id   Int    @id @default(autoincrement())
   uuid String @unique @default(uuid(7)) @db.Uuid
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
-  isActive  Boolean  @default(true) @map("is_active")
 
   /// @format(email) @example(root@gmail.com)
   username String @unique @db.VarChar(255)
@@ -49,6 +143,8 @@ model User {
 
   otpSecret String?
 
+  archivedItems Archive[]
+
   @@map("users")
 }
 
@@ -57,7 +153,6 @@ model Role {
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
-  isActive  Boolean  @default(true) @map("is_active")
 
   name String @unique @db.VarChar(255)
 
@@ -71,7 +166,6 @@ model UserRole {
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
-  isActive  Boolean  @default(true) @map("is_active")
 
   user   User @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
   userId Int  @map("user_id")
@@ -88,7 +182,6 @@ model Permission {
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
-  isActive  Boolean  @default(true) @map("is_active")
 
   name String @unique @db.VarChar(255)
 
@@ -102,7 +195,6 @@ model UserPermission {
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
-  isActive  Boolean  @default(true) @map("is_active")
 
   user   User @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
   userId Int  @map("user_id")
@@ -119,7 +211,6 @@ model Session {
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
-  isActive  Boolean  @default(true) @map("is_active")
 
   ipAddress  String? @map("ip_address") @db.VarChar(255)
   userAgent  String? @map("user_agent") @db.VarChar(255)
@@ -138,7 +229,6 @@ model Product {
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
-  isActive  Boolean  @default(true) @map("is_active")
 
   productCategorys ProductCategory[]
 
@@ -150,7 +240,6 @@ model Category {
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
-  isActive  Boolean  @default(true) @map("is_active")
 
   productCategorys ProductCategory[]
 
@@ -167,7 +256,6 @@ model ProductCategory {
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
-  isActive  Boolean  @default(true) @map("is_active")
 
   product   Product @relation(fields: [productId], references: [id])
   productId Int
