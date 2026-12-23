@@ -12,6 +12,7 @@
       "$id": "PropertyBufferOwnOptions",
       "properties": {
         "type": { "const": "buffer" },
+        "size": { "type": "integer", "minimum": 1 },
         "default": {
           "type": "array",
           "items": {

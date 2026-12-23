@@ -37,6 +37,7 @@
         "long",
         "ean",
         "sku",
+        "url",
         "snake"
       ]
     },

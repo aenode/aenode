@@ -6,6 +6,7 @@ properties:
     required: true
     unique: true
     readonly: true
+    
   fullName:
     type: string
     required: true

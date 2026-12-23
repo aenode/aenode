@@ -18,7 +18,35 @@
     "order": { "type": "integer", "minimum": 0 },
     "group": { "type": "string" },
     "hash": { "type": "boolean", "default": true },
-    "encript": { "type": "boolean", "default": true }
+    "encript": { "type": "boolean", "default": true },
+    "forbidden": {
+      "type": "array",
+      "description": "List of forbidden property to define this property",
+      "items": {
+        "$ref": "../types/types.json#/$defs/Name"
+      }
+    },
+    "dependsOn": {
+      "type": "array",
+      "description": "List of required properties to define this property",
+      "items": {
+        "$ref": "../types/types.json#/$defs/Name"
+      }
+    },
+    "moreThan": {
+      "type": "array",
+      "description": "List of property names that should be less than the value",
+      "items": {
+        "$ref": "../types/types.json#/$defs/Name"
+      }
+    },
+    "lessThan": {
+      "type": "array",
+      "description": "List of property names that should be more than the value",
+      "items": {
+        "$ref": "../types/types.json#/$defs/Name"
+      }
+    }
   },
   "$defs": {
     "ValuePosition": {

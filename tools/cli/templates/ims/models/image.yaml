@@ -1,0 +1,16 @@
+properties:
+  name:
+    type: string
+    format: short
+
+  description:
+    type: string
+    format: long
+
+  url:
+    type: string
+    format: url
+
+  data:
+    type: buffer
+    size: 4000

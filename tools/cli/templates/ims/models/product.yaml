@@ -34,7 +34,25 @@ properties:
     default:
       - quantity
 
+  status:
+    type: string
+    enum: productStatus
+    default:
+      - active
+
+relations:
+  product:
+    type: relation
+    model: product
+    fields:
+      - productId
+    references:
+      - id
+
 junctions:
-  productCategory: category
-  productSupplier: supplier
-  
+  categories: category
+  suppliers: supplier
+  images: image
+
+lockable: true
+archivable: true
