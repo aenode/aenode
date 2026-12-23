@@ -1,0 +1,11 @@
+description: Employee user reference table that only store the uuid and fullname to indentity the user
+properties:
+  uuid:
+    type: string
+    format: uuid7
+    required: true
+    unique: true
+    readonly: true
+  fullName:
+    type: string
+    required: true

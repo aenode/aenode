@@ -2,17 +2,28 @@ properties:
   name:
     type: string
     unique: true
+    format: short
+
+  slug:
+    type: string
+    unique: true
+    format: snake
+
+  description:
+    type: string
+
   barcode:
     type: string
     unique: true
+    format: ean
 
   cost:
     type: number
-    format: integer
+    format: positive-integer
 
   price:
     type: number
-    format: integer
+    format: positive-integer
 
 required:
   - name

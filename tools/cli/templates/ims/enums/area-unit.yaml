@@ -1,0 +1,13 @@
+
+name: areaUnit
+values:
+  - mm
+  - cm
+  - m
+  - km
+  - inch
+  - foot
+  - yard
+  - mile
+  - hectare
+  - acre

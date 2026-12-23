@@ -1,0 +1,6 @@
+values:
+  - draft # Created but incomplete
+  - pending # Waiting for review or verification
+  - active # Valid and in use
+  - inactive # Temporarily disabled
+  - discontinued # No longer sold, but existing warranties still apply

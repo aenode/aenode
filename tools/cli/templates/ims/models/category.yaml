@@ -1,0 +1,21 @@
+properties:
+  name:
+    type: string
+    format: short
+    required: true
+    unique: true
+    citext: true
+
+  description:
+    type: string
+    format: long
+
+relations:
+  category:
+    type: relation
+    model: category
+    fields:
+      - categoryId
+    references:
+      - id
+    onDelete: SetNull

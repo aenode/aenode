@@ -21,6 +21,7 @@ relations:
     references:
       - id
     required: true
+    readonly: true
 
 required:
   - deviceUuid

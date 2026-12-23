@@ -55,4 +55,22 @@
     ],
     "scope": "yaml",
   },
+  "prisma.name-model": {
+    "prefix": "prisma.name-model",
+    "body": [
+      "properties:",
+      "  name:",
+      "    type: string",
+      "    format: short",
+      "    required: true",
+      "    unique: true",
+      "    citext: true",
+      "",
+      "  description:",
+      "    type: string",
+      "    format: long",
+      "",
+    ],
+    "scope": "yaml",
+  },
 }

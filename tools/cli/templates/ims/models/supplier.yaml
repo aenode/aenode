@@ -1,0 +1,12 @@
+properties:
+  uuid:
+    type: string
+    format: uuid7
+    required: true
+    unique: true
+    readonly: true
+
+  fullName:
+    type: string
+    format: short
+    required: true

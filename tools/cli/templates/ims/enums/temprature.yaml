@@ -1,0 +1,11 @@
+# Volume	mL, L, m³	teaspoon, tablespoon, fluid ounce, cup, pint, quart, gallon, barrel
+# Mass / weight	mg, g, kg, metric ton	ounce, pound, stone, short ton, long ton
+# Temperature	°C, K	°F, Rankine
+# Time	second, minute, hour	day, week, month, year, decade, century
+# Speed	m/s, km/h	mph, ft/s, knot
+
+name: temperatureUnit
+values:
+  - c
+  - k
+  - f

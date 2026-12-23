@@ -1,0 +1,6 @@
+name: ims
+description: Inventory management system
+port: 3001
+database:
+  url: postgres://aenode:password@localhost:5432/aenode?schema=ims
+  schema: ims

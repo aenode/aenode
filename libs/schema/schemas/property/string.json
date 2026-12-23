@@ -19,7 +19,8 @@
         "format": { "$ref": "#/$defs/StringFormat" },
         "citext": { "type": "boolean", "default": true },
         "default": { "type": "array", "items": { "type": "string" } },
-        "generated": { "$ref": "#/$defs/StringGenerated" }
+        "generated": { "$ref": "#/$defs/StringGenerated" },
+        "enum": { "type": "string" }
       },
       "required": ["type"]
     },
@@ -33,7 +34,10 @@
         "uuid4",
         "uuid7",
         "short",
-        "long"
+        "long",
+        "ean",
+        "sku",
+        "snake"
       ]
     },
     "StringGenerated": {

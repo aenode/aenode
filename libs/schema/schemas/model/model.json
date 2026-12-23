@@ -52,7 +52,18 @@
           "$ref": "#/$defs/IndexRecord"
         },
         "archivable": { "type": "boolean", "default": true },
-        "lockable": { "type": "boolean", "default": true }
+        "lockable": { "type": "boolean", "default": true },
+        "junctions": {
+          "description": "Unique junction table",
+          "patternProperties": {
+            ".*": {
+              "type": "string"
+            }
+          },
+          "propertyNames": {
+            "$ref": "./../types/types.json#/$defs/Name"
+          }
+        }
       },
 
       "unevaluatedProperties": false

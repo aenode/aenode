@@ -1,0 +1,40 @@
+properties:
+  name:
+    type: string
+    format: short
+    required: true
+    unique: true
+
+  uuid:
+    type: string
+    format: uuid7
+    required: true
+    unique: true
+    readonly: true
+
+  description:
+    type: string
+    format: long
+
+  barcode:
+    type: string
+    format: ean
+    required: true
+    unique: true
+
+  sku:
+    type: string
+    format: sku
+    required: true
+    unique: true
+
+  measure:
+    type: string
+    enum: measure
+    default:
+      - quantity
+
+junctions:
+  productCategory: category
+  productSupplier: supplier
+  
