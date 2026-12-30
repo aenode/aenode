@@ -8,6 +8,7 @@
         "@nx/devkit": "24.2.1",
       },
       "devDependencies": {
+        "@aenode/cli": "workspace:*",
         "@aenode/eslint": "workspace:*",
         "@eslint/js": "^10.0.0",
         "@nx/eslint": "24.2.1",
@@ -36,6 +37,13 @@
         "verdaccio": "^6.3.2",
         "vite": "^8.0.0",
         "vitest": "~5.0.1",
+      },
+    },
+    "libs/fs": {
+      "name": "@aenode/fs",
+      "version": "0.0.1",
+      "dependencies": {
+        "tslib": "^2.3.0",
       },
     },
     "libs/names": {
@@ -68,7 +76,11 @@
     "tools/cli": {
       "name": "@aenode/cli",
       "version": "0.0.1",
+      "bin": {
+        "aenode": "./bin/aenode.mjs",
+      },
       "dependencies": {
+        "@aenode/fs": "workspace:*",
         "commander": "^15.1.0",
         "tslib": "^2.3.0",
       },
@@ -102,6 +114,8 @@
     "@aenode/cli": ["@aenode/cli@workspace:tools/cli"],
 
     "@aenode/eslint": ["@aenode/eslint@workspace:tools/eslint"],
+
+    "@aenode/fs": ["@aenode/fs@workspace:libs/fs"],
 
     "@aenode/names": ["@aenode/names@workspace:libs/names"],
 

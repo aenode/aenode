@@ -20,6 +20,9 @@
     },
     {
       "path": "./samples/sample-api"
+    },
+    {
+      "path": "./libs/fs"
     }
   ]
 }

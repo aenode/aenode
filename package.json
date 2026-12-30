@@ -8,6 +8,7 @@
     "@nx/devkit": "24.2.1"
   },
   "devDependencies": {
+    "@aenode/cli": "workspace:*",
     "@aenode/eslint": "workspace:*",
     "@eslint/js": "^10.0.0",
     "@nx/eslint": "24.2.1",

@@ -14,11 +14,16 @@
       "default": "./dist/index.js"
     }
   },
+  "bin": {
+    "aenode": "./bin/aenode.mjs"
+  },
   "files": [
+    "bin",
     "dist",
     "!**/*.tsbuildinfo"
   ],
   "dependencies": {
+    "@aenode/fs": "workspace:*",
     "commander": "^15.1.0",
     "tslib": "^2.3.0"
   }

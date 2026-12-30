@@ -1,0 +1,12 @@
+{
+  "shebang": {
+    "prefix": "shebang",
+    "description": "Define a executable file",
+    "body": [
+      "#!/usr/bin/env node",
+      "",
+      ""
+    ],
+    "scope": "javascript,typescript"
+  }
+}

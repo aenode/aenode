@@ -1,19 +1,11 @@
 import { program } from 'commander';
+import { rename } from './commands/rename.js';
+import { suffix } from './commands/suffix.js';
 
 program.name('aenode').description('Aenode cli');
 
-program
-  .command('hello')
-  .description('Say hello')
-  .action(() => {
-    console.log('Hello');
-  });
-
-program
-  .command('bye')
-  .description('Say bye')
-  .action(() => {
-    console.log('bye');
-  });
+[suffix, rename].forEach((c) => {
+  c(program);
+});
 
 program.parse();
