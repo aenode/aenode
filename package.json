@@ -4,17 +4,52 @@
   "license": "MIT",
   "scripts": {},
   "private": true,
-  "dependencies": {},
+  "dependencies": {
+    "@nx/devkit": "24.2.1"
+  },
   "devDependencies": {
+    "@aenode/eslint": "workspace:*",
+    "@eslint/js": "^10.0.0",
+    "@nx/eslint": "24.2.1",
+    "@nx/eslint-plugin": "24.2.1",
     "@nx/js": "24.2.1",
+    "@nx/plugin": "^24.2.1",
+    "@nx/vitest": "24.2.1",
+    "@swc-node/register": "~1.11.1",
+    "@swc/cli": "~0.8.1",
+    "@swc/core": "~1.15.5",
     "@swc/helpers": "~0.5.18",
+    "@types/node": "^22.0.0",
+    "@vitest/coverage-v8": "~5.0.1",
+    "eslint": "^10.0.0",
+    "eslint-config-prettier": "^10.0.0",
+    "jsdom": "^27.1.0",
+    "jsonc-eslint-parser": "^2.1.0",
     "nx": "24.2.1",
     "prettier": "~3.6.2",
     "tslib": "^2.3.0",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.58.0",
+    "verdaccio": "^6.3.2",
+    "vite": "^8.0.0",
+    "vitest": "~5.0.1"
   },
   "packageManager": "bun@1.4.2",
   "workspaces": [
-    "packages/*"
-  ]
+    "libs/*",
+    "tools/*"
+  ],
+  "nx": {
+    "includedScripts": [],
+    "targets": {
+      "local-registry": {
+        "executor": "@nx/js:verdaccio",
+        "options": {
+          "port": 4873,
+          "config": ".verdaccio/config.yml",
+          "storage": "tmp/local-registry/storage"
+        }
+      }
+    }
+  }
 }
