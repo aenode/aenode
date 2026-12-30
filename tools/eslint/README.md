@@ -22,7 +22,7 @@ npm install -D @aenode/eslint eslint typescript
 
 Create `eslint.config.mjs` in your project root:
 
-```js
+```ts
 import app from '@aenode/eslint/app';
 
 export default [...app];
@@ -43,7 +43,7 @@ export default [...app];
 
 Add your own entries after the preset. Later entries take precedence.
 
-```js
+```ts
 import library from '@aenode/eslint/library';
 
 export default [

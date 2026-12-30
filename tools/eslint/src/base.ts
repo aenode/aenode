@@ -1,5 +1,5 @@
 import nx from '@nx/eslint-plugin';
-import { ConfigArray } from 'typescript-eslint';
+import type { ConfigArray } from 'typescript-eslint';
 
 /**
  * Common configurations
@@ -15,8 +15,8 @@ const config: ConfigArray = [
       '**/out-tsc',
       '**/scripts',
       '**/tmp',
-      '**/eslint.config.{js,cjs,mjs,ts,cts,mts}',
-      '**/vitest.config.{js,cjs,mjs,ts,cts,mts}',
+      '**/eslint.config.mjs',
+      '**/vitest.config.mts',
       '**/vitest.config.*.timestamp*',
     ],
   },
@@ -26,10 +26,7 @@ const config: ConfigArray = [
       '@nx/dependency-checks': [
         'error',
         {
-          ignoredFiles: [
-            '{projectRoot}/eslint.config.{js,cjs,mjs,ts,cts,mts}',
-            '{projectRoot}/vitest.config.{js,cjs,mjs,ts,cts,mts}',
-          ],
+          ignoredFiles: ['{projectRoot}/eslint.config.mjs', '{projectRoot}/vitest.config.mts'],
         },
       ],
     },
@@ -38,7 +35,7 @@ const config: ConfigArray = [
     },
   },
   {
-    files: ['**/*.ts', '**/*.tsx', '**/*.js', '**/*.jsx'],
+    files: ['**/*.ts'],
     rules: {
       '@nx/enforce-module-boundaries': [
         'error',

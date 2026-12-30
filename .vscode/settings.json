@@ -7,7 +7,7 @@
     "*LICENSE": "markdown",
   },
   "[typescript]": {
-    "editor.formatOnSave": false,
+    "editor.formatOnSave": true,
     "editor.codeActionsOnSave": {
       "source.fixAll.prettier": "always",
       "source.fixAll.eslint": "always",
