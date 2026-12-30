@@ -3,6 +3,8 @@
     "nrwl.angular-console",
     "esbenp.prettier-vscode",
     "dbaeumer.vscode-eslint",
-    "PKief.material-icon-theme"
+    "PKief.material-icon-theme",
+    "prisma.prisma",
+    "cweijan.vscode-database-client2"
   ]
 }

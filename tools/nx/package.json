@@ -20,6 +20,20 @@
       "types": "./dist/plugins/typedoc.d.ts",
       "import": "./dist/plugins/typedoc.js",
       "default": "./dist/plugins/typedoc.js"
+    },
+    "./prisma": {
+      "@aenode/source": "./src/plugins/prisma.ts",
+      "bun": "./src/plugins/prisma.ts",
+      "types": "./dist/plugins/prisma.d.ts",
+      "import": "./dist/plugins/prisma.js",
+      "default": "./dist/plugins/prisma.js"
+    },
+    "./server": {
+      "@aenode/source": "./src/plugins/server.ts",
+      "bun": "./src/plugins/server.ts",
+      "types": "./dist/plugins/server.d.ts",
+      "import": "./dist/plugins/server.js",
+      "default": "./dist/plugins/server.js"
     }
   },
   "files": [

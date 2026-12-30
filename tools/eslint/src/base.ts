@@ -15,6 +15,7 @@ const config: ConfigArray = [
       '**/out-tsc',
       '**/scripts',
       '**/tmp',
+      '**/prisma.config.ts',
       '**/eslint.config.mjs',
       '**/vitest.config.mts',
       '**/vitest.config.*.timestamp*',
