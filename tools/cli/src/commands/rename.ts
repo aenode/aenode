@@ -8,15 +8,18 @@ export function rename(program: Command): void {
     .command('rename')
     .option('-r, --recursive', 'Recursive', false)
     .option('-s, --suffix <string>', 'File name suffix')
-    .action(async ({ suffix, recursive }, command: Command) => {
+    .option('--ignoreGit <boolean>', 'Ignore git', false)
+    .action(async ({ suffix, recursive, ignoreGit }, command: Command) => {
       const root = cwd();
 
       const git = simpleGit(root);
 
       const status = await git.status();
 
-      if (!status.isClean()) {
-        command.error('Uncommitted changes. Commit or stash them first.');
+      if (ignoreGit === false) {
+        if (!status.isClean()) {
+          command.error('Uncommitted changes. Commit or stash them first.');
+        }
       }
 
       console.table({ suffix, recursive });
