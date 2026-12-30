@@ -25,6 +25,7 @@
   "dependencies": {
     "@aenode/fs": "workspace:*",
     "commander": "^15.1.0",
+    "simple-git": "^4.3.0",
     "tslib": "^2.3.0"
   }
 }
