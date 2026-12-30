@@ -9,9 +9,17 @@
     "./package.json": "./package.json",
     ".": {
       "@aenode/source": "./src/index.ts",
+      "bun": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "default": "./dist/index.js"
+    },
+    "./typedoc": {
+      "@aenode/source": "./src/plugins/typedoc.ts",
+      "bun": "./src/plugins/typedoc.ts",
+      "types": "./dist/plugins/typedoc.d.ts",
+      "import": "./dist/plugins/typedoc.js",
+      "default": "./dist/plugins/typedoc.js"
     }
   },
   "files": [
