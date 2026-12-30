@@ -4,6 +4,8 @@
     "declarationMap": true,
     "importHelpers": true,
     "isolatedModules": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
     "lib": [
       "es2022"
     ],

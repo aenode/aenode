@@ -1,3 +1,3 @@
-import { sampleApi } from './lib/sample-api.js';
+import { boot } from './boot.js';
 
-console.log(sampleApi());
+await boot();

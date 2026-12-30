@@ -5,6 +5,7 @@
     "dbaeumer.vscode-eslint",
     "PKief.material-icon-theme",
     "prisma.prisma",
-    "cweijan.vscode-database-client2"
+    "cweijan.vscode-database-client2",
+    "irongeek.vscode-env"
   ]
 }

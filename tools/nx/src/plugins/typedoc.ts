@@ -8,9 +8,10 @@ import { existsSync } from 'node:fs';
 import { dirname, join, posix } from 'node:path';
 
 export interface TypedocPluginOptions {
-  /** Name of the inferred target. Default: "typedoc" */
+  /** Name of the inferred target. Default: "doc" */
   targetName?: string;
-  /** Output folder, relative to the workspace root. Default: "dist/docs" */
+
+  /** Output folder, relative to the workspace root. Default: "docs" */
   outputDir?: string;
 }
 
@@ -36,8 +37,8 @@ function createProjectNodes(
     return {};
   }
 
-  const targetName = options?.targetName ?? 'typedoc';
-  const outputDir = posix.join(options?.outputDir ?? 'public', projectRoot);
+  const targetName = options?.targetName ?? 'doc';
+  const outputDir = posix.join(options?.outputDir ?? 'docs', projectRoot);
   const out = posix.relative(projectRoot, outputDir);
 
   const entry = has('src/index.ts')

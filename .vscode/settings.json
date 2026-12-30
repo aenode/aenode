@@ -5,6 +5,10 @@
   ],
   "files.associations": {
     "*LICENSE": "markdown",
+    ".env": "env",
+    ".gitignore": "markdown",
+    ".prettierignore": "markdown",
+    ".prettierrc": "json"
   },
   "[typescript]": {
     "editor.formatOnSave": true,
@@ -18,5 +22,9 @@
       "source.removeUnusedImports": "always",
       "source.removeUnused.ts": "always"
     }
+  },
+  "[env]": {
+    "editor.defaultFormatter": "IronGeek.vscode-env",
+    "editor.formatOnSave": true
   }
 }

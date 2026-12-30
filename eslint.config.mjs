@@ -1,7 +1,5 @@
-const config = [
-  {
-    ignores: ['**/vitest.config.*.timestamp*'],
-  },
-];
+import base from '@aenode/eslint/base';
+
+const config = [...base];
 
 export default config;
