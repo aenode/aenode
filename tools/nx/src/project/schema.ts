@@ -43,7 +43,7 @@ export type Author = {
 export const PackageManagerName = { bun: 'bun', pnpm: 'pnpm', npm: 'npm', yarn: 'yarn' };
 export type PackageManagerName = keyof typeof PackageManagerName;
 
-export interface ProjectGeneratorSchema {
+export type ProjectGeneratorOptions = {
   type: ProjectType;
   projectName: Names;
   displayName: string;
@@ -58,4 +58,11 @@ export interface ProjectGeneratorSchema {
   packageManager: PackageManagerName;
   icon: string;
   contributors: Author[];
+  slug: string;
+};
+
+export type ProjectGeneratorSchema = Partial<ProjectGeneratorOptions>;
+
+export class ProjectGeneratorOptionsCls {
+  constructor(protected readonly options: ProjectGeneratorSchema) {}
 }

@@ -1,0 +1,12 @@
+import { program } from 'commander';
+import { hello } from './commands/hello.js';
+
+program.name('<%- slug %>').description('<%- description %>');
+
+[  
+  hello
+  // - Add commands here 
+  
+].forEach((c) => c(program));
+
+program.parse();

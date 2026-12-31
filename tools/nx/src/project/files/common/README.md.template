@@ -35,10 +35,10 @@ pnpm add <%- projectName %>
 
 Support the project through [Cash App](<%- funding[0] %>).
 
-## Author
+## Contact
 
-[Aenode](<%- author.url %>) (<%- author.email %>)
+[<%- projectName %>](<%- author.url %>) (<%- author.email %>)
 
 ## License
 
-MIT
+See the license file

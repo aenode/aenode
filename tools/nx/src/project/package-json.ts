@@ -1,4 +1,4 @@
-import { ProjectGeneratorSchema } from './schema';
+import { ProjectGeneratorSchema } from './schema.js';
 
 /**
  * Common package.json options

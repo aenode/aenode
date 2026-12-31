@@ -1,0 +1,12 @@
+import { Command } from 'commander';
+
+export function hello(program: Command): void {
+  program
+    .command('hello')
+    .option('--uppercase','Uppercase the result', false)
+    .requiredOption('-u,--username <string>', 'Username')
+    .action(({ username, uppercase }) => {
+      username=uppercase ? username.toUpperCase() : username
+      console.table({ username, uppercase });
+    });
+}

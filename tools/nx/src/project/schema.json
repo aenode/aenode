@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/schema",
   "$id": "Project",
-  "title": "",
+  "title": "Project generator",
   "type": "object",
   "properties": {
     "name": {
