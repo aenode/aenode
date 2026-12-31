@@ -1,21 +1,21 @@
-# <%- projectName %>
+# <%- name %>
 
-[![npm version](https://img.shields.io/npm/v/<%- projectName %>)](https://www.npmjs.com/package/<%- projectName %>)
-[![downloads](https://img.shields.io/npm/dm/<%- projectName %>)](https://www.npmjs.com/package/<%- projectName %>)
-[![license](https://img.shields.io/npm/l/<%- projectName %>)](./LICENSE)
+[![npm version](https://img.shields.io/npm/v/<%- name %>)](https://www.npmjs.com/package/<%- name %>)
+[![downloads](https://img.shields.io/npm/dm/<%- name %>)](https://www.npmjs.com/package/<%- name %>)
+[![license](https://img.shields.io/npm/l/<%- name %>)](./LICENSE)
 
 Predefined ESLint rules for app, library, and plugin projects.
 
-[Documentation](<%- homepage %>)
+[Documentation](<%- homepage %>/<%- directory %>)
 
 ## Installation
 
 ```bash
-bun add <%- projectName %> 
+bun add <%- name %> 
 ```
 
 ```bash
-pnpm add <%- projectName %> 
+pnpm add <%- name %> 
 ```
 
 ## Usage
@@ -26,7 +26,7 @@ pnpm add <%- projectName %>
 
 ## Features
 
-| Name                     | Description       |
+| name                     | Description       |
 | ------------------------ | ----------------- |
 | - [ ] add feature name here | - [] add feature here |
 
@@ -37,7 +37,7 @@ Support the project through [Cash App](<%- funding[0] %>).
 
 ## Contact
 
-[<%- projectName %>](<%- author.url %>) (<%- author.email %>)
+[<%- author.name %>] (<%- author.email %>)
 
 ## License
 

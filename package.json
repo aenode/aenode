@@ -1,9 +1,30 @@
 {
   "name": "@aenode/source",
-  "version": "0.0.0",
-  "license": "MIT",
-  "scripts": {},
-  "private": true,
+  "description": "Aenode packages",
+  "version": "0.0.1",
+  "displayName": "Aenode",
+  "publishConfig": {
+    "access": "public",
+    "tag": "latest"
+  },
+  "license": "See license file",
+  "homepage": "https://aenode.github.io/aenode",
+  "author": {
+    "name": "Ahmet Emrebas",
+    "email": "aenode+aenode@proton.me",
+    "url": "https://aenode.github.io/aenode"
+  },
+  "icon": "https://aenode.github.io/aenode/favicon.svg",
+  "keywords": [
+    "aenode",
+    "nodejs",
+    "nestjs",
+    "library",
+    "cli"
+  ],
+  "funding": [
+    "https://cash.app/$puqlib"
+  ],
   "dependencies": {
     "@nx/devkit": "24.2.1"
   },

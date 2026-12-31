@@ -1,15 +1,13 @@
-import { Names } from '@aenode/names';
-
 export const ProjectType = {
   /**
    * Library project with tsc bundler, vitest, and eslint configuration.
    */
-  library: 'library',
+  lib: 'lib',
 
   /**
    * Appliation project with tsc bundler, vitest, and eslint configuration, hot reload commands.
    */
-  application: 'application',
+  app: 'app',
 
   /**
    * Nx plugin project
@@ -34,35 +32,7 @@ export const ProjectType = {
 
 export type ProjectType = keyof typeof ProjectType;
 
-export type Author = {
-  email: string;
-  name: string;
-  url: string;
-};
-
-export const PackageManagerName = { bun: 'bun', pnpm: 'pnpm', npm: 'npm', yarn: 'yarn' };
-export type PackageManagerName = keyof typeof PackageManagerName;
-
-export type ProjectGeneratorOptions = {
+export type ProjectGeneratorSchema = {
   type: ProjectType;
-  projectName: Names;
-  displayName: string;
-  description: string;
-  companyName: string;
-  sourceProjectName: string;
   directory: string;
-  author: Author;
-  homepage: string;
-  keywords: string[];
-  funding: string[];
-  packageManager: PackageManagerName;
-  icon: string;
-  contributors: Author[];
-  slug: string;
 };
-
-export type ProjectGeneratorSchema = Partial<ProjectGeneratorOptions>;
-
-export class ProjectGeneratorOptionsCls {
-  constructor(protected readonly options: ProjectGeneratorSchema) {}
-}
