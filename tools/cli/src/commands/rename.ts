@@ -23,7 +23,11 @@ export function rename(program: Command): void {
           command.error('Uncommitted changes. Commit or stash them first.');
         }
       }
-      for await (const filepath of files(root, recursive)) {
+
+      const readableFiles = files(root, recursive);
+
+      for await (const filepath of readableFiles) {
+        console.table({ filepath, suffix });
         if (suffix) {
           const newFilepath = join(dirname(filepath), basename(filepath) + suffix);
           console.log(`Renaming ${filepath} with ${newFilepath}`);
