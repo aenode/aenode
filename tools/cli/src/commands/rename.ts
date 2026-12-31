@@ -8,10 +8,10 @@ export function rename(program: Command): void {
   program
     .command('rename')
     .description('Rename file names by given parameters')
-    .option('-r, --recursive <boolean>', 'Recursive', false)
-    .option('-u, --undo <boolean>', 'Undo the change', false)
+    .option('-r, --recursive', 'Recursive', false)
+    .option('-u, --undo', 'Undo the change', false)
     .option('-s, --suffix <string>', 'File name suffix')
-    .option('--ignore-git <boolean>', 'Ignore git', false)
+    .option('--ignore-git', 'Ignore git', false)
     .action(async ({ suffix, recursive, ignoreGit, undo }, command: Command) => {
       const root = cwd();
 
