@@ -53,12 +53,12 @@
       "import": "./dist/base.js",
       "default": "./dist/base.js"
     },
-    "./library": {
-      "@aenode/source": "./src/library.ts",
-      "bun": "./src/library.ts",
-      "types": "./dist/library.d.ts",
-      "import": "./dist/library.js",
-      "default": "./dist/library.js"
+    "./lib": {
+      "@aenode/source": "./src/lib.ts",
+      "bun": "./src/lib.ts",
+      "types": "./dist/lib.d.ts",
+      "import": "./dist/lib.js",
+      "default": "./dist/lib.js"
     },
     "./module": {
       "@aenode/source": "./src/module.ts",

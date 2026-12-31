@@ -4,8 +4,8 @@
   "description": "- [ ] add description for <%- sentence %>",
   "version": "<%- version %>",
   "license": "See license",
-  "author": <%- JSON.stringify(author) %>
-  "funding":<%- JSON.stringify(funding) %>
+  "author": <%- JSON.stringify(author, undefined, 2) %>,
+  "funding":<%- JSON.stringify(funding, undefined, 2) %>,
   "icon": "<%- homepage %>/<%-directory %>/assets/favicon.svg",
   "homepage": "<%- homepage %>/<%- directory %>",
   "type": "module",

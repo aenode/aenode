@@ -1,14 +1,14 @@
 # <%- name %> Software License Agreement
 
-Version 1.0 · Effective October 2026 · <%- companyName %> | <%- name %>
+Version 1.0 · Effective October 2026 · <%- orgName %> | <%- name %>
 
 **PLEASE READ CAREFULLY. BY CLICKING “I AGREE,” INSTALLING, ACCESSING OR USING THE SOFTWARE, YOU ACCEPT THIS AGREEMENT. IF YOU DO NOT ACCEPT IT, DO NOT INSTALL, ACCESS OR USE THE SOFTWARE.**
 
-This Agreement is between <%- companyName %> (“Licensor”) and the person or entity using the Software (“Licensee”). A person accepting for an entity represents that they have authority to bind it.
+This Agreement is between <%- orgName %> (“Licensor”) and the person or entity using the Software (“Licensee”). A person accepting for an entity represents that they have authority to bind it.
 
 ## 1. Definitions
 
-**Software** means <%- companyName %>, including its object code, source code (if provided), APIs, updates, patches, models, data files and Documentation.
+**Software** means <%- orgName %>, including its object code, source code (if provided), APIs, updates, patches, models, data files and Documentation.
 
 **Documentation** means Licensor’s user and technical materials for the Software.
 

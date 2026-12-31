@@ -1,5 +1,5 @@
 import { names } from '@aenode/names';
-import { generateFiles, readJson, Tree, workspaceRoot } from '@nx/devkit';
+import { generateFiles, readJson, Tree } from '@nx/devkit';
 import { basename, join } from 'node:path';
 import type { ProjectGeneratorSchema } from './schema.js';
 
@@ -16,10 +16,11 @@ export async function projectGenerator(tree: Tree, options: ProjectGeneratorSche
   const directory = options.directory;
   const shortName = basename(directory);
   const projectNames = names(`@${orgName}/${shortName}`);
-  const target = join(workspaceRoot, directory);
+  const target = directory;
 
   const paramters = {
     ...projectNames,
+    orgName,
     directory,
     homepage,
     version,
