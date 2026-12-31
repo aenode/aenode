@@ -10,11 +10,17 @@ export function rename(program: Command): void {
     .description('Rename file names by given parameters')
     .option('-r, --recursive', 'Recursive', false)
     .option('-s, --suffix <string>', 'File name suffix')
-    .option('--ignoreGit <boolean>', 'Ignore git', false)
+    .option('--ignore-git <boolean>', 'Ignore git', false)
     .action(async ({ suffix, recursive, ignoreGit }, command: Command) => {
       const root = cwd();
 
       const git = simpleGit(root);
+
+      const prefix = (await git.revparse(['--show-prefix'])).trim();
+
+      if (prefix === '') {
+        command.error('Cannot run in the Git root directory. Use a subdirectory.');
+      }
 
       const status = await git.status();
 
@@ -26,11 +32,12 @@ export function rename(program: Command): void {
 
       const readableFiles = files(root, recursive);
 
-      for await (const filepath of readableFiles) {
-        console.table({ filepath, suffix });
-        if (suffix) {
+      console.table({ recursive });
+      if (suffix !== undefined) {
+        console.log(`Suffixing files by ${suffix}`);
+        for await (const filepath of readableFiles) {
           const newFilepath = join(dirname(filepath), basename(filepath) + suffix);
-          console.log(`Renaming ${filepath} with ${newFilepath}`);
+          console.table({ filepath, suffix, newFilepath });
           await aeRename(filepath, newFilepath);
         }
       }
