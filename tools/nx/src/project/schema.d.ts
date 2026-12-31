@@ -1,3 +1,5 @@
+import { Names } from '@aenode/names';
+
 export const ProjectType = {
   /**
    * Library project with tsc bundler, vitest, and eslint configuration.
@@ -32,7 +34,28 @@ export const ProjectType = {
 
 export type ProjectType = keyof typeof ProjectType;
 
+export type Author = {
+  email: string;
+  name: string;
+  url: string;
+};
+
+export const PackageManagerName = { bun: 'bun', pnpm: 'pnpm', npm: 'npm', yarn: 'yarn' };
+export type PackageManagerName = keyof typeof PackageManagerName;
+
 export interface ProjectGeneratorSchema {
   type: ProjectType;
+  projectName: Names;
+  displayName: string;
+  description: string;
+  companyName: string;
+  sourceProjectName: string;
   directory: string;
+  author: Author;
+  homepage: string;
+  keywords: string[];
+  funding: string[];
+  packageManager: PackageManagerName;
+  icon: string;
+  contributors: Author[];
 }

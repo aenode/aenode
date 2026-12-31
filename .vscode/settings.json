@@ -5,10 +5,17 @@
   ],
   "files.associations": {
     "*LICENSE": "markdown",
+    ".ts": "typescript",
+    ".mts": "typescript",
+    ".js": "javascript",
+    ".mjs": "javascript",
+    ".cjs": "javascript",
     ".env": "env",
+    ".md": "markdown",
     ".gitignore": "markdown",
     ".prettierignore": "markdown",
-    ".prettierrc": "json"
+    ".prettierrc": "json",
+    ".template": "ejs"
   },
   "[typescript]": {
     "editor.formatOnSave": true,

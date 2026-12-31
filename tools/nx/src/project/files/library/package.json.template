@@ -1,0 +1,41 @@
+{
+  "name": "<%- projectName %>",
+  "displayName": "<%- displayName %>",
+  "description": "<%- description %>",
+  "version": "0.0.1",
+  "license": "See license",
+  "author": <%- author %>,
+  "funding": <%- funding %>,
+  "icon": <%- icon %>,
+  "contributors": <%- contributors %>,
+  "keywords": <%- keywords %>,
+  "homepage": "<%- homepage %>",
+  "packageManager": <%- packageManager %>,
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "@aenode/source": "./src/index.ts",
+      "bun": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+  },
+  "files": [
+    "bin",
+    "dist",
+    "!**/*.tsbuildinfo"
+  ],
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "nx": {
+    "tags": [
+      "libs:shared"
+    ]
+  }
+}

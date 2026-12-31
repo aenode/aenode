@@ -8,9 +8,9 @@
   "include": [
     "src/**/*.ts"
   ],
-  "references": [],
   "exclude": [
     "tests/*.spec.js",
     "vitest.config.mts",
-  ]
+  ],
+  "references": []
 }

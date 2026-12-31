@@ -33,7 +33,7 @@ export function rename(program: Command): void {
 
       const readableFiles = files(root, recursive);
 
-      console.table({ recursive });
+      console.table({ suffix, recursive, undo });
       if (suffix !== undefined) {
         if (undo === true) {
           for await (const filepath of readableFiles) {

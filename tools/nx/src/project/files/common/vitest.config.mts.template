@@ -2,9 +2,9 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig(() => ({
   root: import.meta.dirname,
-  cacheDir: '../../node_modules/.vite/tools/eslint',
+  cacheDir: '../../node_modules/.vite/<%- directory %>',
   test: {
-    name: '@aenode/eslint',
+    name: '<%- projectName %>',
     watch: false,
     globals: true,
     environment: 'node',
