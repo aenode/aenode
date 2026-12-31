@@ -26,6 +26,7 @@ export function rename(program: Command): void {
       for await (const filepath of files(root, recursive)) {
         if (suffix) {
           const newFilepath = join(dirname(filepath), basename(filepath) + suffix);
+          console.log(`Renaming ${filepath} with ${newFilepath}`);
           await aeRename(filepath, newFilepath);
         }
       }
