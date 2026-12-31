@@ -1,11 +1,13 @@
-import { files } from '@aenode/fs';
+import { rename as aeRename, files } from '@aenode/fs';
 import { Command } from 'commander';
+import { basename, dirname, join } from 'path';
 import { cwd } from 'process';
 import { simpleGit } from 'simple-git';
 
 export function rename(program: Command): void {
   program
     .command('rename')
+    .description('Rename file names by given parameters')
     .option('-r, --recursive', 'Recursive', false)
     .option('-s, --suffix <string>', 'File name suffix')
     .option('--ignoreGit <boolean>', 'Ignore git', false)
@@ -21,10 +23,11 @@ export function rename(program: Command): void {
           command.error('Uncommitted changes. Commit or stash them first.');
         }
       }
-
-      console.table({ suffix, recursive });
-      for await (const file of files(root, recursive)) {
-        console.log(file);
+      for await (const filepath of files(root, recursive)) {
+        if (suffix) {
+          const newFilepath = join(dirname(filepath), basename(filepath) + suffix);
+          await aeRename(filepath, newFilepath);
+        }
       }
     });
 }

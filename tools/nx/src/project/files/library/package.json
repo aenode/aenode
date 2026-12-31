@@ -1,0 +1,94 @@
+{
+  "name": "@aenode/eslint",
+  "displayName": "Aenode Eslint Rules",
+  "description": "Predefined eslint rules for app, library, and plugin projects.",
+  "version": "0.0.1",
+  "license": "MIT",
+  "author": {
+    "email": "aenode+eslint@proton.me",
+    "name": "Aenode",
+    "url": "https://aenode.github.io"
+  },
+  "funding": [
+    "https://cash.app/$puqlib"
+  ],
+  "icon": "https://aenode.github.io/aenode/tools/eslint/favicon.svg",
+  "contributors": [
+    {
+      "email": "aenode+eslint@proton.me",
+      "name": "Aenode",
+      "url": "https://aenode.github.io"
+    }
+  ],
+  "keywords": [
+    "lint",
+    "eslint"
+  ],
+  "homepage": "https://aenode.github.io/aenode/tools/eslint",
+  "packageManager": "bun",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "@aenode/source": "./src/index.ts",
+      "bun": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./app": {
+      "@aenode/source": "./src/app.ts",
+      "bun": "./src/app.ts",
+      "types": "./dist/app.d.ts",
+      "import": "./dist/app.js",
+      "default": "./dist/app.js"
+    },
+    "./base": {
+      "@aenode/source": "./src/base.ts",
+      "bun": "./src/base.ts",
+      "types": "./dist/base.d.ts",
+      "import": "./dist/base.js",
+      "default": "./dist/base.js"
+    },
+    "./library": {
+      "@aenode/source": "./src/library.ts",
+      "bun": "./src/library.ts",
+      "types": "./dist/library.d.ts",
+      "import": "./dist/library.js",
+      "default": "./dist/library.js"
+    },
+    "./module": {
+      "@aenode/source": "./src/module.ts",
+      "bun": "./src/module.ts",
+      "types": "./dist/module.d.ts",
+      "import": "./dist/module.js",
+      "default": "./dist/module.js"
+    },
+    "./plugin": {
+      "@aenode/source": "./src/plugin.ts",
+      "bun": "./src/plugin.ts",
+      "types": "./dist/plugin.d.ts",
+      "import": "./dist/plugin.js",
+      "default": "./dist/plugin.js"
+    }
+  },
+  "files": [
+    "bin",
+    "dist",
+    "!**/*.tsbuildinfo"
+  ],
+  "dependencies": {
+    "@nx/eslint-plugin": "^24.2.1",
+    "jsonc-eslint-parser": "^3.3.2",
+    "tslib": "^2.3.0",
+    "typescript-eslint": "^8.79.0"
+  },
+  "nx": {
+    "tags": [
+      "tools:lint"
+    ]
+  }
+}

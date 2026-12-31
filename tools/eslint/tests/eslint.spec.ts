@@ -1,4 +1,4 @@
-import { eslint } from './eslint.js';
+import { eslint } from '../src/lib/eslint.js';
 
 describe('eslint', () => {
   it('should work', () => {
