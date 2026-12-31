@@ -1,1 +1,1 @@
-export * from './codify.js';
+export const variable = "@aenode/codify";

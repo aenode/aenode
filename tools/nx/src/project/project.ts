@@ -1,5 +1,5 @@
 import { names } from '@aenode/names';
-import { generateFiles, readJson, Tree } from '@nx/devkit';
+import { formatFiles, generateFiles, readJson, Tree, updateJson } from '@nx/devkit';
 import { basename, join } from 'node:path';
 import type { ProjectGeneratorSchema } from './schema.js';
 
@@ -30,6 +30,17 @@ export async function projectGenerator(tree: Tree, options: ProjectGeneratorSche
 
   generateFiles(tree, join(import.meta.dirname, 'files/common'), target, paramters);
   generateFiles(tree, join(import.meta.dirname, `files/${options.type}`), target, paramters);
+
+  updateJson(tree, 'tsconfig.json', (value) => {
+    value.references ??= [];
+    const path = `./${directory}`;
+    if (value.references.find((e: any) => e.path === path)) return value;
+
+    value.references.push({ path });
+
+    return value;
+  });
+  await formatFiles(tree);
 }
 
 export default projectGenerator;
