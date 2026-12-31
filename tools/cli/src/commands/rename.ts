@@ -8,10 +8,11 @@ export function rename(program: Command): void {
   program
     .command('rename')
     .description('Rename file names by given parameters')
-    .option('-r, --recursive', 'Recursive', false)
+    .option('-r, --recursive <boolean>', 'Recursive', false)
+    .option('-u, --undo <boolean>', 'Undo the change', false)
     .option('-s, --suffix <string>', 'File name suffix')
     .option('--ignore-git <boolean>', 'Ignore git', false)
-    .action(async ({ suffix, recursive, ignoreGit }, command: Command) => {
+    .action(async ({ suffix, recursive, ignoreGit, undo }, command: Command) => {
       const root = cwd();
 
       const git = simpleGit(root);
@@ -34,12 +35,24 @@ export function rename(program: Command): void {
 
       console.table({ recursive });
       if (suffix !== undefined) {
-        console.log(`Suffixing files by ${suffix}`);
-        for await (const filepath of readableFiles) {
-          const newFilepath = join(dirname(filepath), basename(filepath) + suffix);
-          console.table({ filepath, suffix, newFilepath });
-          await aeRename(filepath, newFilepath);
+        if (undo === true) {
+          for await (const filepath of readableFiles) {
+            const newFilepath = (filepath as string)
+              .split(suffix)
+              .filter((e) => e)
+              .join(suffix);
+
+            console.table({ filepath, suffix, newFilepath });
+            await aeRename(filepath, newFilepath);
+          }
+        } else {
+          for await (const filepath of readableFiles) {
+            const newFilepath = join(dirname(filepath), basename(filepath) + suffix);
+            console.table({ filepath, suffix, newFilepath });
+            await aeRename(filepath, newFilepath);
+          }
         }
+        console.log(`Suffixing files by ${suffix}`);
       }
     });
 }
