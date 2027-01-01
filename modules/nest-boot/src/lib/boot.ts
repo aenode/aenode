@@ -28,10 +28,13 @@ export async function boot(options: BootOptions) {
   const app = await NestFactory.create<NestExpressApplication>(options.module);
   const config = app.get(AppConfigService);
 
-  app.setGlobalPrefix('api');
+  app.setGlobalPrefix('api', {
+    exclude: ['health/{*path}', 'docs/{*path}'],
+  });
 
   app.use(helmet());
   app.enableCors({ origin: config.ALLOWED_ORIGINS });
+  app.enableShutdownHooks();
 
   options.middlewares?.forEach((c) => app.use(c));
   options.interceptors?.forEach((c) => app.useGlobalInterceptors(c));

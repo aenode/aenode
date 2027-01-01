@@ -37,8 +37,10 @@
     "tslib": "^2.3.0"
   },
   "peerDependencies": {
+    "@aenode/nest": "workspace:*",
     "@aenode/nest-boot": "workspace:*",
     "@aenode/nest-config": "workspace:*",
+    "@aenode/nest-health": "workspace:*",
     "@nestjs/common": "^12.8.0",
     "@nestjs/config": "^12.1.2",
     "@nestjs/core": "^12.8.0",
@@ -47,6 +49,8 @@
     "helmet": "^9.0.0"
   },
   "nx": {
+    "root": "samples/sample-api",
+    "sourceRoot": "samples/sample-api/src",
     "tags": [
       "apps:rest"
     ]

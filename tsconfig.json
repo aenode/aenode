@@ -32,6 +32,15 @@
     },
     {
       "path": "./modules/nest-boot"
+    },
+    {
+      "path": "./modules/nest-health"
+    },
+    {
+      "path": "./modules/nest-meta"
+    },
+    {
+      "path": "./modules/nest"
     }
   ]
 }

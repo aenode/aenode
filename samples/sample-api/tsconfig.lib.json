@@ -8,7 +8,16 @@
   "include": ["src/**/*.ts"],
   "references": [
     {
+      "path": "../../modules/nest-health/tsconfig.lib.json"
+    },
+    {
       "path": "../../modules/nest-config/tsconfig.lib.json"
+    },
+    {
+      "path": "../../modules/nest-boot/tsconfig.lib.json"
+    },
+    {
+      "path": "../../modules/nest/tsconfig.lib.json"
     },
     {
       "path": "../../tools/eslint/tsconfig.lib.json"

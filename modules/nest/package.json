@@ -1,0 +1,53 @@
+{
+  "name": "@aenode/nest",
+  "displayName": "Aenode Nest",
+  "description": "Nestjs decorators",
+  "version": "0.0.1",
+  "license": "See license",
+  "author": {
+    "name": "Ahmet Emrebas",
+    "email": "aenode+aenode@proton.me",
+    "url": "https://aenode.github.io/aenode"
+  },
+  "funding": [
+    "https://cash.app/$puqlib"
+  ],
+  "icon": "https://aenode.github.io/aenode/modules/nest/assets/favicon.svg",
+  "homepage": "https://aenode.github.io/aenode/modules/nest",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "@aenode/source": "./src/index.ts",
+      "bun": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "bin",
+    "dist",
+    "!**/*.tsbuildinfo"
+  ],
+  "peerDependencies": {
+    "@nestjs/common": "^12.8.0",
+    "@nestjs/swagger": "^12.2.0"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@nestjs/testing": "^12.8.0"
+  },
+  "nx": {
+    "root": "modules/nest",
+    "sourceRoot": "modules/nest/src",
+    "tags": [
+      "modules:shared"
+    ]
+  }
+}
