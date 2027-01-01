@@ -1,3 +1,3 @@
-export * from './lib/files.js';
-export * from './lib/is-file-exist.js';
+export * from './lib/fs.js';
+export * from './lib/readdir.js';
 export * from './lib/rename.js';

@@ -25,6 +25,19 @@ export function readdir(root: string, recursive = false): Readable {
   return Readable.from(walk(root, recursive));
 }
 
+/**
+ * ## Example
+ *
+ * ````ts
+ * for await (const filepath of files(root)){
+ *    console.log(filepath)
+ * }
+ *
+ * ````
+ * @param root
+ * @param recursive
+ * @returns
+ */
 export function files(root: string, recursive = false): Readable {
   return Readable.from(walkFile(root, recursive));
 }

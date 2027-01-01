@@ -1,5 +1,5 @@
 import { rename as fsRename } from 'node:fs/promises';
-import { isFileExist } from './is-file-exist.js';
+import { isFileExist } from './fs.js';
 
 export async function rename(oldFilePath: string, newFilePath: string): Promise<void> {
   if (await isFileExist(newFilePath)) {

@@ -7,9 +7,5 @@
   },
   "include": ["src/**/*.ts"],
   "exclude": ["vitest.config.mts", "**/*.spec.ts"],
-  "references": [
-    {
-      "path": "../../tools/eslint/tsconfig.lib.json"
-    }
-  ]
+  "references": []
 }

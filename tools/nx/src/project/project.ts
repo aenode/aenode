@@ -5,14 +5,14 @@ import type { ProjectGeneratorSchema } from './schema.js';
 
 export async function projectGenerator(tree: Tree, options: ProjectGeneratorSchema) {
   const {
-    name: workspaceName,
+    name: workspaceProjectName,
     version,
     homepage,
     funding,
     author,
   } = readJson<Record<string, string>>(tree, 'package.json', {});
 
-  const orgName = workspaceName.split(/\//).shift()?.slice(1);
+  const orgName = workspaceProjectName.split(/\//).shift()?.slice(1);
   const directory = options.directory;
   const shortName = basename(directory);
   const projectNames = names(`@${orgName}/${shortName}`);
@@ -20,6 +20,7 @@ export async function projectGenerator(tree: Tree, options: ProjectGeneratorSche
 
   const paramters = {
     ...projectNames,
+    workspaceProjectName,
     orgName,
     directory,
     homepage,
