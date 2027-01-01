@@ -26,6 +26,12 @@
     },
     {
       "path": "./libs/codify"
+    },
+    {
+      "path": "./modules/nest"
+    },
+    {
+      "path": "./modules/config"
     }
-  ],
+  ]
 }

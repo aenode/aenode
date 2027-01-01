@@ -1,4 +1,4 @@
-import { sampleApi } from './sample-api.js';
+import { sampleApi } from '../src/lib/sample-api.js';
 
 describe('sampleApi', () => {
   it('should work', () => {

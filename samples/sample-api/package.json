@@ -1,6 +1,19 @@
 {
   "name": "@aenode/sample-api",
+  "displayName": "Aenode Sample Api",
+  "description": "- [ ] add description for aenode sample api",
   "version": "0.0.1",
+  "license": "See license",
+  "author": {
+    "name": "Ahmet Emrebas",
+    "email": "aenode+aenode@proton.me",
+    "url": "https://aenode.github.io/aenode"
+  },
+  "funding": [
+    "https://cash.app/$puqlib"
+  ],
+  "icon": "https://aenode.github.io/aenode/samples/sample-api/assets/favicon.svg",
+  "homepage": "https://aenode.github.io/aenode/samples/sample-api",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -16,6 +29,7 @@
     }
   },
   "files": [
+    "bin",
     "dist",
     "!**/*.tsbuildinfo"
   ],
@@ -27,5 +41,10 @@
     "@nestjs/config": "^12.1.2",
     "@nestjs/core": "^12.8.0",
     "@nestjs/platform-express": "^12.8.0"
+  },
+  "nx": {
+    "tags": [
+      "apps:rest"
+    ]
   }
 }

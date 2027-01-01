@@ -31,6 +31,8 @@
     "tslib": "^2.3.0"
   },
   "nx": {
+    "root": "<%- directory %>",
+    "sourceRoot": "<%- directory %>/src",
     "tags": [
       "libs:shared"
     ]

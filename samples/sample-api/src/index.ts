@@ -1,1 +1,1 @@
-export * from './lib/sample-api.js';
+export const variable = '@aenode/sample-api';

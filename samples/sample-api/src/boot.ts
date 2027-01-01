@@ -1,22 +1,11 @@
-import { Controller, Get, Logger, Module } from '@nestjs/common';
-import { ConfigModule, ConfigService } from '@nestjs/config';
+import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
+import { NestExpressApplication } from '@nestjs/platform-express';
+import { AppModule } from './app/app.module.js';
+import { Logger } from '@nestjs/common';
 
-@Controller()
-export class AppController {
-  @Get()
-  app() {
-    return { message: 'hello' };
-  }
-}
-
-@Module({
-  imports: [ConfigModule.forRoot({ cache: true })],
-  controllers: [AppController],
-})
-export class AppModule {}
 export async function boot() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
   const config = app.get(ConfigService);
 
   const port = config.get<number>('PORT', 3000);
