@@ -1,5 +1,5 @@
 import { names } from '@aenode/names';
-import { formatFiles, generateFiles, readJson, Tree, updateJson } from '@nx/devkit';
+import { formatFiles, generateFiles, readJson, type Tree, updateJson } from '@nx/devkit';
 import { basename, join } from 'node:path';
 import type { ProjectGeneratorSchema } from './schema.js';
 
@@ -41,6 +41,7 @@ export async function projectGenerator(tree: Tree, options: ProjectGeneratorSche
 
     return value;
   });
+
   await formatFiles(tree);
 }
 

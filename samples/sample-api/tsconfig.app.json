@@ -2,6 +2,9 @@
   "extends": "./tsconfig.lib.json",
   "references": [
     {
+      "path": "../../modules/nest-config/tsconfig.lib.json"
+    },
+    {
       "path": "../../tools/eslint/tsconfig.lib.json"
     }
   ]

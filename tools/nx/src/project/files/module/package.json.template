@@ -1,0 +1,48 @@
+{
+  "name": "<%- name %>",
+  "displayName": "<%- title %>",
+  "description": "- [ ] add description for <%- sentence %>",
+  "version": "<%- version %>",
+  "license": "See license",
+  "author": <%- JSON.stringify(author, undefined, 2) %>,
+  "funding":<%- JSON.stringify(funding, undefined, 2) %>,
+  "icon": "<%- homepage %>/<%-directory %>/assets/favicon.svg",
+  "homepage": "<%- homepage %>/<%- directory %>",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "<%- workspaceProjectName %>": "./src/index.ts",
+      "bun": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "bin",
+    "dist",
+    "!**/*.tsbuildinfo"
+  ],
+  "peerDependencies": {
+    "@nestjs/common": "^12.8.0",
+    "@nestjs/core": "^12.8.0",
+    "@nestjs/config": "^12.1.2"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@nestjs/testing": "^12.8.0"
+  },
+  "nx": {
+    "root": "<%- directory %>",
+    "sourceRoot": "<%- directory %>/src",
+    "tags": [
+      "modules:shared"
+    ]
+  }
+}

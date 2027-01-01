@@ -1,5 +1,5 @@
 import {
-  CreateNodesContext,
+  type CreateNodesContext,
   createNodesFromFiles,
   type CreateNodes,
   type TargetConfiguration,

@@ -28,10 +28,10 @@
       "path": "./libs/codify"
     },
     {
-      "path": "./modules/nest"
+      "path": "./modules/nest-config"
     },
     {
-      "path": "./modules/config"
+      "path": "./modules/nest-boot"
     }
   ]
 }

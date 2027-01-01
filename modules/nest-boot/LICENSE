@@ -1,0 +1,89 @@
+# @aenode/nest-boot Software License Agreement
+
+Version 1.0 · Effective October 2026 · aenode | @aenode/nest-boot
+
+**PLEASE READ CAREFULLY. BY CLICKING “I AGREE,” INSTALLING, ACCESSING OR USING THE SOFTWARE, YOU ACCEPT THIS AGREEMENT. IF YOU DO NOT ACCEPT IT, DO NOT INSTALL, ACCESS OR USE THE SOFTWARE.**
+
+This Agreement is between aenode (“Licensor”) and the person or entity using the Software (“Licensee”). A person accepting for an entity represents that they have authority to bind it.
+
+## 1. Definitions
+
+**Software** means aenode, including its object code, source code (if provided), APIs, updates, patches, models, data files and Documentation.
+
+**Documentation** means Licensor’s user and technical materials for the Software.
+
+**Order** means the purchase order, subscription or checkout record stating the fees, term, seats and other usage limits.
+
+**Authorized Users** means Licensee’s employees and individual contractors whom Licensee permits to use the Software within the limits of the Order.
+
+## 2. License grant
+
+Subject to Licensee’s compliance with this Agreement and payment of all fees, Licensor grants a limited, revocable, non-exclusive, non-transferable, non-sublicensable license to install and use the Software during the term, solely for Licensee’s internal purposes and within the limits of the Order. Licensee may make one copy for backup. All rights not expressly granted are reserved. No rights arise by implication or estoppel.
+
+## 3. Restrictions
+
+Licensee must not, and must not permit anyone else to:
+
+- copy, modify, translate or create derivative works of the Software, except as this Agreement expressly allows;
+- reverse engineer, decompile, disassemble or otherwise try to derive source code, algorithms or structure, except to the extent applicable law permits despite this restriction;
+- sell, rent, lease, lend, sublicense, distribute or transfer the Software, or offer it as a hosted, managed or service-bureau product;
+- use the Software or its output to build, train or improve a competing product or a machine learning model;
+- publish benchmarks or performance comparisons without Licensor’s prior written consent;
+- bypass license keys, usage limits or security controls;
+- remove or alter proprietary notices; or
+- use the Software unlawfully, to infringe others’ rights, or to introduce malicious code.
+
+## 4. Ownership and feedback
+
+The Software is licensed, not sold. Licensor and its licensors own all right, title and interest in it, including all intellectual property rights and all modifications and derivative works. Licensee assigns to Licensor all rights in any suggestions or feedback about the Software, which Licensor may use without restriction or payment. Licensee keeps ownership of its own data.
+
+## 5. Fees and taxes
+
+Licensee will pay all fees stated in the Order. Unless the Order says otherwise, fees are due within 30 days of invoice and are non-cancellable and non-refundable, except as required by law or stated in this Agreement. Late amounts accrue interest at 1.5% per month or the lawful maximum, whichever is lower. Licensee pays all taxes other than taxes on Licensor’s net income. Licensor may suspend access for amounts more than 15 days overdue, after written notice.
+
+## 6. Verification and audit
+
+The Software may collect license and usage information to verify compliance. On 10 business days’ notice, and no more than once a year, Licensor may audit Licensee’s use. Licensee will promptly pay for any excess use at current list prices. If underpayment exceeds 5%, Licensee will also pay the cost of the audit.
+
+## 7. Confidentiality
+
+The Software, its source code, non-public Documentation and pricing are Licensor’s confidential information. Licensee will protect them with at least reasonable care, disclose them only to Authorized Users bound by equivalent duties, and use them only under this Agreement. These duties do not apply to information that is public without Licensee’s fault, or that Licensee lawfully received or independently developed without restriction. Legally compelled disclosure is permitted with prompt notice where lawful. These duties last five years after termination, and for trade secrets as long as they remain trade secrets.
+
+## 8. Third-party and open source components
+
+The Software may include third-party or open source components governed by their own licenses. Those licenses control for those components, and nothing here limits rights they grant.
+
+## 9. Term and termination
+
+This Agreement lasts for the term in the Order. Licensor may terminate it immediately on written notice if Licensee breaches Section 3 or 7, or becomes insolvent. Either party may terminate for any other material breach not cured within 30 days of notice. On termination, all licenses end, Licensee must stop using the Software, destroy all copies and certify destruction in writing on request. Accrued fees remain due. Sections 3, 4, 5, 7 and 9 through 15 survive.
+
+## 10. Disclaimer of warranties
+
+**THE SOFTWARE IS PROVIDED “AS IS” AND “AS AVAILABLE,” WITH ALL FAULTS. TO THE MAXIMUM EXTENT PERMITTED BY LAW, LICENSOR DISCLAIMS ALL WARRANTIES, EXPRESS, IMPLIED OR STATUTORY, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, NON-INFRINGEMENT, AND ANY ARISING FROM COURSE OF DEALING OR USAGE OF TRADE. LICENSOR DOES NOT WARRANT THAT THE SOFTWARE WILL BE UNINTERRUPTED, SECURE, ACCURATE OR ERROR-FREE. LICENSEE IS RESPONSIBLE FOR BACKUPS AND FOR CHECKING ALL OUTPUT. THE SOFTWARE IS NOT DESIGNED FOR USE WHERE FAILURE COULD CAUSE DEATH, INJURY OR SEVERE PHYSICAL OR ENVIRONMENTAL DAMAGE.**
+
+## 11. Limitation of liability
+
+**TO THE MAXIMUM EXTENT PERMITTED BY LAW, LICENSOR WILL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY OR PUNITIVE DAMAGES, OR FOR LOST PROFITS, REVENUE, DATA, GOODWILL OR BUSINESS INTERRUPTION, EVEN IF ADVISED OF THEIR POSSIBILITY. LICENSOR’S TOTAL LIABILITY FOR ALL CLAIMS WILL NOT EXCEED THE GREATER OF US $100 OR THE FEES LICENSEE PAID FOR THE SOFTWARE IN THE 12 MONTHS BEFORE THE FIRST EVENT GIVING RISE TO LIABILITY. THESE LIMITS APPLY TO EVERY THEORY OF LIABILITY, EVEN IF A REMEDY FAILS OF ITS ESSENTIAL PURPOSE. THEY DO NOT LIMIT LIABILITY THAT CANNOT LAWFULLY BE LIMITED.**
+
+## 12. Indemnification
+
+Licensee will defend, indemnify and hold harmless Licensor and its officers, employees and agents from third-party claims, losses and expenses, including reasonable attorneys’ fees, arising from Licensee’s data, Licensee’s use of the Software in breach of this Agreement, or Licensee’s violation of law or third-party rights.
+
+## 13. Remedies
+
+Breach of Section 2, 3 or 7 may cause irreparable harm. Licensor may seek injunctive relief without posting a bond, to the extent the law allows, in addition to other remedies. In any action to enforce this Agreement, the prevailing party may recover reasonable attorneys’ fees and costs.
+
+## 14. Governing law and disputes
+
+The laws of [State/Country] govern this Agreement, without regard to conflict-of-law rules. The UN Convention on Contracts for the International Sale of Goods does not apply. The state and federal courts in [County, State] have exclusive jurisdiction, and each party consents to them. **EACH PARTY WAIVES TRIAL BY JURY TO THE EXTENT PERMITTED BY LAW.** Claims must be brought within one year after they accrue, where law allows, except claims for unpaid fees, intellectual property infringement or breach of confidentiality.
+
+## 15. General
+
+- **Export and sanctions.** Licensee will comply with all export control and sanctions laws and represents that it is not a prohibited party.
+- **Government users.** The Software is commercial computer software, and U.S. Government users receive only the rights granted here, consistent with FAR 12.212 and DFARS 227.7202.
+- **Assignment.** Licensee may not assign this Agreement, including by merger or change of control, without Licensor’s written consent. Licensor may assign it freely.
+- **Force majeure.** Neither party is liable for delay caused by events beyond its reasonable control, except for payment duties.
+- **Notices.** Legal notices must be in writing to [Legal Notice Address and Email] for Licensor, and to the contact in the Order for Licensee.
+- **Entire agreement.** This Agreement and the Order are the entire agreement on their subject. A signed Order prevails over conflicting terms here. Terms in Licensee’s purchase orders are rejected.
+- **Changes and waiver.** Amendments must be in writing and accepted by both parties. Failure to enforce a term does not waive it.
+- **Severability.** An unenforceable term will be enforced to the maximum extent possible, and the rest remains in effect.

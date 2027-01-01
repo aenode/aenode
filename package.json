@@ -64,7 +64,8 @@
   "workspaces": [
     "libs/*",
     "tools/*",
-    "samples/*"
+    "samples/*",
+    "modules/*"
   ],
   "nx": {
     "includedScripts": [],

@@ -8,11 +8,6 @@
   "include": [
     "src/**/*.ts"
   ],
-  "exclude": [
-    "vitest.config.mts",
-    "eslint.config.mjs",
-    "src/**/*.spec.ts"
-  ],
   "references": [
     {
       "path": "../../libs/names/tsconfig.lib.json"

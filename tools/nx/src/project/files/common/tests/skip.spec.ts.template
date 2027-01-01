@@ -1,5 +1,7 @@
-describe('<%- slug %>', () => {
-  it('should work', () => {
-    expect(1).toEqual(1);
+import { <%- camel %> } from '../src/lib/<%- kebab %>.js'; 
+
+describe('<%- kebab %>', () => {
+  it('<%- pascal %>() -> <%- kebab %>', () => {
+    expect(<%- camel %>()).toEqual('<%- kebab %>')
   });
 });

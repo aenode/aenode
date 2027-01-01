@@ -9,6 +9,18 @@ const config: ConfigArray = [
   ...nx.configs['flat/typescript'],
   ...nx.configs['flat/javascript'],
   {
+    files: ['**/*.ts', '**/*.js'],
+    rules: {
+      '@typescript-eslint/consistent-type-imports': [
+        'error',
+        {
+          prefer: 'type-imports',
+          fixStyle: 'inline-type-imports',
+        },
+      ],
+    },
+  },
+  {
     ignores: [
       '**/dist',
       '**/generated',

@@ -42,6 +42,9 @@
     "generators.json"
   ],
   "nx": {
+    "tags": [
+      "tools:plugin"
+    ],
     "targets": {
       "build": {
         "executor": "@nx/js:tsc",

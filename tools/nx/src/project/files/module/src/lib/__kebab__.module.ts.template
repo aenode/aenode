@@ -1,0 +1,8 @@
+import { Module } from '@nestjs/common';
+import { <%- pascal %>Service  }from './<%- kebab %>.service.js' 
+
+@Module({ 
+  providers:[<%- pascal %>Service], 
+  exports:[<%- pascal %>Service]
+})
+export class <%- pascal %>Module { }

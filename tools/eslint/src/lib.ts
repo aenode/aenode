@@ -1,4 +1,4 @@
-import { Config } from 'typescript-eslint';
+import type { Config } from 'typescript-eslint';
 import base from './base.js';
 
 /**
