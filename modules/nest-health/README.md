@@ -4,7 +4,7 @@
 [![downloads](https://img.shields.io/npm/dm/@aenode/nest-health)](https://www.npmjs.com/package/@aenode/nest-health)
 [![license](https://img.shields.io/npm/l/@aenode/nest-health)](./LICENSE)
 
-Predefined ESLint rules for app, library, and plugin projects.
+Nestjs health module
 
 [Documentation](https://aenode.github.io/aenode/modules/nest-health)
 
@@ -22,21 +22,21 @@ pnpm add @aenode/nest-health
 
 ```ts
 // - [ ] add usage here
+import { TerminusModule } from '@aenode/nest-health';
+
+@Module({
+  imports: [TerminusModule],
+})
+export class AppModule {}
 ```
-
-## Features
-
-| name                        | Description           |
-| --------------------------- | --------------------- |
-| - [ ] add feature name here | - [] add feature here |
 
 ## Funding
 
-Support the project through [Cash App](https://cash.app/$puqlib).
+[Cash App](https://cash.app/$puqlib)
 
 ## Contact
 
-[Ahmet Emrebas] (aenode+aenode@proton.me)
+[Ahmet Emrebas](aenode+aenode@proton.me)
 
 ## License
 

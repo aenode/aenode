@@ -18,6 +18,8 @@ export async function projectGenerator(tree: Tree, options: ProjectGeneratorSche
   const projectNames = names(`@${orgName}/${shortName}`);
   const target = directory;
 
+  const aenodeVersion = options.aenodeVersion ?? 'workspace:*';
+
   const paramters = {
     ...projectNames,
     workspaceProjectName,
@@ -27,6 +29,7 @@ export async function projectGenerator(tree: Tree, options: ProjectGeneratorSche
     version,
     author,
     funding,
+    aenodeVersion,
   };
 
   generateFiles(tree, join(import.meta.dirname, 'files/common'), target, paramters);

@@ -29,10 +29,20 @@
         "index": 1
       },
       "x-prompt": "What directory would you like to use?"
+    },
+    "aenodeVersion": {
+      "type": "string",
+      "description": "",
+      "$default": {
+        "$source": "argv",
+        "index": 2
+      },
+      "x-prompt": "Which aenode package version would you like to use?"
     }
   },
   "required": [
     "type",
-    "directory"
+    "directory",
+    "aenodeVersion"
   ]
 }

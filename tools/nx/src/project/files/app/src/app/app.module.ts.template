@@ -1,0 +1,15 @@
+import { AppConfigService } from '@aenode/nest-config';
+import { HealthModule } from '@aenode/nest-health';
+import { Module } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
+import { AppController } from './app.controller.js';
+import { SampleController } from './sample.controller.js';
+import { ResourceModule }from '../resources/resource.module.js'; 
+
+
+@Module({
+  imports: [ConfigModule.forRoot({ cache: true, isGlobal: true }), HealthModule, ResourceModule],
+  controllers: [AppController, SampleController],
+  providers: [AppConfigService],
+})
+export class AppModule {}

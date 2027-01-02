@@ -1,7 +1,7 @@
 {
   "name": "@aenode/nest-health",
   "displayName": "Aenode Nest Health",
-  "description": "- [ ] add description for aenode nest health",
+  "description": "Nestjs health module",
   "version": "0.0.1",
   "license": "See license",
   "author": {

@@ -35,4 +35,5 @@ export type ProjectType = keyof typeof ProjectType;
 export type ProjectGeneratorSchema = {
   type: ProjectType;
   directory: string;
+  aenodeVersion: string;
 };
