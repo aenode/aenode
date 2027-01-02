@@ -34,6 +34,13 @@
       "types": "./dist/plugins/server.d.ts",
       "import": "./dist/plugins/server.js",
       "default": "./dist/plugins/server.js"
+    },
+    "./nestjs": {
+      "@aenode/source": "./src/plugins/nestjs.ts",
+      "bun": "./src/plugins/nestjs.ts",
+      "types": "./dist/plugins/nestjs.d.ts",
+      "import": "./dist/plugins/nestjs.js",
+      "default": "./dist/plugins/nestjs.js"
     }
   },
   "files": [

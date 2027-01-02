@@ -2,6 +2,7 @@ import { Controller, Delete, Get, Patch, Post, type Type } from '@nestjs/common'
 import {
   ApiBadRequestResponse,
   ApiBearerAuth,
+  ApiCookieAuth,
   ApiCreatedResponse,
   ApiInternalServerErrorResponse,
   ApiNotFoundResponse,
@@ -10,9 +11,11 @@ import {
   ApiServiceUnavailableResponse,
 } from '@nestjs/swagger';
 
+export type RestOptions = {};
 export function Rest(path: string): ClassDecorator {
   return (...args) => {
     Controller(path)(...args);
+    ApiCookieAuth()(...args);
     ApiBearerAuth()(...args);
   };
 }

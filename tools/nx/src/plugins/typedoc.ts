@@ -1,21 +1,13 @@
 import {
-  type CreateNodesContext,
   createNodesFromFiles,
   type CreateNodes,
+  type CreateNodesContext,
   type TargetConfiguration,
 } from '@nx/devkit';
 import { existsSync } from 'node:fs';
-import { dirname, join, posix } from 'node:path';
+import { dirname, join, relative } from 'node:path';
 
-export interface TypedocPluginOptions {
-  /** Name of the inferred target. Default: "doc" */
-  targetName?: string;
-
-  /** Output folder, relative to the workspace root. Default: "docs" */
-  outputDir?: string;
-}
-
-export const createNodes: CreateNodes<TypedocPluginOptions> = [
+export const createNodes: CreateNodes = [
   '**/tsconfig.lib.json',
   (configFiles, options, context) => {
     options ??= {};
@@ -23,11 +15,7 @@ export const createNodes: CreateNodes<TypedocPluginOptions> = [
   },
 ];
 
-function createProjectNodes(
-  configFile: string,
-  options: TypedocPluginOptions | undefined,
-  context: CreateNodesContext,
-) {
+function createProjectNodes(configFile: string, _options: any, context: CreateNodesContext) {
   const projectRoot = dirname(configFile);
   const absoluteRoot = join(context.workspaceRoot, projectRoot);
   const has = (file: string) => existsSync(join(absoluteRoot, file));
@@ -37,9 +25,8 @@ function createProjectNodes(
     return {};
   }
 
-  const targetName = options?.targetName ?? 'doc';
-  const outputDir = posix.join(options?.outputDir ?? 'docs', projectRoot);
-  const out = posix.relative(projectRoot, outputDir);
+  const outputDir = join('docs', projectRoot);
+  const out = relative(projectRoot, outputDir);
 
   const entry = has('src/index.ts')
     ? '--entryPoints src/index.ts'
@@ -60,7 +47,7 @@ function createProjectNodes(
   return {
     projects: {
       [projectRoot]: {
-        targets: { [targetName]: target },
+        targets: { doc: target },
       },
     },
   };
